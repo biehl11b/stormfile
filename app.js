@@ -2488,17 +2488,17 @@ const DEC_MONEY = /\$?\s?(\d{1,3}(?:[,.]\d{3})+|\d{4,7})(\.\d\d)?(?!\s*%)(?![\d/
 const decMoneys = (s, min) => { const out = []; let m; DEC_MONEY.lastIndex = 0;
   while((m = DEC_MONEY.exec(s))){ const v = parseInt(m[1].replace(/[,.]/g,''), 10); if(v >= (min||0) && v < 1e8) out.push({v, cents:!!m[2], at:m.index}); } return out; };
 const decPick = (s, min) => { const a = decMoneys(s, min); if(!a.length) return 0; const whole = a.filter(x=>!x.cents); return (whole[0] || a.reduce((x,y)=>y.v>x.v?y:x)).v; };
-function decRows(lines){
+function decRows(lines, withPage){
   const L = (lines||[]).map(l=>typeof l === 'string' ? {t:l} : l).filter(l=>l && (l.t || l.text)).map(l=>({t:String(l.t || l.text).replace(/\s+/g,' ').trim(), x:+l.x||0, y:+l.y||0, h:+l.h||0, w:+l.w||0})).filter(l=>l.t);
   if(!L.length) return [];
-  if(L.every(l=>!l.x && !l.y)) return L.map(l=>l.t);
+  if(L.every(l=>!l.x && !l.y)) return L.map(l=>withPage ? {t:l.t, page:1} : l.t);
   const mh = L.map(l=>l.h||0.012).sort((a,b)=>a-b)[Math.floor(L.length/2)] || 0.012;
   L.sort((a,b)=>(a.y + (a.h||mh)/2) - (b.y + (b.h||mh)/2));
   const rows = [];
   for(const l of L){ const c = l.y + (l.h||mh)/2, r = rows[rows.length-1];
     if(r && Math.abs(c - r.c) < Math.max(mh, Math.min(r.h, l.h||mh)) * 0.6){ r.items.push(l); r.c = (r.c*(r.items.length-1) + c) / r.items.length; }
     else rows.push({c, h:l.h||mh, items:[l]}); }
-  return rows.map(r=>r.items.sort((a,b)=>a.x-b.x).map(i=>i.t).join('   '));
+  return rows.map(r=>{ const t = r.items.sort((a,b)=>a.x-b.x).map(i=>i.t).join('   '); return withPage ? {t, page:Math.floor(r.c) + 1} : t; });
 }
 const DEC_CARRIERS = ['State Farm','Allstate','USAA','Farmers','Nationwide','Liberty Mutual','Travelers','Progressive','Mississippi Windstorm Underwriting Association','Louisiana Citizens','Citizens Property Insurance','Texas Windstorm Insurance Association','Texas FAIR Plan','Alabama Insurance Underwriting Association','Universal Property','American Integrity','Heritage','Tower Hill','Security First','Homeowners Choice','HCI','Olympus','Edison','SafePoint','Southern Fidelity','Florida Peninsula','Cypress','Openly','Kin Insurance','Hippo','Lemonade','Chubb','Erie','Auto-Owners','Shelter','Alfa','Farm Bureau','Assurant','American Strategic','Foremost','Safeco','Germania','Wright Flood','Neptune','National Flood Insurance Program','The Hartford','Hanover','Cincinnati','Selective','Amica','Encompass','Stillwater','Gulfstream','Citizens'];
 const DEC_DATE = '(\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\\.? \\d{1,2},? \\d{4})';
@@ -2510,11 +2510,16 @@ function decIsoDate(s){
 /* Picks out what StormFile knows how to use. Each result: {k, val, line} where k is a policy form key. */
 function parseDec(rows, type, city){
   const R = rows.map(r=>String(r)), all = R.join('\n'), found = {};
-  const put = (k, val, line) => { if(found[k] == null && val !== '' && val != null && val !== 0) found[k] = {k, val, line:String(line||'').slice(0,140)}; };
-  const rowWith = (re, not, min) => { for(let i=0;i<R.length;i++){ const r = R[i]; if(!re.test(r) || (not && not.test(r))) continue;
+  /* The first value found is kept; a different value for a coverage amount, deductible or renewal date on another line
+     is kept too, so the owner chooses instead of StormFile quietly picking one. */
+  const put = (k, val, line) => { if(val === '' || val == null || val === 0) return; const ln = String(line||'').slice(0,140);
+    if(found[k] == null){ found[k] = {k, val, line:ln}; return; }
+    if(/^lim|^wind$|^allPerils$|^renewal$/.test(k) && JSON.stringify(found[k].val) !== JSON.stringify(val)){
+      const al = found[k].alt = found[k].alt || []; if(!al.some(x=>JSON.stringify(x.val) === JSON.stringify(val))) al.push({val, line:ln}); } };
+  const rowWith = (re, not, min) => { const hits = []; for(let i=0;i<R.length;i++){ const r = R[i]; if(!re.test(r) || (not && not.test(r)) || /deductible|\d\s*%\s*of\b|hurricane|named storm|windstorm/i.test(r)) continue; // deductible lines mention coverages too
       const lm = r.search(re), after = r.slice(lm); let v = decPick(after, min||100);
       if(!v && R[i+1] && R[i+1].replace(/[\s$\d,.%()\/-]|included/gi,'').length < 4) v = decPick(R[i+1], min||100); // an amount alone on the line below the label
-      if(v) return {v, line:r}; } return null; };
+      if(v) hits.push({v, line:r}); } return hits; };
   // company
   for(const c of DEC_CARRIERS){ const re = new RegExp('\\b' + c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b', 'i'); const r = R.find(x=>re.test(x));
     if(r){ const cell = r.split(/\s{3,}/).find(x=>re.test(x)) || c, full = cell.replace(/^.*?(?=\b[A-Z])/,'').replace(/[,.\s]+$/,'');
@@ -2539,7 +2544,7 @@ function parseDec(rows, type, city){
     if(st.length >= 5 && st.length <= 80){ put('street', {street:st, zip:zm ? zm[1] : ''}, r); break; } }
   // renewal: the end of the policy period
   for(const r of R){ const m = r.match(new RegExp(DEC_DATE + '[^\\d\\n]{0,30}?(?:to|thru|through|until|-|–)\\s*' + DEC_DATE, 'i'));
-    if(m){ const d = decIsoDate(m[2]); if(d){ put('renewal', d, r); break; } } }
+    if(m){ const d = decIsoDate(m[2]); if(d) put('renewal', d, r); } }
   if(!found.renewal) for(const r of R){ const m = r.match(new RegExp('(?:expiration|expires|expiry|renewal)(?: date)?[^\\d\\n]{0,15}' + DEC_DATE, 'i')); if(m){ const d = decIsoDate(m[1]); if(d){ put('renewal', d, r); break; } } }
   // claims phone
   for(const r of R){ if(!/claim/i.test(r)) continue; const m = r.match(/(1[\s.-]?)?\(?(8\d\d|[2-9]\d\d)\)?[\s.-]?(\d{3})[\s.-]?(\d{4})/); if(m){ put('claimPhone', `${m[1]?'1-':''}${m[2]}-${m[3]}-${m[4]}`, r); break; } }
@@ -2558,19 +2563,19 @@ function parseDec(rows, type, city){
       [type==='rental'?'L':'E']:[/\b(?:coverage|cov\.?)\s*[eL]\b|personal liability|\bliability\b/i, /medical|aggregate|umbrella/i, 10000],
       F:[/\b(?:coverage|cov\.?)\s*f\b|medical payments|med\.? pay/i, null, 500] };
   for(const [k, [re, not, min]] of Object.entries(CV)){ if(type==='rental' && k==='F') continue;
-    const hit = rowWith(re, not, min || 1000); if(hit) put('lim'+k, hit.v, hit.line); }
+    rowWith(re, not, min || 1000).forEach(h=>put('lim'+k, h.v, h.line)); }
   // Coverage D as a percent of A ("20% of Coverage A") or "Actual loss sustained" (no amount to fill in)
   if(type!=='business' && !found.limD && found.limA){ const r = R.find(x=>/\b(coverage|cov\.?)\s*d\b|loss of use|fair rental/i.test(x)); const m = r && r.match(/(\d{1,2})\s*%/); if(m) put('limD', Math.round(found.limA.val * m[1] / 100), r); }
   // deductibles
   const WIND = /hurricane|named storm|windstorm|wind\s*(?:\/|and|&)\s*hail|\bwind\b/i;
   for(const r of R){ if(!WIND.test(r)) continue;
-    if(/(windstorm|wind\s*(?:\/|and|&)\s*hail|\bwind\b)[^.]{0,40}(exclu|not covered|no coverage)|(exclu)[^.]{0,30}(windstorm|wind)/i.test(r)){ put('wind', {windType:'excluded', windAmt:0}, r); break; }
+    if(!/cosmetic/i.test(r) && /(windstorm|wind\s*(?:\/|and|&)\s*hail|\bwind\b)[^.]{0,40}(exclu|not covered|no coverage)|(exclu)[^.]{0,30}(windstorm|wind)/i.test(r)){ put('wind', {windType:'excluded', windAmt:0}, r); continue; }
     if(!/deduct|%/i.test(r) && !/deduct/i.test(all)) continue;
     const seg = r.slice(r.search(WIND)); const p = seg.match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
-    if(p && +p[1] > 0 && +p[1] <= 25){ put('wind', {windType:'pct', windAmt:+p[1]}, r); break; }
-    if(/deduct/i.test(r)){ const v = decPick(seg, 100); if(v && v < 200000){ put('wind', {windType:'flat', windAmt:v}, r); break; } } }
+    if(p && +p[1] > 0 && +p[1] <= 25){ put('wind', {windType:'pct', windAmt:+p[1]}, r); continue; }
+    if(/deduct/i.test(r)){ const v = decPick(seg, 100); if(v && v < 200000) put('wind', {windType:'flat', windAmt:v}, r); } }
   for(const r of R){ const m = r.match(/(all other perils|all perils|\bAOP\b|other perils|all other losses)/i); if(!m) continue;
-    const v = decPick(r.slice(m.index), 100); if(v && v < 100000){ put('allPerils', v, r); break; } }
+    const v = decPick(r.slice(m.index), 100); if(v && v < 100000) put('allPerils', v, r); }
   if(!found.allPerils){ const r = R.find(x=>/deductible/i.test(x) && !WIND.test(x) && !/flood|earthquake|sinkhole/i.test(x)); const v = r && decPick(r.slice(r.search(/deductible/i)), 100); if(v && v < 100000) put('allPerils', v, r); }
   // other lines on the page
   { const r = R.find(x=>/ordinance (or|and|\/) law/i.test(x)); if(r) put('ordinance', /not covered|no coverage|excluded|not included|declined/i.test(r) ? 'no' : (/\d/.test(r) || /included|covered/i.test(r)) ? 'yes' : '', r); }
@@ -2635,29 +2640,31 @@ async function decReadFiles(files, step){
     if(isPdf){
       step('Opening the PDF…'); await loadPdfJs();
       const doc = await window.pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()), isEvalSupported:false}).promise;
-      const pages = Math.min(doc.numPages, 4); let chars = 0; const start = lines.length;
+      if(page >= 12) break; const pages = Math.min(doc.numPages, 8, 12 - page); let chars = 0; const start = lines.length;
       for(let n=1; n<=pages; n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:1}), tc = await pg.getTextContent(); page++;
         for(const it of tc.items){ if(!it.str || !it.str.trim()) continue; const t = it.transform, h = Math.abs(t[3]) || Math.hypot(t[2], t[3]) || 10; chars += it.str.length;
           lines.push({text:it.str, x:t[4]/vp.width, y:(page-1) + (vp.height - t[5] - h)/vp.height, w:(it.width||0)/vp.width, h:h/vp.height}); } }
       if(chars < 80){ lines.length = start; page -= pages; // a scanned PDF: read pictures of its pages
         if(!DEC_PHOTO()) throw new Error('scanned');
-        for(let n=1; n<=Math.min(pages, 3); n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:2}), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+        for(let n=1; n<=Math.min(pages, 4); n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:2}), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
           await pg.render({canvasContext:cv.getContext('2d'), viewport:vp}).promise; page++;
           await readPic(await new Promise(r=>cv.toBlob(r,'image/jpeg',0.9)), page); } }
-    } else { if(!DEC_PHOTO()) throw new Error('nophoto'); page++; await readPic(f, page); }
+    } else { if(!DEC_PHOTO()) throw new Error('nophoto'); if(page >= 12) break; page++; await readPic(f, page); }
   }
   return lines;
 }
 async function decStart(newFiles){
   const P = cur();
-  DECSCAN = {files:(DECSCAN && DECSCAN.stage==='review' ? DECSCAN.files : []).concat(newFiles), stage:'reading', step:'Getting ready…'};
+  DECSCAN = {files:(DECSCAN && (DECSCAN.stage==='review' || DECSCAN.stage==='pages') ? DECSCAN.files : []).concat(newFiles), stage:'reading', step:'Getting ready…'};
   render(); window.scrollTo(0,0);
   const step = t => { DECSCAN.step = t; const el = document.getElementById('decStep'); if(el) el.textContent = t; };
   try{
     const lines = await decReadFiles(DECSCAN.files, step);
     step('Finding your coverage amounts…');
-    const rows = decRows(lines), found = parseDec(rows, P.type, String(P.address||'').replace(/,\s*[A-Za-z]{2}\s*$/,'').replace(/^Add your city$/,''));
-    DECSCAN.rows = rows; DECSCAN.found = found;
+    const rowsP = decRows(lines, true), rows = rowsP.map(r=>r.t), found = parseDec(rows, P.type, String(P.address||'').replace(/,\s*[A-Za-z]{2}\s*$/,'').replace(/^Add your city$/,''));
+    const pageOf = ln => { const r = rowsP.find(x=>x.t.slice(0,140) === ln); return r ? r.page : 1; };
+    found.forEach(f=>{ f.page = pageOf(f.line); (f.alt||[]).forEach(x=>{ x.page = pageOf(x.line); }); });
+    DECSCAN.rows = rows; DECSCAN.found = found; DECSCAN.pages = rowsP.reduce((m,r)=>Math.max(m, r.page), 1);
     DECSCAN.stage = found.some(f=>/^lim|wind|allPerils/.test(f.k)) ? 'review' : (rows.length ? 'empty' : 'blank');
   }catch(e){ console.warn(e); DECSCAN.stage = e && e.message==='scanned' ? 'scanned' : e && e.message==='nophoto' ? 'nophoto' : 'error'; }
   render(); window.scrollTo(0,0);
@@ -2669,7 +2676,10 @@ function decApply(){
   const P = cur(), old = polOf(P), a = answersOf(old), changes = [];
   for(const f of (DECSCAN && DECSCAN.found) || []){
     const box = document.getElementById('dk-' + f.k); if(!box || !box.checked) continue;
-    let val = f.val; const inp = document.getElementById('dv-' + f.k);
+    let val = f.val; const inp = f.alt ? null : document.getElementById('dv-' + f.k);
+    if(f.alt){ const pickd = document.querySelector(`input[name="da-${f.k}"]:checked`);
+      if(!pickd){ const fs = document.querySelector(`input[name="da-${f.k}"]`); if(fs) fs.focus(); return toast(`Choose which amount is right for ${DEC_LABEL(f.k, P.type)}, or uncheck it.`); }
+      val = [f].concat(f.alt)[+pickd.value].val; }
     if(inp){ const raw = inp.value.trim();
       if(/^lim|allPerils|coins|wait/.test(f.k)){ const n = parseFloat(raw.replace(/[^0-9.]/g,'')); if(!(n > 0)) continue; val = n; }
       else if(f.k==='wind'){ const n = parseFloat(raw.replace(/[^0-9.]/g,'')); if(val.windType!=='excluded'){ if(!(n > 0)) continue; val = {windType:/%/.test(raw) || (val.windType==='pct' && n <= 25) ? 'pct' : 'flat', windAmt:n}; if(val.windType==='pct' && n > 25) return toast('That wind percentage looks too high. Enter 5 for 5%.'); } }
@@ -2692,6 +2702,17 @@ function decApply(){
   DECSCAN = null; S.tab = 'policy'; save(); render(); window.scrollTo(0,0);
   toast(`Updated ${plural(changes.length,'item')}. Here’s what your policy covers now.`);
 }
+const DEC_THUMBS = new WeakMap(); // small previews of the chosen photos, made once
+const decThumb = f => { if(!DEC_THUMBS.has(f)){ try{ DEC_THUMBS.set(f, URL.createObjectURL(f)); }catch(e){ DEC_THUMBS.set(f, ''); } } return DEC_THUMBS.get(f); };
+/* Photos and PDFs chosen before reading: kept in a list so every page is read together. Up to 10. */
+function decAddFiles(nf){
+  if(DECSCAN && DECSCAN.stage==='review') return decStart(nf); // more pages after a read: read them all again together
+  const prev = DECSCAN && DECSCAN.stage==='pages' ? DECSCAN.files : [], all = prev.concat(nf);
+  if(all.length > 10) toast('That\u2019s more than 10 pages. Add just the declarations pages.');
+  DECSCAN = {stage:'pages', files:all.slice(0, 10)}; render(); window.scrollTo(0,0);
+  const h = document.getElementById('decHead'); if(h) h.focus({preventScroll:true});
+  if(all.length <= 10) toast(nf.length > 1 ? `Added ${plural(nf.length,'page')}. Add the next one, or read them.` : 'Added. Add the next page, or read it.');
+}
 const DEC_STEPS = ['Find the page','Take a photo or choose the PDF','Check the numbers'];
 function decStepper(n){ return `<ol class="stepper" aria-label="Steps">${DEC_STEPS.map((t,i)=>`<li${i===n?' aria-current="step"':''}><span class="sn" aria-hidden="true">${i<n?'✓':i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>`; }
 function decSample(){
@@ -2711,10 +2732,23 @@ function viewDecScan(){
   const P = cur(), d = DECSCAN || {stage:'start'}, native = DEC_PHOTO(), old = polOf(P), a = answersOf(old);
   const pick = (more) => `<div class="stack" style="gap:10px">
       ${native ? `<label class="upload primary-upload">${more?'Take a photo of the next page':'Take a photo of the page'}<input type="file" id="decCam" accept="image/*" capture="environment"></label>
-      <label class="upload">${more?'Choose another photo':'Choose a photo you already took'}<input type="file" id="decLib" accept="image/*"></label>` : ''}
-      <label class="upload">${more?'Choose another PDF':'Choose the PDF from your insurer'}<input type="file" id="decPdf" accept="application/pdf,.pdf"></label>
+      <label class="upload">${more?'Add photos you already took':'Choose photos you already took'}<input type="file" id="decLib" accept="image/*" multiple></label>` : ''}
+      <label class="upload">${more?'Add a PDF':'Choose the PDF from your insurer'}<input type="file" id="decPdf" accept="application/pdf,.pdf" multiple></label>
     </div>`;
   const head = (t, sub) => `<section class="stack"><p class="label">${esc(P.name)} · policy</p><h1 id="decHead" tabindex="-1">${esc(t)}</h1>${sub?`<p class="small muted">${sub}</p>`:''}</section>`;
+  if(d.stage==='pages'){
+    const n = d.files.length, isPdf = f => f.type==='application/pdf' || /\.pdf$/i.test(f.name||'');
+    return `${head('Your pages', 'Add each declarations page, then read them all together.')}${decStepper(1)}
+    <div class="card"><h2>${plural(n, 'page')} ready</h2>
+      <ol class="decpages">${d.files.map((f,i)=>`<li><span class="dthumb" aria-hidden="true">${isPdf(f) ? 'PDF' : `<img src="${esc(decThumb(f))}" alt="">`}</span>
+        <span class="dname">${isPdf(f) ? `PDF: <span data-notr="1">${esc(f.name||'file.pdf')}</span>` : `Photo ${i+1}`}</span>
+        <button class="src" data-decrm="${i}" aria-label="${esc(isPdf(f) ? 'Remove the PDF ' + (f.name||'') : 'Remove photo ' + (i+1))}">Remove</button></li>`).join('')}</ol>
+      <button class="primary" data-act="decRead">${n > 1 ? `Read all ${n} pages` : 'Read this page'}</button>
+    </div>
+    <div class="card"><h2>Add the next page</h2>
+      <p class="small">Got another page with coverage amounts, deductibles or dates? Add it here. The Forms and Endorsements list helps too.</p>${pick(true)}</div>
+    <button class="ghost" data-act="decCancel">Cancel</button>`;
+  }
   if(d.stage==='reading') return `${head('Reading your page')}${decStepper(1)}
     <div class="card" role="status" aria-live="polite"><div class="spinner"></div><p id="decStep" style="text-align:center">${esc(d.step||'')}</p>
     <p class="small muted" style="text-align:center">This takes a few seconds. Everything stays on this phone.</p></div>`;
@@ -2737,20 +2771,27 @@ function viewDecScan(){
   if(d.stage==='review'){
     const ORDER = k => /^lim/.test(k) ? 0 : k==='wind' ? 1 : k==='allPerils' ? 2 : k==='renewal' ? 3 : k==='street' ? 4 : 5;
     const found = d.found.slice().sort((x,y)=>ORDER(x.k)-ORDER(y.k)), keyMissing = [P.type==='business'?'limBLD':'limA', 'wind', 'renewal'].filter(k=>!found.some(f=>f.k===k));
-    const rows = found.map(f=>{ const now = decNow(a, f.k, P), same = decSame(now, f.val), editable = /^lim|allPerils|coins|wait|wind|number|carrier|claimPhone|renewal|form|street/.test(f.k) && !(f.k==='wind' && f.val.windType==='excluded');
+    const many = (d.pages||1) > 1;
+    const rows = found.map(f=>{ const now = decNow(a, f.k, P), same = !f.alt && decSame(now, f.val), editable = /^lim|allPerils|coins|wait|wind|number|carrier|claimPhone|renewal|form|street/.test(f.k) && !(f.k==='wind' && f.val.windType==='excluded');
       const inVal = f.k==='wind' ? (f.val.windType==='pct' ? f.val.windAmt + '%' : f.val.windAmt) : f.k==='street' ? f.val.street : f.val;
+      if(f.alt) return `<div class="decrow">
+        <label class="deccheck"><input type="checkbox" id="dk-${esc(f.k)}" checked aria-describedby="dh-${esc(f.k)}"><span><strong>${esc(DEC_LABEL(f.k, P.type))}</strong></span></label>
+        <div class="small" id="dh-${esc(f.k)}">Now: <strong>${esc(now == null ? 'blank' : decShow(f.k, now))}</strong></div>
+        <fieldset class="decalt"><legend class="small"><span class="chip warn">Check this one</span> Your pages show different amounts. Choose the one that’s right:</legend>
+        ${[f].concat(f.alt).map((o,j)=>`<label class="deccheck"><input type="radio" name="da-${esc(f.k)}" value="${j}"><span><strong>${esc(decShow(f.k, o.val))}</strong> <span class="small muted">${many?`page ${o.page||1}: `:''}<span data-notr="1">“${esc(o.line)}”</span></span></span></label>`).join('')}
+        </fieldset></div>`;
       return `<div class="decrow${same?' same':''}">
         <label class="deccheck"><input type="checkbox" id="dk-${esc(f.k)}" ${same?'':'checked'} aria-describedby="dh-${esc(f.k)}"><span><strong>${esc(DEC_LABEL(f.k, P.type))}</strong></span></label>
         <div class="small" id="dh-${esc(f.k)}">${same ? '<span class="chip ok">No change</span> ' : `Now: <strong>${esc(now == null ? 'blank' : decShow(f.k, now))}</strong> → New: `}<strong>${esc(decShow(f.k, f.val))}</strong>${DEC_HELP(f.k, P.type)?`<br><span class="muted">${esc(DEC_HELP(f.k, P.type))}</span>`:''}</div>
         ${editable && !same ? `<details class="decfix"><summary>Fix it if it’s wrong</summary><label class="field small"><span class="sr-only">${esc(DEC_LABEL(f.k, P.type))}</span><input id="dv-${esc(f.k)}" ${f.k==='renewal'?'type="date"':/^lim|allPerils|coins|wait/.test(f.k)?'type="number" inputmode="numeric"':f.k==='wind'?'inputmode="decimal"':''} value="${esc(inVal)}"></label></details>` : ''}
-        <p class="small muted decsrc">Read from: <span data-notr="1">“${esc(f.line)}”</span></p></div>`; }).join('');
-    const changed = found.filter(f=>!decSame(decNow(a, f.k, P), f.val)).length;
+        <p class="small muted decsrc">${many ? `Read from page ${f.page||1}:` : 'Read from:'} <span data-notr="1">“${esc(f.line)}”</span></p></div>`; }).join('');
+    const changed = found.filter(f=>f.alt || !decSame(decNow(a, f.k, P), f.val)).length;
     return `${head('Check the numbers', 'Compare each one with your page. Uncheck anything that’s wrong, or fix it. Nothing changes until you tap Update my policy.')}${decStepper(2)}
     <div class="card"><div class="row"><h2>Found ${plural(found.length,'item')}</h2><span class="chip ${changed?'warn':'ok'}">${changed?plural(changed,'change'):'No changes'}</span></div>
       <div class="stack" style="gap:0">${rows}</div></div>
     ${keyMissing.length ? `<div class="alert warn" style="background:var(--surface)"><strong>Not found on this page</strong><p class="small">${esc(keyMissing.map(k=>DEC_LABEL(k, P.type)).join(', '))}. ${keyMissing.includes('wind')?'The hurricane deductible is often on page 2. ':''}Add another page, or fill these in by hand after you save.</p></div>` : ''}
     <button class="primary" data-act="decApply">Update my policy</button>
-    <details class="card"><summary><strong>Add another page</strong></summary><p class="small">If your deductibles or other coverages are on the next page, add it and StormFile reads both together.</p>${pick(true)}</details>
+    <details class="card"><summary><strong>Add another page</strong></summary><p class="small">If your deductibles or other coverages are on another page, add it and StormFile reads them all together.</p>${pick(true)}</details>
     <button data-go="policyForm">Fill everything in by hand instead</button>
     <button class="ghost" data-act="decCancel">Cancel</button>`;
   }
@@ -2765,10 +2806,16 @@ function viewDecScan(){
       <details><summary>What does it look like?</summary>${decSample()}</details>
     </div>
     <div class="card">
+      <h2>Which pages?</h2>
+      <p class="small">Add every page that shows your <strong>coverage amounts</strong>, <strong>deductibles</strong> or <strong>policy dates</strong>. For most policies that\u2019s 1 to 3 pages.</p>
+      <p class="small">If your policy has a <strong>Forms and Endorsements</strong> list, add that page too. It names add-ons like a roof payment schedule or water backup coverage.</p>
+      <p class="small muted">You don\u2019t need the rest of the policy. Those pages are the same printed wording for everyone with that kind of policy.</p>
+    </div>
+    <div class="card">
       <h2>Tips for a clear photo</h2>
       <ol class="steps small"><li>Lay the page flat on a dark table, in good light. Avoid glare and shadows.</li>
         <li>Hold the phone straight above the page so the whole page fills the screen.</li>
-        <li>Take one photo per page. Start with page 1. You can add page 2 next if your deductibles are there.</li></ol>
+        <li>Take one photo per page. After each one, you can add the next page, then read them all together.</li></ol>
     </div>
     <div class="card">
       <h2>${native ? 'Take a photo or choose the PDF' : 'Choose the PDF'}</h2>
@@ -2896,6 +2943,8 @@ view.addEventListener('click', e=>{
   if(t.dataset.act==='decOpen'){ DECSCAN = null; return go('decScan'); }
   if(t.dataset.act==='decCancel'){ DECSCAN = null; return go('policy'); }
   if(t.dataset.act==='decApply') return decApply();
+  if(t.dataset.act==='decRead') return decStart([]);
+  if(t.dataset.decrm && DECSCAN && DECSCAN.stage==='pages'){ DECSCAN.files.splice(+t.dataset.decrm, 1); if(!DECSCAN.files.length) DECSCAN = null; render(); return toast('Removed'); }
   if(t.dataset.useprice){ const f = t.closest('form'), inp = f && f.querySelector('input[name=t]'); if(inp){ inp.value = t.dataset.v; f.dataset.tsrc = 'guide'; toast(`New price set to ${fmt(+t.dataset.v)}. Change it if you like.`); } return; }
   if(t.dataset.priceedit){ S.priceEdit = t.dataset.priceedit; save(); return render(); }
   if(t.dataset.act==='priceCancel'){ delete S.priceEdit; save(); return render(); }
@@ -3038,7 +3087,7 @@ view.addEventListener('change', e=>{
   const el = e.target, P = cur();
   const num = v => Math.max(0, parseFloat(v)||0);
   if(el.id==='polUpload'){ if(el.files.length) readDecPage(el.files[0], P); return; }
-  if(el.id==='decCam' || el.id==='decLib' || el.id==='decPdf'){ if(el.files.length) decStart([...el.files]); return; }
+  if(el.id==='decCam' || el.id==='decLib' || el.id==='decPdf'){ if(el.files.length) decAddFiles([...el.files]); return; }
   if(el.id==='decUploadNew'){ if(el.files.length) readDecPage(el.files[0], null); return; }
   if(el.id==='stockUpload'){ if(el.files.length){ P.info.stockReport = `${el.files[0].name} · uploaded ${new Date().toLocaleDateString()}`; save(); render(); toast('Stock report saved'); } return; }
   if(el.dataset.itemreceipt){ if(el.files.length){ const [rid,i]=el.dataset.itemreceipt.split(':'); const it = P.rooms.find(x=>x.id===rid).items[+i]; const f = el.files[0];

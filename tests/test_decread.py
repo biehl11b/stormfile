@@ -84,6 +84,15 @@ with sync_playwright() as p:
     out['table_extras'] = r.get('contentsRC') == 'rc' and r.get('ordinance') == 'yes' and r.get('roofPay') == 'schedule'
     out['table_address'] = r.get('street') == {'street': '101 Beach Blvd', 'zip': '39571'}
     out['table_raw'] = r if not all(out[k] for k in ('table_limits', 'table_deductibles', 'table_details', 'table_extras')) else 'ok'
+    r = pg.evaluate("""async pages => {
+        if(!window.PDFLib) await new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='vendor/pdf-lib.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+        const d = await PDFLib.PDFDocument.create(), f = await d.embedFont(PDFLib.StandardFonts.Helvetica);
+        pages.forEach(lines => { const pg = d.addPage([612, 792]); lines.forEach(([t,x,y]) => pg.drawText(t, {x, y:792-y-10, size:10, font:f})); });
+        const file = new File([await d.save()], 'policy.pdf', {type:'application/pdf'}); const lines = await SF_DEC.decReadFiles([file], ()=>{});
+        const r = {}; SF_DEC.parseDec(SF_DEC.decRows(lines), 'home').forEach(x=>r[x.k]=x.val); return r; }""",
+        [table_page()[:28], [['Policy terms', 50, 60]], [['Section I conditions', 50, 60]], [['Section II conditions', 50, 60]], [['Definitions', 50, 60]],
+         [['FORMS AND ENDORSEMENTS', 50, 40], ['HO 04 90 Personal Property Replacement Cost', 50, 60], ['Roof Surfacing Payment Schedule', 50, 76], ['Water Back-Up and Sump Discharge $10,000', 50, 92]]])
+    out['long_pdf_endorsements'] = r.get('roofPay') == 'schedule' and r.get('contentsRC') == 'rc' and r.get('waterBackup') == 'yes' and r.get('limA') == 335000
     r = parse_pdf(inline_page(), 'home')
     out['inline'] = (r.get('limA'), r.get('limB'), r.get('limC'), r.get('limD'), r.get('limE'), r.get('limF')) == (248000, 24800, 124000, 49600, 100000, 1000) \
         and r.get('allPerils') == 1000 and r.get('wind') == {'windType': 'pct', 'windAmt': 2} and r.get('renewal') == '2027-09-15' and r.get('number') == 'GCM-HO-22841' \
@@ -139,7 +148,11 @@ with sync_playwright() as p:
     if not img:
         from PIL import Image; import tempfile
         img = os.path.join(tempfile.mkdtemp(), 'page.jpg'); Image.new('RGB', (1200, 1600), (250, 250, 250)).save(img)
-    pg.set_input_files('#decCam', [img]); pg.wait_for_timeout(1500)
+    pg.set_input_files('#decCam', [img]); pg.wait_for_timeout(400)
+    v = pg.text_content('#view')
+    out['page_list'] = 'Your pages' in v and '1 page ready' in v and pg.is_visible('.decpages img') and pg.is_visible('[data-act=decRead]') and 'Read this page' in v
+    out['multi_inputs'] = pg.get_attribute('#decLib', 'multiple') is not None and pg.get_attribute('#decPdf', 'multiple') is not None
+    pg.click('[data-act=decRead]'); pg.wait_for_timeout(1500)
     v = pg.text_content('#view')
     out['review_shown'] = 'Check the numbers' in v and pg.evaluate("()=>document.activeElement && document.activeElement.id==='decHead'")
     out['reader_called'] = any(c[0] == 'TextReader' for c in pg.evaluate('()=>window.__calls'))
@@ -161,21 +174,40 @@ with sync_playwright() as p:
     # 3. a blurry photo: nothing read -> tips, try again, enter by hand
     pg.click('[data-act=decOpen]'); pg.wait_for_timeout(200)
     pg.evaluate("()=>{ window.__ocr = () => ({text:'', lines:[]}); }")
-    pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(1200)
+    pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(300); pg.click('[data-act=decRead]'); pg.wait_for_timeout(1200)
     v = pg.text_content('#view')
     out['blank_help'] = 'Let’s try that again' in v and 'No words were found' in v and pg.is_visible('#decCam') and pg.is_visible('[data-go=policyForm]') and pg.is_visible('[role=alert]')
     # 4. page 1 has limits only; adding page 2 brings the hurricane deductible
     pg.evaluate("ls => { window.__ocr = () => ({text:'', lines: ls}); }", ocr_lines(table_page()[:28]))
-    pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(1200)
+    pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(300); pg.click('[data-act=decRead]'); pg.wait_for_timeout(1200)
     v = pg.text_content('#view')
     out['missing_noted'] = 'Not found on this page' in v and 'Hurricane or wind deductible' in v and 'often on page 2' in v
-    pg.evaluate("ls => { window.__ocr = () => ({text:'', lines: ls}); }", ocr_lines(table_page()[28:]))
+    pg.evaluate("lss => { window.__ocrQ = lss.slice(); window.__ocr = () => ({text:'', lines: window.__ocrQ.length > 1 ? window.__ocrQ.shift() : window.__ocrQ[0]}); }", [ocr_lines(table_page()[:28]), ocr_lines(table_page()[28:])])
     pg.click('details:has-text("Add another page") summary'); pg.wait_for_timeout(100)
     pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(1200)
     v = pg.text_content('#view')
     out['second_page_added'] = 'Not found on this page' not in v or 'Hurricane or wind deductible' not in pg.text_content('.alert.warn') if pg.query_selector('.alert.warn') else True
-    out['second_page_added'] = out['second_page_added'] and 'Hurricane or wind deductible' in pg.text_content('.decrow:has(#dk-wind)')
+    out['second_page_added'] = out['second_page_added'] and 'Hurricane or wind deductible' in pg.text_content('.decrow:has(#dk-wind)') and pg.is_visible('#dk-limA')
+    out['page_numbers'] = 'Read from page 1:' in v and 'Read from page 2:' in v
     pg.click('[data-act=decCancel]'); pg.wait_for_timeout(200)
+    # 4b. several photos picked at once, one removed, then read together; two pages disagree on Coverage A
+    pg.click('[data-act=decOpen]'); pg.wait_for_timeout(200)
+    p2 = [l for l in table_page() if '$335,000' not in l[0]] + [['Coverage A - Dwelling', 50, 500], ['$350,000', 330, 500]]
+    pg.evaluate("lss => { window.__ocrQ = lss.slice(); window.__ocr = () => ({text:'', lines: window.__ocrQ.length > 1 ? window.__ocrQ.shift() : window.__ocrQ[0]}); }", [ocr_lines(table_page()), ocr_lines([['Coverage A - Dwelling', 50, 200], ['$350,000', 330, 200], ['Coverage B - Other Structures', 50, 220], ['$33,500', 330, 220]])])
+    pg.set_input_files('#decLib', [img, img, img]); pg.wait_for_timeout(400)
+    out['three_ready'] = '3 pages ready' in pg.text_content('#view') and 'Read all 3 pages' in pg.text_content('#view')
+    pg.click('[data-decrm="2"]'); pg.wait_for_timeout(200)
+    out['removed_one'] = '2 pages ready' in pg.text_content('#view') and len(pg.query_selector_all('.decpages li')) == 2
+    pg.click('[data-act=decRead]'); pg.wait_for_timeout(1500)
+    v = pg.text_content('#view')
+    out['disagreement_shown'] = pg.is_visible('fieldset.decalt') and 'Your pages show different amounts' in v and '$335,000' in pg.text_content('fieldset.decalt') and '$350,000' in pg.text_content('fieldset.decalt') and 'page 2' in pg.text_content('fieldset.decalt')
+    out['same_value_no_alarm'] = pg.query_selector('.decrow:has(#dk-limB) fieldset') is None
+    pg.click('[data-act=decApply]'); pg.wait_for_timeout(300)
+    out['must_choose'] = 'Choose which amount is right' in (pg.text_content('.toast') or '') and pg.is_visible('fieldset.decalt')
+    pg.check('fieldset.decalt input[value="1"]'); pg.click('[data-act=decApply]'); pg.wait_for_timeout(800)
+    s = st(); P0 = s['properties'][0]; pol = [x for x in s['policies'] if x['id'] == P0['policyId']][0]
+    out['chosen_applied'] = pol['answers']['limA'] == 350000
+    pg.click('[data-act=decOpen]'); pg.wait_for_timeout(200); pg.click('[data-act=decCancel]'); pg.wait_for_timeout(200)
     out['cancel_back'] = 'What Coast house is covered for' in pg.text_content('#view')
     # 5. Spanish
     pg.evaluate("()=>{ const s=JSON.parse(localStorage.getItem('stormfile_v4')); s.lang='es'; localStorage.setItem('stormfile_v4', JSON.stringify(s)); }")
