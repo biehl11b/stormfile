@@ -90,6 +90,7 @@ jobs:
         working-directory: native
         run: bash scripts/ci-ios.sh 2>&1 | tee build-ios.log
       - name: Upload to App Store Connect (only when the Apple key is set up)
+        if: github.ref == 'refs/heads/main' # test branches only build; nothing goes to Apple
         working-directory: native
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

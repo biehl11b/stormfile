@@ -27,6 +27,11 @@ ruby -e '
     p.save
     puts "Privacy manifest added to the app"
   end
+  ["TextReaderPlugin.swift", "MainViewController.swift"].each do |n|
+    unless g.files.any? { |f| f.path == n }
+      t.source_build_phase.add_file_reference(g.new_reference(n)); puts "Added #{n} to the app"
+    end
+  end
   t.build_configurations.each { |c| c.build_settings["CODE_SIGN_ENTITLEMENTS"] = "App/App.entitlements" }
   p.save
   puts "Entitlements file set (age check)"'

@@ -31,6 +31,15 @@ function patchIOS() {
   // iPhone only (it still runs on iPad in iPhone mode). Avoids needing iPad screenshots and iPad review.
   const pbx = path.join(root, "ios/App/App.xcodeproj/project.pbxproj"); let p = fs.readFileSync(pbx, "utf8");
   p = p.replace(/TARGETED_DEVICE_FAMILY = "1,2";/g, "TARGETED_DEVICE_FAMILY = 1;"); fs.writeFileSync(pbx, p);
+  // StormFile's own phone features: the declarations page reader (Apple Vision, on the phone). ci-ios.sh adds the files
+  // to the Xcode project; the app's first screen uses MainViewController so the reader is registered.
+  for (const f of ["TextReaderPlugin.swift", "MainViewController.swift"]) fs.copyFileSync(path.join(root, "ios-src", f), path.join(root, "ios/App/App", f));
+  const sb = path.join(root, "ios/App/App/Base.lproj/Main.storyboard"); let b = fs.readFileSync(sb, "utf8");
+  if (!b.includes('customClass="MainViewController"')) {
+    b = b.replace(/customClass="CAPBridgeViewController"\s+customModule="Capacitor"/, 'customClass="MainViewController" customModule="App" customModuleProvider="target"');
+    if (!b.includes('customClass="MainViewController"')) throw new Error("Couldn't set the first screen to MainViewController:\n" + b);
+    fs.writeFileSync(sb, b);
+  }
   // Privacy manifest (Apple requires one): no tracking, no data collected, and the system APIs the app's plugins use.
   fs.writeFileSync(path.join(root, "ios/App/App/PrivacyInfo.xcprivacy"), `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -72,6 +81,14 @@ function patchAndroid() {
   fs.writeFileSync(f, s); console.log("Android manifest patched");
   const javaDir = path.join(root, "android/app/src/main/java/com/coastlinecode/stormfile");
   fs.copyFileSync(path.join(root, "android-src/StormFileApp.java"), path.join(javaDir, "StormFileApp.java"));
+  // The declarations page reader (Google ML Kit text recognition, bundled model: works offline and supports 16 KB pages)
+  fs.copyFileSync(path.join(root, "android-src/TextReaderPlugin.java"), path.join(javaDir, "TextReaderPlugin.java"));
+  const gr = path.join(root, "android/app/build.gradle"); let g = fs.readFileSync(gr, "utf8");
+  if (!g.includes("com.google.mlkit:text-recognition")) {
+    g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.mlkit:text-recognition:16.0.1'\n    implementation 'androidx.exifinterface:exifinterface:1.3.7'");
+    if (!g.includes("com.google.mlkit:text-recognition")) throw new Error("Couldn't add ML Kit to build.gradle");
+    fs.writeFileSync(gr, g);
+  }
   // SF_LIFE lines show in the phone log even in the store version, so a start-up problem can be traced.
   const ma = path.join(javaDir, "MainActivity.java"); let m = fs.readFileSync(ma, "utf8");
   if (!m.includes("SF_LIFE")) {
@@ -81,6 +98,7 @@ function patchAndroid() {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         Log.i("SF_LIFE", "onCreate restored=" + (savedInstanceState != null));
+        registerPlugin(TextReaderPlugin.class); // StormFile's declarations page reader
         // If Android restarted the screen, start it fresh: StormFile keeps everything in its own storage. Nothing is lost.
         super.onCreate(null);
         // Android 10 (WebView 74) restarts the screen the very first time the web viewer is used, and the restarted
