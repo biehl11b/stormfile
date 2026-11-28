@@ -7,6 +7,8 @@ adb logcat -c
 adb shell am start -n com.coastlinecode.stormfile/.MainActivity
 sleep 25
 adb exec-out screencap -p > emu/1-first-open.png
+# The declarations page reader (ML Kit) really reads a page on the phone
+node scripts/ocr-check.mjs > emu/ocr.txt 2>&1; echo "ocr exit $?" >> emu/ocr.txt; cat emu/ocr.txt
 adb logcat -d > emu/logcat-full.txt
 grep -E "Capacitor|chromium|Console|StormFile|AndroidRuntime|FATAL" emu/logcat-full.txt > emu/app-log.txt || true
 grep -iE "Uncaught|TypeError|ReferenceError|FATAL EXCEPTION" emu/app-log.txt | grep -v "injecting safe area CSS" | wc -l > emu/error-count.txt || true

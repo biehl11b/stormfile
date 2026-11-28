@@ -30,6 +30,20 @@ img{max-width:100%}
 [hidden]{display:none!important}
 .practicebar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:12px;border:2px solid var(--amber);background:var(--amber-bg);border-radius:12px}
 .pricehint{padding:8px 0}
+label.upload{position:relative}
+label.upload.primary-upload{background:var(--accent);color:var(--accent-fg);border-style:solid;min-height:52px;font-size:1.05em}
+.stepper{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.stepper li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.8em;color:var(--muted);min-width:0}
+.stepper .sn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);font-weight:700;background:var(--surface)}
+.stepper li[aria-current=step]{color:var(--fg);font-weight:700}
+.stepper li[aria-current=step] .sn{border-color:var(--accent);background:var(--accent);color:var(--accent-fg)}
+.decrow{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+.decrow:first-child{border-top:0}
+.decrow.same{opacity:.85}
+.deccheck{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.deccheck input{width:24px;height:24px;flex:none;accent-color:var(--accent)}
+.decsrc{font-style:italic;overflow-wrap:anywhere}
+.decsample{width:100%;max-width:420px;height:auto;display:block;margin-top:8px}
 </style>
 
 <link rel="preload" href="vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>

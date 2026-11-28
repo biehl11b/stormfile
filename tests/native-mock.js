@@ -18,6 +18,8 @@ window.__calls = [];
         if(g.fail === 'request') return Promise.reject(new Error('NETWORK_ERROR'));
         return Promise.resolve(g.status === 'SHARED' ? {status:'SHARED', ageRange:{lowerBound:g.lower, upperBound:g.upper}} : {status:g.status}); }
     },
+    /* Declarations page reader: tests set window.__ocr = function(args){ return {text, lines} } */
+    TextReader: {read: function(a){ window.__calls.push(['TextReader','read',{bytes:(a && a.data || '').length}]); return window.__ocr ? Promise.resolve(window.__ocr(a)) : Promise.reject(new Error('not available')); }},
     TextZoom: {getPreferred: rec('TextZoom','getPreferred', {value:1.6}), set: rec('TextZoom','set', {})}
   };
   window.Capacitor = {isNativePlatform: function(){ return true; }, getPlatform: function(){ return window.__plat || 'ios'; }, Plugins: plugins, registerPlugin: function(n){ return plugins[n]; }};

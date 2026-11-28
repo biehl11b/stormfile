@@ -668,7 +668,9 @@ function viewPolicy(){
   <section class="stack"><p class="label">${esc(P.name)}</p><h1>Add the policy</h1></section>
   <div class="card">
     <p>Grab your <strong>declarations page</strong>. It\u2019s the 1\u20133 page summary your insurer emails or mails at every renewal, with your coverage amounts and deductibles.</p>
-    <button class="primary" data-go="policyForm">Enter it by hand (about 3 minutes)</button>
+    <button class="primary" data-act="decOpen">Read my declarations page</button>
+    <p class="small muted" style="margin-top:-4px">Take a photo of the page or choose the PDF. StormFile fills in the numbers and you check them.</p>
+    <button data-go="policyForm">Enter it by hand (about 3 minutes)</button>
     ${LIVE ? `<label class="upload">Or upload a photo or PDF for Claude to read<input type="file" id="polUpload" accept="image/*,application/pdf"></label>
     <p class="small muted">Claude reads it on your Claude account. The file itself isn\u2019t saved.</p>` : ''}
     <p class="small muted">Everything you enter stays on this phone.</p>
@@ -830,8 +832,10 @@ function viewPolicy(){
     <h3>Update the policy</h3>
     ${LIVE ? `<p class="small muted">Got a renewal? Upload the new declarations page and StormFile rereads it. Policy reads on this account: <span class="num">${S.policyReads}</span>.</p>
     <label class="upload">Upload new declarations page (photo or PDF)<input type="file" id="polUpload" accept="image/*,application/pdf"></label>`
-    : `<p class="small muted">Got a renewal? Change the amounts to match your new declarations page.</p>
-    <button class="small-btn" data-go="policyForm" style="align-self:flex-start">Edit policy details</button>`}
+    : `<p class="small muted">Got a renewal? Take a photo of the new declarations page or choose the PDF. StormFile shows what changed, and you check it before anything updates.</p>`}
+    <button class="primary" data-act="decOpen">Update from my declarations page</button>
+    <button class="small-btn" data-go="policyForm" style="align-self:flex-start">Edit policy details by hand</button>
+    ${(p.decDocs||[]).length ? `<div class="row" style="gap:6px;flex-wrap:wrap">${p.decDocs.map((x,i)=>`<button class="chip ok chipbtn" data-viewfile="${esc(x.id)}" data-cap="${esc('Declarations page ' + (i+1))}">Page ${i+1} you scanned ${esc(fmtDay(x.at))} \u00B7 View</button>`).join('')}</div>` : ''}
   </div>
   <p class="foot">StormFile explains policies in plain words. It is not insurance advice. Confirm coverage with your licensed agent.</p>`;
 }
@@ -1261,7 +1265,8 @@ function viewPolicyForm(){
   const v = k => esc(a[k] == null ? '' : a[k]);
   return `
   <section class="stack"><p class="label">${esc(P.name)}</p><h1>Enter your policy</h1>
-    <p class="small muted">Start with the 5 numbers below. Everything else is optional.</p></section>
+    <p class="small muted">Start with the 5 numbers below. Everything else is optional.</p>
+    <button class="small-btn" type="button" data-act="decOpen" style="align-self:flex-start">Or let StormFile read your declarations page</button></section>
   <form class="stack" id="policyForm" style="gap:16px">
   <div class="card">
     <h2>The 5 numbers that matter</h2>
@@ -1314,6 +1319,18 @@ function viewPolicyForm(){
   <button class="primary" type="submit">Show what I’m covered for</button>
   <button class="ghost" type="button" data-go="policy">Cancel</button>
   </form>`;
+}
+/* Make the policy from the answers and put it on this property (and any others that share an entered policy). */
+function savePolicyAnswers(P, a, logLine){
+  const pol = buildManualPolicy(P, a), old = polOf(P);
+  if(old && old.decDocs && !pol.decDocs) pol.decDocs = old.decDocs;
+  if(old && old.manual){ const others = usersOf(old.id).filter(x=>x.id!==P.id); if(!others.length) S.policies = S.policies.filter(x=>x.id!==old.id); }
+  S.policies.push(pol); logEvt(P, logLine);
+  if(old) usersOf(old.id).forEach(x=>{ if(old.manual) x.policyId = pol.id; });
+  P.policyId = pol.id;
+  if(a.flood==='nfip'||a.flood==='private') P.info.flood = a.flood; else if(a.flood==='no') P.info.flood = 'none';
+  if(a.roofYear){ P.upgrades = (P.upgrades||[]).filter(u=>!/^Roof \(from policy\)/.test(u.n)); }
+  return pol;
 }
 function buildManualPolicy(P, a){
   const cfg = TYPES[P.type], money = n => '$' + Math.round(n).toLocaleString('en-US');
@@ -2292,7 +2309,7 @@ function viewSettings(){
 }
 
 /* ---------- Render + events ---------- */
-const VIEWS = {home:viewHome, policy:viewPolicy, inventory:viewInventory, storm:viewStorm, claim:viewClaim, feedback:viewFeedback, policyForm:viewPolicyForm, settings:viewSettings, resources:viewResources};
+const VIEWS = {decScan:viewDecScan, home:viewHome, policy:viewPolicy, inventory:viewInventory, storm:viewStorm, claim:viewClaim, feedback:viewFeedback, policyForm:viewPolicyForm, settings:viewSettings, resources:viewResources};
 let LIVE = null;
 /* Age check (phone app only): where the law requires it, Apple or Google confirms the person is 18 or older. */
 let AGE_GATE = null;
@@ -2451,6 +2468,296 @@ const READ_ERRORS = {
   cancelled:''
 };
 
+/* ---------- Read a declarations page on the phone (no Claude, no upload) ----------
+   The phone reads the words (Apple Vision on iPhone, Google ML Kit on Android; a PDF's own text anywhere), StormFile puts
+   the table rows back together from where each word sits, picks out the numbers it knows, and the owner checks each one
+   before anything changes. */
+const DEC_PHOTO = () => !!(NAT && NAT.readText);
+let DECSCAN = null; // {files:[File], rows:[], found:[], stage}
+const DEC_MONEY = /\$?\s?(\d{1,3}(?:[,.]\d{3})+|\d{4,7})(\.\d\d)?(?!\s*%)(?![\d/-])/g;
+const decMoneys = (s, min) => { const out = []; let m; DEC_MONEY.lastIndex = 0;
+  while((m = DEC_MONEY.exec(s))){ const v = parseInt(m[1].replace(/[,.]/g,''), 10); if(v >= (min||0) && v < 1e8) out.push({v, cents:!!m[2], at:m.index}); } return out; };
+const decPick = (s, min) => { const a = decMoneys(s, min); if(!a.length) return 0; const whole = a.filter(x=>!x.cents); return (whole[0] || a.reduce((x,y)=>y.v>x.v?y:x)).v; };
+function decRows(lines){
+  const L = (lines||[]).map(l=>typeof l === 'string' ? {t:l} : l).filter(l=>l && (l.t || l.text)).map(l=>({t:String(l.t || l.text).replace(/\s+/g,' ').trim(), x:+l.x||0, y:+l.y||0, h:+l.h||0, w:+l.w||0})).filter(l=>l.t);
+  if(!L.length) return [];
+  if(L.every(l=>!l.x && !l.y)) return L.map(l=>l.t);
+  const mh = L.map(l=>l.h||0.012).sort((a,b)=>a-b)[Math.floor(L.length/2)] || 0.012;
+  L.sort((a,b)=>(a.y + (a.h||mh)/2) - (b.y + (b.h||mh)/2));
+  const rows = [];
+  for(const l of L){ const c = l.y + (l.h||mh)/2, r = rows[rows.length-1];
+    if(r && Math.abs(c - r.c) < Math.max(mh, Math.min(r.h, l.h||mh)) * 0.6){ r.items.push(l); r.c = (r.c*(r.items.length-1) + c) / r.items.length; }
+    else rows.push({c, h:l.h||mh, items:[l]}); }
+  return rows.map(r=>r.items.sort((a,b)=>a.x-b.x).map(i=>i.t).join('   '));
+}
+const DEC_CARRIERS = ['State Farm','Allstate','USAA','Farmers','Nationwide','Liberty Mutual','Travelers','Progressive','Mississippi Windstorm Underwriting Association','Louisiana Citizens','Citizens Property Insurance','Texas Windstorm Insurance Association','Texas FAIR Plan','Alabama Insurance Underwriting Association','Universal Property','American Integrity','Heritage','Tower Hill','Security First','Homeowners Choice','HCI','Olympus','Edison','SafePoint','Southern Fidelity','Florida Peninsula','Cypress','Openly','Kin Insurance','Hippo','Lemonade','Chubb','Erie','Auto-Owners','Shelter','Alfa','Farm Bureau','Assurant','American Strategic','Foremost','Safeco','Germania','Wright Flood','Neptune','National Flood Insurance Program','The Hartford','Hanover','Cincinnati','Selective','Amica','Encompass','Stillwater','Gulfstream','Citizens'];
+const DEC_DATE = '(\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\\.? \\d{1,2},? \\d{4})';
+function decIsoDate(s){
+  let m = String(s).match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/);
+  if(m){ let y = +m[3]; if(y < 100) y += 2000; const mo = +m[1], d = +m[2]; if(mo>=1 && mo<=12 && d>=1 && d<=31) return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`; return ''; }
+  const t = new Date(String(s).replace(/(\d)(st|nd|rd|th)/,'$1').replace('Sept','Sep')); return isNaN(t) ? '' : t.toISOString().slice(0,10);
+}
+/* Picks out what StormFile knows how to use. Each result: {k, val, line} where k is a policy form key. */
+function parseDec(rows, type){
+  const R = rows.map(r=>String(r)), all = R.join('\n'), found = {};
+  const put = (k, val, line) => { if(found[k] == null && val !== '' && val != null && val !== 0) found[k] = {k, val, line:String(line||'').slice(0,140)}; };
+  const rowWith = (re, not, min) => { for(let i=0;i<R.length;i++){ const r = R[i]; if(!re.test(r) || (not && not.test(r))) continue;
+      const lm = r.search(re), after = r.slice(lm); let v = decPick(after, min||100);
+      if(!v && R[i+1] && R[i+1].replace(/[\s$\d,.%()\/-]|included/gi,'').length < 4) v = decPick(R[i+1], min||100); // an amount alone on the line below the label
+      if(v) return {v, line:r}; } return null; };
+  // company
+  for(const c of DEC_CARRIERS){ const re = new RegExp('\\b' + c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '\\b', 'i'); const r = R.find(x=>re.test(x));
+    if(r){ const cell = r.split(/\s{3,}/).find(x=>re.test(x)) || c, full = cell.replace(/^.*?(?=\b[A-Z])/,'').replace(/[,.\s]+$/,'');
+      put('carrier', full.length <= 70 ? full : c, r); break; } }
+  if(!found.carrier){ const r = R.find(x=>/\b(insurance company|mutual|underwriting association|casualty company|indemnity company|assurance company|insurance exchange)\b/i.test(x) && !/agent|agency|producer/i.test(x));
+    const part = r && r.split(/\s{3,}/).find(p=>/insurance|mutual|association|casualty|indemnity|assurance|exchange/i.test(p)); if(part) put('carrier', part.trim().slice(0,70), r); }
+  // policy number
+  for(const r of R){ const m = r.match(/policy\s*(?:number|no\.?|#|num\.?)\s*[:#.]?\s*([A-Z0-9][A-Z0-9 -]{3,30})/i);
+    const n = m && m[1].split(/\s{2,}/)[0].replace(/\s+[A-Za-z]{3,}.*$/,'').trim();
+    if(n && n.length >= 4 && /\d/.test(n)){ put('number', n, r); break; } }
+  // policy form
+  { const m = all.match(/\b(HO|H0|DP|DF)[\s-]?0?([1-8])\b/i); if(m) put('form', `${m[1].toUpperCase().replace('H0','HO').replace('DF','DP')}-${m[2]}`, m[0]);
+    else if(/businessowners?|\bBOP\b/i.test(all)) put('form', 'BOP', 'Businessowners'); }
+  // renewal: the end of the policy period
+  for(const r of R){ const m = r.match(new RegExp(DEC_DATE + '[^\\d\\n]{0,30}?(?:to|thru|through|until|-|–)\\s*' + DEC_DATE, 'i'));
+    if(m){ const d = decIsoDate(m[2]); if(d){ put('renewal', d, r); break; } } }
+  if(!found.renewal) for(const r of R){ const m = r.match(new RegExp('(?:expiration|expires|expiry|renewal)(?: date)?[^\\d\\n]{0,15}' + DEC_DATE, 'i')); if(m){ const d = decIsoDate(m[1]); if(d){ put('renewal', d, r); break; } } }
+  // claims phone
+  for(const r of R){ if(!/claim/i.test(r)) continue; const m = r.match(/(1[\s.-]?)?\(?(8\d\d|[2-9]\d\d)\)?[\s.-]?(\d{3})[\s.-]?(\d{4})/); if(m){ put('claimPhone', `${m[1]?'1-':''}${m[2]}-${m[3]}-${m[4]}`, r); break; } }
+  // coverage limits
+  const CV = type==='business' ? {
+      BLD:[/\bbuilding\b(?! ordinance| code)|\bcoverage a\b/i, /business personal|income|ordinance|code upgrade/i],
+      BPP:[/business personal property|\bBPP\b|contents/i, null],
+      BI:[/business income|loss of income|\bBI\b/i, /extra expense only|waiting/i],
+      EE:[/extra expense/i, null],
+      L:[/liability|each occurrence/i, /aggregate|medical|products/i, 10000] }
+    : {
+      A:[/\b(?:coverage|cov\.?)\s*a\b|\bdwelling\b(?!\s*(fire|policy|type|deductible|year|built|form))/i, /other structures|replacement cost estimate/i],
+      B:[/\b(?:coverage|cov\.?)\s*b\b|other structures/i, null],
+      C:[/\b(?:coverage|cov\.?)\s*c\b|personal property/i, /replacement cost|endorsement|loss settlement/i],
+      D:[/\b(?:coverage|cov\.?)\s*d\b|loss of use|additional living|fair rental value/i, null],
+      [type==='rental'?'L':'E']:[/\b(?:coverage|cov\.?)\s*[eL]\b|personal liability|\bliability\b/i, /medical|aggregate|umbrella/i, 10000],
+      F:[/\b(?:coverage|cov\.?)\s*f\b|medical payments|med\.? pay/i, null, 500] };
+  for(const [k, [re, not, min]] of Object.entries(CV)){ if(type==='rental' && k==='F') continue;
+    const hit = rowWith(re, not, min || 1000); if(hit) put('lim'+k, hit.v, hit.line); }
+  // Coverage D as a percent of A ("20% of Coverage A") or "Actual loss sustained" (no amount to fill in)
+  if(type!=='business' && !found.limD && found.limA){ const r = R.find(x=>/\b(coverage|cov\.?)\s*d\b|loss of use|fair rental/i.test(x)); const m = r && r.match(/(\d{1,2})\s*%/); if(m) put('limD', Math.round(found.limA.val * m[1] / 100), r); }
+  // deductibles
+  const WIND = /hurricane|named storm|windstorm|wind\s*(?:\/|and|&)\s*hail|\bwind\b/i;
+  for(const r of R){ if(!WIND.test(r)) continue;
+    if(/(windstorm|wind\s*(?:\/|and|&)\s*hail|\bwind\b)[^.]{0,40}(exclu|not covered|no coverage)|(exclu)[^.]{0,30}(windstorm|wind)/i.test(r)){ put('wind', {windType:'excluded', windAmt:0}, r); break; }
+    if(!/deduct|%/i.test(r) && !/deduct/i.test(all)) continue;
+    const seg = r.slice(r.search(WIND)); const p = seg.match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
+    if(p && +p[1] > 0 && +p[1] <= 25){ put('wind', {windType:'pct', windAmt:+p[1]}, r); break; }
+    if(/deduct/i.test(r)){ const v = decPick(seg, 100); if(v && v < 200000){ put('wind', {windType:'flat', windAmt:v}, r); break; } } }
+  for(const r of R){ const m = r.match(/(all other perils|all perils|\bAOP\b|other perils|all other losses)/i); if(!m) continue;
+    const v = decPick(r.slice(m.index), 100); if(v && v < 100000){ put('allPerils', v, r); break; } }
+  if(!found.allPerils){ const r = R.find(x=>/deductible/i.test(x) && !WIND.test(x) && !/flood|earthquake|sinkhole/i.test(x)); const v = r && decPick(r.slice(r.search(/deductible/i)), 100); if(v && v < 100000) put('allPerils', v, r); }
+  // other lines on the page
+  { const r = R.find(x=>/ordinance (or|and|\/) law/i.test(x)); if(r) put('ordinance', /not covered|no coverage|excluded|not included|declined/i.test(r) ? 'no' : (/\d/.test(r) || /included|covered/i.test(r)) ? 'yes' : '', r); }
+  if(type==='home'){ const r = R.find(x=>/(personal property|contents)[^.]{0,30}replacement cost|replacement cost[^.]{0,30}(personal property|contents)/i.test(x));
+    if(r) put('contentsRC', /not applicable|no coverage|not covered|excluded|declined|\bN\/?A\b/i.test(r) ? 'acv' : 'rc', r);
+    else { const a = R.find(x=>/(personal property|contents)[^.]{0,30}actual cash value|actual cash value[^.]{0,30}(personal property|contents)/i.test(x)); if(a) put('contentsRC', 'acv', a); } }
+  { const r = R.find(x=>/water back.?up|sewer|sump (pump|overflow)/i.test(x)); if(r) put('waterBackup', /not covered|no coverage|excluded|declined/i.test(r) ? 'no' : (/\d|included/i.test(r) ? 'yes' : ''), r); }
+  if(type!=='business'){ const r = R.find(x=>/\b(mold|fungi|fungus)\b/i.test(x) && /\$|\d{3,}|included/i.test(x)); if(r) put('mold', 'yes', r); }
+  { const s = R.find(x=>/roof[^.]{0,25}(payment )?schedule|roof surfacing/i.test(x));
+    if(s) put('roofPay', /actual cash value/i.test(s) && !/schedule/i.test(s) ? 'acv' : 'schedule', s);
+    else { const a = R.find(x=>/actual cash value[^.]{0,40}roof|roof[^.]{0,40}actual cash value/i.test(x)); if(a) put('roofPay', 'acv', a); } }
+  { const r = R.find(x=>/cosmetic/i.test(x)); if(r) put('roofCosmetic', 'yes', r); }
+  if(type==='business'){ const c = all.match(/coinsurance[^%\d\n]{0,25}(\d{2,3})\s*%/i); if(c && +c[1] >= 50 && +c[1] <= 100) put('coins', +c[1], c[0]);
+    const w = all.match(/waiting period[^\d\n]{0,25}(\d{2,3})\s*(hours|hrs|hour)/i); if(w) put('wait', +w[1], w[0]); }
+  return Object.values(found);
+}
+/* What the owner has now, as policy form answers (from an entered policy, or from a sample or Claude-read one). */
+function answersOf(p){
+  if(!p) return {};
+  if(p.manual && p.answers) return Object.assign({}, p.answers);
+  const a = {carrier:p.carrier||'', number:/^not /i.test(p.number||'') ? '' : (p.number||''), form:p.form||'', renewal:p.renewal||'', claimPhone:p.claimPhone||''};
+  (p.coverages||[]).forEach(c=>{ if(c.key && c.limit) a['lim'+c.key] = c.limit; });
+  const d = p.deductibles || {}; if(d.allPerils) a.allPerils = d.allPerils;
+  if(d.hurricanePct){ a.windType = 'pct'; a.windAmt = d.hurricanePct; } else if(d.hurricaneFlat){ a.windType = 'flat'; a.windAmt = d.hurricaneFlat; }
+  return a;
+}
+const DEC_LABEL = (k, type) => { if(/^lim/.test(k)){ const r = PF_LIMITS[type].find(x=>'lim'+x[0]===k); return r ? r[1] : k; }
+  return ({carrier:'Insurance company', number:'Policy number', form:'Policy type', renewal:'Renewal date (end of the policy period)', claimPhone:'Claims phone',
+    allPerils:'Regular deductible (“all other perils”)', wind:'Hurricane or wind deductible', ordinance:'Ordinance or law coverage',
+    contentsRC:'How your belongings are paid', waterBackup:'Water or sewer backup coverage', mold:'Mold coverage', roofPay:'How roof damage is paid',
+    roofCosmetic:'Cosmetic roof damage exclusion', coins:'Coinsurance', wait:'Business income waiting period'})[k] || k; };
+const DEC_HELP = (k, type) => { if(/^lim/.test(k)){ const r = PF_LIMITS[type].find(x=>'lim'+x[0]===k); return r ? r[3] : ''; }
+  return ({wind:'What you pay first after hurricane or wind damage.', allPerils:'What you pay first for most other damage, like fire or a burst pipe.', renewal:'StormFile reminds you before this date to check your coverage.',
+    ordinance:'Pays extra to rebuild to today’s building code.', contentsRC:'Replacement cost pays the price of new. Actual cash value pays the used value.',
+    roofPay:'Some policies pay less for older roofs.', roofCosmetic:'Dents and marks that don’t cause leaks may not be paid.'})[k] || ''; };
+function decShow(k, val){
+  if(k==='wind') return val.windType==='excluded' ? 'Wind is excluded' : val.windType==='pct' ? `${val.windAmt}%` : val.windType==='flat' ? fmt(val.windAmt) : val.windType==='same' ? 'Same as the regular deductible' : 'Not sure';
+  if(/^lim|allPerils/.test(k)) return fmt(val);
+  if(k==='renewal') return val ? fmtDay(val + 'T12:00:00') : '';
+  if(k==='coins') return val + '%'; if(k==='wait') return val + ' hours';
+  if(k==='contentsRC') return ({rc:'Replacement cost (price of new)', acv:'Actual cash value (used value)'})[val] || 'Not sure';
+  if(k==='roofPay') return ({rc:'Full replacement cost', acv:'Actual cash value', schedule:'A payment schedule by roof age'})[val] || 'Not sure';
+  if(['ordinance','waterBackup','mold','roofCosmetic'].includes(k)) return ({yes:'Yes', no:'No'})[val] || 'Not sure';
+  return String(val == null ? '' : val);
+}
+const decNow = (a, k) => k==='wind' ? (a.windType ? {windType:a.windType, windAmt:a.windAmt||0} : null) : (a[k] == null || a[k] === '' || a[k] === 0 ? null : a[k]);
+const decSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/* Read the chosen pages: PDFs by their own text (page pictures if it's a scan), photos with the phone's text reader. */
+async function decReadFiles(files, step){
+  const lines = []; let page = 0;
+  const readPic = async (blob, n) => {
+    step(`Reading page ${n}…`);
+    let b64;
+    if(blob.size && blob.size <= 8e6 && /jpe?g|png|heic|heif|webp/i.test(blob.type||'image/jpeg')) b64 = await new Promise((ok, no)=>{ const r = new FileReader(); r.onload = ()=>ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+    else { const img = await loadImg(blob); b64 = drawTo(img, 2400).canvas.toDataURL('image/jpeg', 0.9).split(',')[1]; }
+    const r = await NAT.readText(b64);
+    (r && r.lines || []).forEach(l=>lines.push({text:l.text, x:l.x, y:(n-1) + (+l.y||0), w:l.w, h:l.h}));
+  };
+  for(const f of files){
+    const isPdf = f.type==='application/pdf' || /\.pdf$/i.test(f.name||'');
+    if(isPdf){
+      step('Opening the PDF…'); await loadPdfJs();
+      const doc = await window.pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()), isEvalSupported:false}).promise;
+      const pages = Math.min(doc.numPages, 4); let chars = 0; const start = lines.length;
+      for(let n=1; n<=pages; n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:1}), tc = await pg.getTextContent(); page++;
+        for(const it of tc.items){ if(!it.str || !it.str.trim()) continue; const t = it.transform, h = Math.abs(t[3]) || Math.hypot(t[2], t[3]) || 10; chars += it.str.length;
+          lines.push({text:it.str, x:t[4]/vp.width, y:(page-1) + (vp.height - t[5] - h)/vp.height, w:(it.width||0)/vp.width, h:h/vp.height}); } }
+      if(chars < 80){ lines.length = start; page -= pages; // a scanned PDF: read pictures of its pages
+        if(!DEC_PHOTO()) throw new Error('scanned');
+        for(let n=1; n<=Math.min(pages, 3); n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:2}), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+          await pg.render({canvasContext:cv.getContext('2d'), viewport:vp}).promise; page++;
+          await readPic(await new Promise(r=>cv.toBlob(r,'image/jpeg',0.9)), page); } }
+    } else { if(!DEC_PHOTO()) throw new Error('nophoto'); page++; await readPic(f, page); }
+  }
+  return lines;
+}
+async function decStart(newFiles){
+  const P = cur();
+  DECSCAN = {files:(DECSCAN && DECSCAN.stage==='review' ? DECSCAN.files : []).concat(newFiles), stage:'reading', step:'Getting ready…'};
+  render(); window.scrollTo(0,0);
+  const step = t => { DECSCAN.step = t; const el = document.getElementById('decStep'); if(el) el.textContent = t; };
+  try{
+    const lines = await decReadFiles(DECSCAN.files, step);
+    step('Finding your coverage amounts…');
+    const rows = decRows(lines), found = parseDec(rows, P.type);
+    DECSCAN.rows = rows; DECSCAN.found = found;
+    DECSCAN.stage = found.some(f=>/^lim|wind|allPerils/.test(f.k)) ? 'review' : (rows.length ? 'empty' : 'blank');
+  }catch(e){ console.warn(e); DECSCAN.stage = e && e.message==='scanned' ? 'scanned' : e && e.message==='nophoto' ? 'nophoto' : 'error'; }
+  render(); window.scrollTo(0,0);
+  const h = document.getElementById('decHead'); if(h) h.focus({preventScroll:true});
+  toast(DECSCAN.stage==='review' ? `Found ${plural(DECSCAN.found.length,'item')}. Check each one.` : 'Couldn’t find the coverage amounts.');
+}
+/* Save: the owner's checked items go into the policy; everything else stays as it was. The old numbers stay in the record history. */
+function decApply(){
+  const P = cur(), old = polOf(P), a = answersOf(old), changes = [];
+  for(const f of (DECSCAN && DECSCAN.found) || []){
+    const box = document.getElementById('dk-' + f.k); if(!box || !box.checked) continue;
+    let val = f.val; const inp = document.getElementById('dv-' + f.k);
+    if(inp){ const raw = inp.value.trim();
+      if(/^lim|allPerils|coins|wait/.test(f.k)){ const n = parseFloat(raw.replace(/[^0-9.]/g,'')); if(!(n > 0)) continue; val = n; }
+      else if(f.k==='wind'){ const n = parseFloat(raw.replace(/[^0-9.]/g,'')); if(val.windType!=='excluded'){ if(!(n > 0)) continue; val = {windType:/%/.test(raw) || (val.windType==='pct' && n <= 25) ? 'pct' : 'flat', windAmt:n}; if(val.windType==='pct' && n > 25) return toast('That wind percentage looks too high. Enter 5 for 5%.'); } }
+      else if(f.k==='renewal'){ if(!raw) continue; val = raw; }
+      else { if(!raw) continue; val = raw; } }
+    const before = decNow(a, f.k);
+    if(decSame(before, val)) continue;
+    changes.push(`${DEC_LABEL(f.k, P.type)}: ${before == null ? 'blank' : decShow(f.k, before)} → ${decShow(f.k, val)}`);
+    if(f.k==='wind'){ a.windType = val.windType; a.windAmt = val.windAmt; } else a[f.k] = val;
+  }
+  if(!changes.length) return toast('Nothing to change. Your policy already matches.');
+  if(!PF_LIMITS[P.type].some(([k])=>a['lim'+k]>0)) return toast('Check at least one coverage amount.');
+  const files = DECSCAN.files.slice();
+  savePolicyAnswers(P, a, 'Policy updated from the declarations page: ' + changes.join('; '));
+  const pol = polOf(P);
+  Promise.all(files.map(f=>storeDoc(f).catch(()=>null))).then(ds=>{ const ok = ds.filter(Boolean);
+    if(ok.length && pol){ pol.decDocs = ok.map((d,i)=>({id:d.id, at:nowISO(), name:files[i].name || ('Page ' + (i+1))})); save(); render(); } });
+  DECSCAN = null; S.tab = 'policy'; save(); render(); window.scrollTo(0,0);
+  toast(`Updated ${plural(changes.length,'item')}. Here’s what your policy covers now.`);
+}
+const DEC_STEPS = ['Find the page','Take a photo or choose the PDF','Check the numbers'];
+function decStepper(n){ return `<ol class="stepper" aria-label="Steps">${DEC_STEPS.map((t,i)=>`<li${i===n?' aria-current="step"':''}><span class="sn" aria-hidden="true">${i<n?'✓':i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>`; }
+function decSample(){
+  return `<svg class="decsample" viewBox="0 0 320 300" role="img" aria-labelledby="decSampleT"><title id="decSampleT">Example declarations page. At the top: the insurance company, the policy number and the policy period. In the middle: a table of coverages, Coverage A Dwelling through Coverage F. Near the bottom: the deductibles, including the hurricane deductible.</title>
+    <rect x="1" y="1" width="318" height="298" rx="6" fill="#fff" stroke="#9aa7b0"/>
+    <g data-notr="1"><text x="16" y="26" font-size="13" font-weight="700" fill="#1c2b36">HOMEOWNERS POLICY DECLARATIONS</text>
+    <rect x="12" y="36" width="296" height="40" rx="4" fill="none" stroke="#c98a00" stroke-width="2"/>
+    <text x="18" y="52" font-size="10" fill="#1c2b36">Gulf Mutual Insurance Company</text><text x="18" y="68" font-size="10" fill="#1c2b36">Policy No. HO-123456   Policy period 06/01/26 to 06/01/27</text>
+    <rect x="12" y="86" width="296" height="118" rx="4" fill="none" stroke="#0d5c7a" stroke-width="2"/>
+    ${[['A - Dwelling','$300,000'],['B - Other Structures','$30,000'],['C - Personal Property','$150,000'],['D - Loss of Use','$60,000'],['E - Personal Liability','$300,000'],['F - Medical Payments','$5,000']].map(([l,v],i)=>`<text x="18" y="${104+i*17}" font-size="10" fill="#1c2b36">Coverage ${l}</text><text x="300" y="${104+i*17}" font-size="10" fill="#1c2b36" text-anchor="end">${v}</text>`).join('')}
+    <rect x="12" y="214" width="296" height="44" rx="4" fill="none" stroke="#b3261e" stroke-width="2"/>
+    <text x="18" y="232" font-size="10" fill="#1c2b36">Deductibles: All Other Perils $1,000</text><text x="18" y="249" font-size="10" fill="#1c2b36">Hurricane 2% of Coverage A ($6,000)</text>
+    </g><text x="16" y="282" font-size="9" fill="#5a6872">Example only. Yours will look different.</text></svg>
+    <ul class="small" style="margin:8px 0 0;padding-left:18px"><li><strong style="color:#a06e00">Top:</strong> the company, policy number and policy dates.</li><li><strong style="color:var(--accent)">Middle:</strong> the coverage amounts, often called Coverage A through F.</li><li><strong style="color:var(--red)">Bottom:</strong> the deductibles, including hurricane or wind.</li></ul>`;
+}
+function viewDecScan(){
+  const P = cur(), d = DECSCAN || {stage:'start'}, native = DEC_PHOTO(), old = polOf(P), a = answersOf(old);
+  const pick = (more) => `<div class="stack" style="gap:10px">
+      ${native ? `<label class="upload primary-upload">${more?'Take a photo of the next page':'Take a photo of the page'}<input type="file" id="decCam" accept="image/*" capture="environment"></label>
+      <label class="upload">${more?'Choose another photo':'Choose a photo you already took'}<input type="file" id="decLib" accept="image/*"></label>` : ''}
+      <label class="upload">${more?'Choose another PDF':'Choose the PDF from your insurer'}<input type="file" id="decPdf" accept="application/pdf,.pdf"></label>
+    </div>`;
+  const head = (t, sub) => `<section class="stack"><p class="label">${esc(P.name)} · policy</p><h1 id="decHead" tabindex="-1">${esc(t)}</h1>${sub?`<p class="small muted">${sub}</p>`:''}</section>`;
+  if(d.stage==='reading') return `${head('Reading your page')}${decStepper(1)}
+    <div class="card" role="status" aria-live="polite"><div class="spinner"></div><p id="decStep" style="text-align:center">${esc(d.step||'')}</p>
+    <p class="small muted" style="text-align:center">This takes a few seconds. Everything stays on this phone.</p></div>`;
+  if(['empty','blank','error','scanned','nophoto'].includes(d.stage)){
+    const why = {empty:'StormFile read the words on the page but didn’t find coverage amounts or deductibles. It may not be the declarations page, or part of it was cut off.',
+      blank:'No words were found. The photo may be blurry, too dark, or taken at an angle.',
+      error:'Something went wrong reading that file. Try again, or try a different photo or the PDF.',
+      scanned:'That PDF is a picture of the page, and pictures can only be read in the StormFile app on a phone. Open StormFile on your phone, or enter the numbers by hand.',
+      nophoto:'Reading photos works in the StormFile app on your phone. Here, choose the PDF from your insurer, or enter the numbers by hand.'}[d.stage];
+    return `${head('Let’s try that again')}${decStepper(1)}
+    <div class="alert warn" style="background:var(--surface)" role="alert"><p>${esc(why)}</p></div>
+    <div class="card"><h2>Tips</h2><ul class="small" style="padding-left:18px;margin:0">
+      <li>Use the page with “Declarations” at the top and a list of coverages with dollar amounts.</li>
+      <li>Lay it flat in good light. Hold the phone straight above it so the whole page fills the screen.</li>
+      <li>The PDF from your insurer’s website or email reads best.</li></ul></div>
+    <div class="card"><h2>Try again</h2>${pick(false)}</div>
+    <button data-go="policyForm">Enter the numbers by hand</button>
+    <button class="ghost" data-act="decCancel">Cancel</button>`;
+  }
+  if(d.stage==='review'){
+    const found = d.found, keyMissing = [P.type==='business'?'limBLD':'limA', 'wind', 'renewal'].filter(k=>!found.some(f=>f.k===k));
+    const rows = found.map(f=>{ const now = decNow(a, f.k), same = decSame(now, f.val), editable = /^lim|allPerils|coins|wait|wind|number|carrier|claimPhone|renewal|form/.test(f.k) && !(f.k==='wind' && f.val.windType==='excluded');
+      const inVal = f.k==='wind' ? (f.val.windType==='pct' ? f.val.windAmt + '%' : f.val.windAmt) : f.val;
+      return `<div class="decrow${same?' same':''}">
+        <label class="deccheck"><input type="checkbox" id="dk-${esc(f.k)}" ${same?'':'checked'} aria-describedby="dh-${esc(f.k)}"><span><strong>${esc(DEC_LABEL(f.k, P.type))}</strong></span></label>
+        <div class="small" id="dh-${esc(f.k)}">${same ? '<span class="chip ok">No change</span> ' : `Now: <strong>${esc(now == null ? 'blank' : decShow(f.k, now))}</strong> → New: `}<strong>${esc(decShow(f.k, f.val))}</strong>${DEC_HELP(f.k, P.type)?`<br><span class="muted">${esc(DEC_HELP(f.k, P.type))}</span>`:''}</div>
+        ${editable && !same ? `<label class="field small">Fix it if it’s wrong<input id="dv-${esc(f.k)}" ${f.k==='renewal'?'type="date"':/^lim|allPerils|coins|wait/.test(f.k)?'type="number" inputmode="numeric"':f.k==='wind'?'inputmode="decimal"':''} value="${esc(inVal)}"></label>` : ''}
+        <p class="small muted decsrc">Read from: <span data-notr="1">“${esc(f.line)}”</span></p></div>`; }).join('');
+    const changed = found.filter(f=>!decSame(decNow(a, f.k), f.val)).length;
+    return `${head('Check the numbers', 'Compare each one with your page. Uncheck anything that’s wrong, or fix it. Nothing changes until you tap Update my policy.')}${decStepper(2)}
+    <div class="card"><div class="row"><h2>Found ${plural(found.length,'item')}</h2><span class="chip ${changed?'warn':'ok'}">${changed?plural(changed,'change'):'No changes'}</span></div>
+      <div class="stack" style="gap:0">${rows}</div></div>
+    ${keyMissing.length ? `<div class="alert warn" style="background:var(--surface)"><strong>Not found on this page</strong><p class="small">${esc(keyMissing.map(k=>DEC_LABEL(k, P.type)).join(', '))}. ${keyMissing.includes('wind')?'The hurricane deductible is often on page 2. ':''}Add another page, or fill these in by hand after you save.</p></div>` : ''}
+    <button class="primary" data-act="decApply">Update my policy</button>
+    <details class="card"><summary><strong>Add another page</strong></summary><p class="small">If your deductibles or other coverages are on the next page, add it and StormFile reads both together.</p>${pick(true)}</details>
+    <button data-go="policyForm">Fill everything in by hand instead</button>
+    <button class="ghost" data-act="decCancel">Cancel</button>`;
+  }
+  return `${head(old ? 'Update from your declarations page' : 'Read your declarations page', 'StormFile reads the page on this phone and fills in your policy. You check every number first.')}${decStepper(0)}
+    <div class="card">
+      <h2>What you need</h2>
+      <p class="small">Your <strong>declarations page</strong>, sometimes called the “dec page.” It’s the 1 to 3 page summary at the front of your policy with your coverage amounts, deductibles and policy dates. A new one comes every year at renewal.</p>
+      <details><summary>Where do I find it?</summary><ul class="small" style="padding-left:18px">
+        <li>In the renewal packet your insurer mails or emails each year. It’s usually the first page.</li>
+        <li>In your insurance company’s app or website, under Documents or Policy documents. Download the PDF. It reads best.</li>
+        <li>Ask your agent to email it to you. They can usually send it the same day.</li></ul></details>
+      <details><summary>What does it look like?</summary>${decSample()}</details>
+    </div>
+    <div class="card">
+      <h2>Tips for a clear photo</h2>
+      <ol class="steps small"><li>Lay the page flat on a dark table, in good light. Avoid glare and shadows.</li>
+        <li>Hold the phone straight above the page so the whole page fills the screen.</li>
+        <li>Take one photo per page. Start with page 1. You can add page 2 next if your deductibles are there.</li></ol>
+    </div>
+    <div class="card">
+      <h2>${native ? 'Take a photo or choose the PDF' : 'Choose the PDF'}</h2>
+      ${native ? '' : `<p class="small">Reading photos works in the StormFile app on your phone. Here, choose the PDF from your insurer.</p>`}
+      ${pick(false)}
+      <p class="small muted">The page is read on this phone. Nothing is uploaded. A copy is kept with your policy so you can show it later.</p>
+    </div>
+    <button data-go="policyForm">Enter the numbers by hand instead</button>
+    <button class="ghost" data-act="decCancel">Cancel</button>`;
+}
+
+window.SF_DEC = {parseDec, decRows, decReadFiles}; // used by StormFile's own tests
 let readCtl = null;
 async function readDecPage(file, P){
   if(!file) return;
@@ -2563,6 +2870,9 @@ view.addEventListener('click', e=>{
   if(S.practice && e.target.closest('a#ltMail')){ e.preventDefault(); return toast('Practice mode: nothing is sent. End practice to send real letters.'); }
   const t = e.target.closest('button'); if(!t) return;
   const P = cur();
+  if(t.dataset.act==='decOpen'){ DECSCAN = null; return go('decScan'); }
+  if(t.dataset.act==='decCancel'){ DECSCAN = null; return go('policy'); }
+  if(t.dataset.act==='decApply') return decApply();
   if(t.dataset.useprice){ const f = t.closest('form'), inp = f && f.querySelector('input[name=t]'); if(inp){ inp.value = t.dataset.v; f.dataset.tsrc = 'guide'; toast(`New price set to ${fmt(+t.dataset.v)}. Change it if you like.`); } return; }
   if(t.dataset.priceedit){ S.priceEdit = t.dataset.priceedit; save(); return render(); }
   if(t.dataset.act==='priceCancel'){ delete S.priceEdit; save(); return render(); }
@@ -2701,6 +3011,7 @@ view.addEventListener('change', e=>{
   const el = e.target, P = cur();
   const num = v => Math.max(0, parseFloat(v)||0);
   if(el.id==='polUpload'){ if(el.files.length) readDecPage(el.files[0], P); return; }
+  if(el.id==='decCam' || el.id==='decLib' || el.id==='decPdf'){ if(el.files.length) decStart([...el.files]); return; }
   if(el.id==='decUploadNew'){ if(el.files.length) readDecPage(el.files[0], null); return; }
   if(el.id==='stockUpload'){ if(el.files.length){ P.info.stockReport = `${el.files[0].name} · uploaded ${new Date().toLocaleDateString()}`; save(); render(); toast('Stock report saved'); } return; }
   if(el.dataset.itemreceipt){ if(el.files.length){ const [rid,i]=el.dataset.itemreceipt.split(':'); const it = P.rooms.find(x=>x.id===rid).items[+i]; const f = el.files[0];
@@ -2809,15 +3120,8 @@ view.addEventListener('submit', e=>{
     if(!PF_LIMITS[P.type].some(([k])=>a['lim'+k]>0)) return toast('Enter at least one coverage amount.');
     if((a.windType==='pct'||a.windType==='flat') && !a.windAmt) return toast('Enter the wind deductible amount, or choose Not sure.');
     if(a.windType==='pct' && a.windAmt>25) return toast('That wind percentage looks too high. Enter 5 for 5%.');
-    const pol = buildManualPolicy(P, a);
-    const old = polOf(P);
-    if(old && old.manual){ const others = usersOf(old.id).filter(x=>x.id!==P.id); if(!others.length) S.policies = S.policies.filter(x=>x.id!==old.id); }
-    S.policies.push(pol); logEvt(P, old ? 'Policy details updated' : 'Policy entered');
-    if(old) usersOf(old.id).forEach(x=>{ if(old.manual) x.policyId = pol.id; });
-    P.policyId = pol.id;
-    if(a.flood==='nfip'||a.flood==='private') P.info.flood = a.flood; else if(a.flood==='no') P.info.flood = 'none';
     if(n('sqft')) P.info.sqft = n('sqft');
-    if(a.roofYear){ P.upgrades = (P.upgrades||[]).filter(u=>!/^Roof \(from policy\)/.test(u.n)); }
+    savePolicyAnswers(P, a, polOf(P) ? 'Policy details updated' : 'Policy entered');
     S.tab = 'policy'; save(); render(); window.scrollTo(0,0); toast('Here\u2019s what your policy covers.');
   } else if(f.id==='addProp'){
     const name=document.getElementById('apName').value.trim(), type=document.getElementById('apType').value, city=document.getElementById('apAddr').value.trim(), stv=document.getElementById('apState').value;
