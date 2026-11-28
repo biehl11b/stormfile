@@ -1430,6 +1430,18 @@ window.SF_ES = {
 "Vehicles aren’t covered by a property policy. They need auto or RV coverage with comprehensive.": "Los vehículos no los cubre una póliza de propiedad. Necesitan cobertura de auto o RV con cobertura amplia (comprehensive).",
 "house coverage": "la cobertura de la casa",
 "This kind of policy almost never covers flood. Check whether you have a separate flood policy.": "Este tipo de póliza casi nunca cubre inundaciones. Revise si tiene una póliza de inundación aparte.",
+// ---- Property street address
+"Street address": "Dirección (calle y número)",
+"ZIP code": "Código postal",
+"Street address (optional)": "Dirección (opcional)",
+"ZIP code (optional)": "Código postal (opcional)",
+"The street address goes on your claim packet and letters, so the insurance company knows exactly which property. It stays on this phone. Your state sets which storm and fire seasons StormFile reminds you about.": "La dirección va en su paquete del reclamo y en sus cartas, para que la compañía de seguros sepa exactamente cuál propiedad es. Se queda en este teléfono. Su estado define de qué temporadas de tormentas e incendios le recuerda StormFile.",
+"Edit name and address": "Editar nombre y dirección",
+"Edit name and address (add the street address)": "Editar nombre y dirección (agregar la dirección)",
+"Enter a 5-digit ZIP code, or leave it blank.": "Escriba un código postal de 5 dígitos, o déjelo en blanco.",
+"Property address": "Dirección de la propiedad",
+"123 Beach Blvd": "Ej.: 123 Beach Blvd",
+"456 Main St": "Ej.: 456 Main St",
 // ---- Months
 "January": "enero", "February": "febrero", "March": "marzo", "April": "abril", "May": "mayo", "June": "junio",
 "July": "julio", "August": "agosto", "September": "septiembre", "October": "octubre", "November": "noviembre", "December": "diciembre"

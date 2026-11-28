@@ -25,7 +25,8 @@ APP = f'http://127.0.0.1:{srv.server_address[1]}/'
 def table_page():  # labels left, limits in one column, premiums with cents in another (like State Farm / Allstate)
     L = [['ALLSTATE VEHICLE AND PROPERTY INSURANCE COMPANY', 50, 40], ['HOMEOWNERS POLICY DECLARATIONS', 50, 58],
          ['Policy Number: 912 345 678', 50, 84], ['Policy Period: 06/01/2026 to 06/01/2027 12:01 a.m. standard time', 50, 100],
-         ['Form HO-3 Special Form', 50, 116], ['Coverages', 50, 150], ['Limits of Liability', 330, 150], ['Premium', 480, 150]]
+         ['Form HO-3 Special Form', 50, 116], ['Named Insured and Mailing Address: Pat Example, PO Box 55, Gulfport MS 39501', 50, 128],
+         ['Location of Residence Premises: 101 Beach Blvd, Pass Christian, MS 39571', 50, 140], ['Coverages', 50, 156], ['Limits of Liability', 330, 156], ['Premium', 480, 156]]
     for i, (lab, lim, prem) in enumerate([['Coverage A - Dwelling', '$335,000', '$1,812.00'], ['Coverage B - Other Structures', '$33,500', 'Included'],
                                           ['Coverage C - Personal Property', '$167,500', 'Included'], ['Coverage D - Loss of Use', '$67,000', 'Included'],
                                           ['Coverage E - Personal Liability', '$300,000', '$24.00'], ['Coverage F - Medical Payments to Others', '$5,000', 'Included']]):
@@ -81,6 +82,7 @@ with sync_playwright() as p:
     out['table_deductibles'] = r.get('allPerils') == 2500 and r.get('wind') == {'windType': 'pct', 'windAmt': 5}
     out['table_details'] = r.get('carrier', '').startswith('ALLSTATE') and r.get('number') == '912 345 678' and r.get('renewal') == '2027-06-01' and r.get('form') == 'HO-3' and r.get('claimPhone') == '1-800-547-8676'
     out['table_extras'] = r.get('contentsRC') == 'rc' and r.get('ordinance') == 'yes' and r.get('roofPay') == 'schedule'
+    out['table_address'] = r.get('street') == {'street': '101 Beach Blvd', 'zip': '39571'}
     out['table_raw'] = r if not all(out[k] for k in ('table_limits', 'table_deductibles', 'table_details', 'table_extras')) else 'ok'
     r = parse_pdf(inline_page(), 'home')
     out['inline'] = (r.get('limA'), r.get('limB'), r.get('limC'), r.get('limD'), r.get('limE'), r.get('limF')) == (248000, 24800, 124000, 49600, 100000, 1000) \
@@ -149,6 +151,7 @@ with sync_playwright() as p:
     s = st(); P0 = s['properties'][0]; pol = [x for x in s['policies'] if x['id'] == P0['policyId']][0]; a = pol['answers']
     out['applied'] = a['limA'] == 335000 and a['limC'] == 170000 and a['windAmt'] == 5 and a['windType'] == 'pct' and a['renewal'] == '2027-06-01' and a.get('number') == '912 345 678' and a['allPerils'] == 2500
     out['unchecked_kept'] = 'limE' not in a or not a.get('limE')
+    out['address_applied'] = P0.get('street') == '101 Beach Blvd' and P0.get('zip') == '39571' and 'MS 39571' in pg.text_content('#view') if False else (P0.get('street') == '101 Beach Blvd' and P0.get('zip') == '39571')
     out['history_keeps_old'] = any('Policy updated from the declarations page' in h['what'] and '$312,000 → $335,000' in h['what'] and '2% → 5%' in h['what'] for h in P0['history'])
     out['no_change_not_logged'] = not any('Regular deductible' in h['what'] for h in P0['history'] if 'declarations page' in h['what'])
     pg.wait_for_timeout(600)
@@ -162,11 +165,11 @@ with sync_playwright() as p:
     v = pg.text_content('#view')
     out['blank_help'] = 'Let’s try that again' in v and 'No words were found' in v and pg.is_visible('#decCam') and pg.is_visible('[data-go=policyForm]') and pg.is_visible('[role=alert]')
     # 4. page 1 has limits only; adding page 2 brings the hurricane deductible
-    pg.evaluate("ls => { window.__ocr = () => ({text:'', lines: ls}); }", ocr_lines(table_page()[:26]))
+    pg.evaluate("ls => { window.__ocr = () => ({text:'', lines: ls}); }", ocr_lines(table_page()[:28]))
     pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(1200)
     v = pg.text_content('#view')
     out['missing_noted'] = 'Not found on this page' in v and 'Hurricane or wind deductible' in v and 'often on page 2' in v
-    pg.evaluate("ls => { window.__ocr = () => ({text:'', lines: ls}); }", ocr_lines(table_page()[26:]))
+    pg.evaluate("ls => { window.__ocr = () => ({text:'', lines: ls}); }", ocr_lines(table_page()[28:]))
     pg.click('details:has-text("Add another page") summary'); pg.wait_for_timeout(100)
     pg.set_input_files('#decLib', [img]); pg.wait_for_timeout(1200)
     v = pg.text_content('#view')

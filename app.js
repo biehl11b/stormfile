@@ -145,6 +145,8 @@ function load(){
 }
 function save(){ try{ localStorage.setItem('stormfile_v4', JSON.stringify(S)); }catch(e){} }
 const cur = () => S.properties.find(p=>p.id===S.current) || S.properties[0];
+/* The property's full address for the claim packet and letters: street (if entered), city, state and ZIP. */
+const fullAddr = P => { const cs = String((P && P.address) || '').replace(/^Add your city$|^From uploaded policy$/, ''); return [P && P.street, cs + (P && P.zip ? ' ' + P.zip : '')].map(x=>String(x||'').trim()).filter(Boolean).join(', '); };
 const polOf = P => (P && P.policyId) ? (S.policies.find(x=>x.id===P.policyId) || null) : null;
 const usersOf = id => S.properties.filter(x=>x.policyId===id);
 const polLabel = p => `${p.form} · ${p.number}`;
@@ -537,19 +539,23 @@ function viewHome(){
   const next = ts.filter(t=>!t.done);
   return `
   <section class="stack">
-    <p class="label">${esc(cfg.label)} · ${esc(P.address)}</p>
+    <p class="label">${esc(cfg.label)} · ${esc(fullAddr(P))}</p>
     <h1>${esc(P.name)}</h1>
-    ${S.renaming?'':`<button class="src" data-act="rename" style="align-self:flex-start">Edit name and city</button>`}
+    ${S.renaming?'':`<button class="src" data-act="rename" style="align-self:flex-start">${P.street?'Edit name and address':'Edit name and address (add the street address)'}</button>`}
   </section>
   ${S.renaming ? `<div class="card" style="border-color:var(--accent)">
     <h2>About this property</h2>
     <label class="field">Name<input id="rnName" value="${esc(P.name)}" placeholder="e.g. Our house"></label>
+    <label class="field">Street address<input id="rnStreet" value="${esc(P.street||'')}" placeholder="123 Beach Blvd" autocomplete="address-line1"></label>
     <div class="grid2">
       <label class="field">Type<select id="rnType"><option value="home" ${P.type==='home'?'selected':''}>Home I live in</option><option value="rental" ${P.type==='rental'?'selected':''}>Rental I own</option><option value="business" ${P.type==='business'?'selected':''}>Business</option></select></label>
       <label class="field">City<input id="rnAddr" value="${esc(String(P.address==='Add your city'?'':P.address).replace(/,\s*[A-Za-z]{2}\s*$/,''))}" placeholder="Pass Christian" autocomplete="address-level2"></label>
     </div>
-    <label class="field">State<select id="rnState">${stateOptions(stateOf(P))}</select></label>
-    <p class="small muted">Your state sets which storm and fire seasons StormFile reminds you about.</p>
+    <div class="grid2">
+      <label class="field">State<select id="rnState">${stateOptions(stateOf(P))}</select></label>
+      <label class="field">ZIP code<input id="rnZip" value="${esc(P.zip||'')}" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="39571"></label>
+    </div>
+    <p class="small muted">The street address goes on your claim packet and letters, so the insurance company knows exactly which property. It stays on this phone. Your state sets which storm and fire seasons StormFile reminds you about.</p>
     <button class="primary" data-act="saveName">Save and add the policy</button>
   </div>` : ''}
   ${INSTALLED ? '' : `<div class="card" style="border-color:var(--accent)">
@@ -638,17 +644,21 @@ function viewHome(){
     <div class="stack">
     ${S.properties.map(p=>{ const s=score(p), l=levelFor(p); return `<button class="prop" data-prop="${p.id}" aria-current="${p.id===P.id}">
       <div class="stack" style="gap:0;min-width:0"><span class="typetag" data-es="${({home:'Casa',rental:'Alquiler',business:'Negocio'})[p.type]||''}">${esc(TYPES[p.type].label)}</span><strong>${esc(p.name)}</strong>
-        <span class="small muted">${esc(p.address)}${DEMO()&&active()&&p.inPath?' · <span style="color:var(--red);font-weight:600">In storm path</span>':''}</span></div>
+        <span class="small muted">${esc(fullAddr(p))}${DEMO()&&active()&&p.inPath?' · <span style="color:var(--red);font-weight:600">In storm path</span>':''}</span></div>
       <span class="sc" style="color:var(--${s>=80?'green':s>=50?'amber':'red'})">${s}</span></button>`;}).join('')}
     </div>
     <details class="add" ${S.openAdd?'open':''}><summary>+ Add a property</summary>
       <form class="stack" id="addProp">
         <label class="field">Name<input id="apName" placeholder="e.g. Camp house" required></label>
+        <label class="field">Street address (optional)<input id="apStreet" placeholder="456 Main St" autocomplete="off"></label>
         <div class="grid2">
           <label class="field">Type<select id="apType"><option value="home">Home</option><option value="rental">Rental</option><option value="business">Business</option></select></label>
           <label class="field">City<input id="apAddr" placeholder="Biloxi" required></label>
         </div>
-        <label class="field">State<select id="apState" required>${stateOptions(stateOf(P))}</select></label>
+        <div class="grid2">
+          <label class="field">State<select id="apState" required>${stateOptions(stateOf(P))}</select></label>
+          <label class="field">ZIP code (optional)<input id="apZip" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+        </div>
         <label class="field">Insurance policy
           <select id="apPolicy">
             <option value="">Its own policy (upload next)</option>
@@ -846,7 +856,7 @@ function roofMail(P, y){
   const lines = [];
   ROOF_SHOTS.forEach(([k,t])=>((r.shots||{})[k]||[]).map(photoObj).forEach(o=>{ if(o.fp) lines.push(`${t}: ${o.taken?'taken '+fmtDay(o.taken)+', ':''}saved ${fmtWhen(o.addedAt)}${o.gps?`, location ${o.gps.lat}, ${o.gps.lng}`:''}\nFingerprint: ${o.fp}`); }));
   if(!lines.length) return '';
-  const body = `Roof photos for ${P.name}${/\d/.test(P.address||'')?' ('+P.address+')':''}, ${y} check-up.\n\n${lines.join('\n\n')}\n\nEach fingerprint is a SHA-256 code StormFile made from the full-size photo when it was saved. If a photo is changed later, its code no longer matches. Keep this email: its date shows the photos existed by then.`;
+  const body = `Roof photos for ${P.name}${(P.street || /\d/.test(P.address||''))?' ('+fullAddr(P)+')':''}, ${y} check-up.\n\n${lines.join('\n\n')}\n\nEach fingerprint is a SHA-256 code StormFile made from the full-size photo when it was saved. If a photo is changed later, its code no longer matches. Keep this email: its date shows the photos existed by then.`;
   return `mailto:${encodeURIComponent((S.me||{}).email||'')}?subject=${encodeURIComponent(`Roof photo fingerprints - ${P.name} - ${y}`)}&body=${encodeURIComponent(body)}`;
 }
 function roofCard(P){
@@ -1056,7 +1066,7 @@ function viewStorm(){
   </div>`}
   ${demo && active() && S.properties.length>1 ? `<div class="card"><h3>Your properties in the path</h3>
     <div class="stack">${S.properties.map(p=>`<button class="prop" data-prop="${p.id}" aria-current="${p.id===P.id}">
-      <div class="stack" style="gap:0;min-width:0"><strong>${esc(p.name)}</strong><span class="small muted">${esc(p.address)}</span></div>
+      <div class="stack" style="gap:0;min-width:0"><strong>${esc(p.name)}</strong><span class="small muted">${esc(fullAddr(p))}</span></div>
       <span class="chip ${p.inPath?'bad':'ok'}">${p.inPath?LEVELS[S.threat].short:'Not in path'}</span></button>`).join('')}</div>
     <p class="small muted">${inPath.length} of ${S.properties.length} properties get daily alerts.</p></div>`:''}
   <div class="card">
@@ -1584,7 +1594,7 @@ async function makeClaimPacket(P, opt){
   newPage();
   page.drawRectangle({x:0, y:H-8, width:W, height:8, color:accent});
   text('CLAIM RECORD', {size:10, bold:true, color:mute}); gap(2);
-  text(P.name, {size:24, bold:true}); text(`${cfg.label} - ${P.address}`, {size:12, color:mute}); gap(14);
+  text(P.name, {size:24, bold:true}); text(`${cfg.label} - ${fullAddr(P)}`, {size:12, color:mute}); gap(14);
   kv('Policyholder', me.name); kv('Phone', me.phone); kv('Email', me.email); kv('Mailing address', me.mail);
   gap(6);
   if(pol){ kv('Insurance company', pol.carrier); kv('Policy', `${pol.form} - ${pol.number}`); if(pol.agent && !/^Not /.test(pol.agent)) kv('Agent', pol.agent); }
@@ -1803,7 +1813,7 @@ function ltMailto(P){ const cl = P.claim, k = LETTERS[S.ltKind] && (!LETTERS[S.l
 function packetMessage(P, opt){
   const cl = P.claim || {}, pol = polOf(P), me = S.me || {};
   const ref = [pol && pol.carrier && !/^Your insurer/.test(pol.carrier) ? `Insurance company: ${pol.carrier}` : '', pol && pol.number && pol.number!=='Not entered' ? `Policy number: ${pol.number}` : '',
-    cl.number ? `Claim number: ${cl.number}` : '', cl.dateOfLoss ? `Date of loss: ${fmtDay(cl.dateOfLoss+'T12:00:00')}` : '', /\d/.test(P.address||'') ? `Property: ${P.address}` : ''].filter(Boolean).join('\n');
+    cl.number ? `Claim number: ${cl.number}` : '', cl.dateOfLoss ? `Date of loss: ${fmtDay(cl.dateOfLoss+'T12:00:00')}` : '', (P.street || /\d/.test(P.address||'')) ? `Property: ${fullAddr(P)}` : ''].filter(Boolean).join('\n');
   const parts = [opt.policy && 'a policy summary', 'a room-by-room contents list', opt.photos && 'dated photos', opt.receipts && 'receipt images', opt.history && 'the record history'].filter(Boolean);
   const list = parts.length > 1 ? parts.slice(0,-1).join(', ') + ' and ' + parts[parts.length-1] : parts[0];
   const sig = ['Thank you,', me.name || '', me.phone || '', me.email || ''].filter(Boolean).join('\n');
@@ -1814,7 +1824,7 @@ function packetMessage(P, opt){
 function letterText(P, kind, extra){
   const cl = P.claim, pol = polOf(P), me = S.me || {}, dt = new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   const to = kind==='complaint' ? 'Dear Consumer Services,' : cl.adjuster ? `Dear ${cl.adjuster},` : 'Dear Claims Department,';
-  const ref = [pol && pol.carrier && !/^Your insurer/.test(pol.carrier) ? `Insurance company: ${pol.carrier}` : '', pol && pol.number && pol.number!=='Not entered' ? `Policy number: ${pol.number}` : '', cl.number ? `Claim number: ${cl.number}` : '', cl.dateOfLoss ? `Date of loss: ${fmtDay(cl.dateOfLoss+'T12:00:00')}` : '', `Property: ${P.name}${P.address && P.address!=='Add your city' ? ', '+P.address : ''}`].filter(Boolean).join('\n');
+  const ref = [pol && pol.carrier && !/^Your insurer/.test(pol.carrier) ? `Insurance company: ${pol.carrier}` : '', pol && pol.number && pol.number!=='Not entered' ? `Policy number: ${pol.number}` : '', cl.number ? `Claim number: ${cl.number}` : '', cl.dateOfLoss ? `Date of loss: ${fmtDay(cl.dateOfLoss+'T12:00:00')}` : '', `Property: ${P.street ? fullAddr(P) : P.name + (fullAddr(P) ? ', ' + fullAddr(P) : '')}`].filter(Boolean).join('\n');
   const sig = ['Sincerely,', me.name || '[Your name]', me.phone || '', me.email || '', me.mail ? 'Mailing address: '+me.mail : ''].filter(Boolean).join('\n');
   const last = (cl.log||[]).slice(-1)[0];
   const daysSince = cl.dateOfLoss ? Math.max(0, Math.floor((Date.now()-at9(cl.dateOfLoss).getTime())/86400000)) : null;
@@ -2498,7 +2508,7 @@ function decIsoDate(s){
   const t = new Date(String(s).replace(/(\d)(st|nd|rd|th)/,'$1').replace('Sept','Sep')); return isNaN(t) ? '' : t.toISOString().slice(0,10);
 }
 /* Picks out what StormFile knows how to use. Each result: {k, val, line} where k is a policy form key. */
-function parseDec(rows, type){
+function parseDec(rows, type, city){
   const R = rows.map(r=>String(r)), all = R.join('\n'), found = {};
   const put = (k, val, line) => { if(found[k] == null && val !== '' && val != null && val !== 0) found[k] = {k, val, line:String(line||'').slice(0,140)}; };
   const rowWith = (re, not, min) => { for(let i=0;i<R.length;i++){ const r = R[i]; if(!re.test(r) || (not && not.test(r))) continue;
@@ -2518,6 +2528,15 @@ function parseDec(rows, type){
   // policy form
   { const m = all.match(/\b(HO|H0|DP|DF)[\s-]?0?([1-8])\b/i); if(m) put('form', `${m[1].toUpperCase().replace('H0','HO').replace('DF','DP')}-${m[2]}`, m[0]);
     else if(/businessowners?|\bBOP\b/i.test(all)) put('form', 'BOP', 'Businessowners'); }
+  // the insured property's street address (the "location" line, never the mailing address)
+  for(let i=0;i<R.length;i++){ const r = R[i], m = r.match(/(?:location of (?:the )?(?:residence )?premises|residence premises|(?:property|insured|risk|described|dwelling|premises)\s+(?:location|address))[^:\d\n]{0,12}:?\s*(.*)$/i);
+    if(!m) continue; let rest = m[1].trim();
+    if(!/^\d+[A-Z]?\s+\S/i.test(rest) && R[i+1] && /^\d+[A-Z]?\s+\S/i.test(R[i+1].trim())) rest = R[i+1].trim() + (R[i+2] ? '   ' + R[i+2].trim() : '');
+    if(!/^\d+[A-Z]?\s+\S/i.test(rest)) continue;
+    const zm = rest.match(/\b[A-Z]{2}\s*,?\s+(\d{5})(?:-\d{4})?\b/);
+    let st = rest.split(/\s{2,}|,/)[0].replace(/,?\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?\s*$/,'').trim();
+    if(city){ const cre = new RegExp('\\s+' + city.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '$', 'i'); st = st.replace(cre, '').trim(); }
+    if(st.length >= 5 && st.length <= 80){ put('street', {street:st, zip:zm ? zm[1] : ''}, r); break; } }
   // renewal: the end of the policy period
   for(const r of R){ const m = r.match(new RegExp(DEC_DATE + '[^\\d\\n]{0,30}?(?:to|thru|through|until|-|–)\\s*' + DEC_DATE, 'i'));
     if(m){ const d = decIsoDate(m[2]); if(d){ put('renewal', d, r); break; } } }
@@ -2579,7 +2598,7 @@ function answersOf(p){
   return a;
 }
 const DEC_LABEL = (k, type) => { if(/^lim/.test(k)){ const r = PF_LIMITS[type].find(x=>'lim'+x[0]===k); return r ? r[1] : k; }
-  return ({carrier:'Insurance company', number:'Policy number', form:'Policy type', renewal:'Renewal date (end of the policy period)', claimPhone:'Claims phone',
+  return ({street:'Property address', carrier:'Insurance company', number:'Policy number', form:'Policy type', renewal:'Renewal date (end of the policy period)', claimPhone:'Claims phone',
     allPerils:'Regular deductible (“all other perils”)', wind:'Hurricane or wind deductible', ordinance:'Ordinance or law coverage',
     contentsRC:'How your belongings are paid', waterBackup:'Water or sewer backup coverage', mold:'Mold coverage', roofPay:'How roof damage is paid',
     roofCosmetic:'Cosmetic roof damage exclusion', coins:'Coinsurance', wait:'Business income waiting period'})[k] || k; };
@@ -2588,6 +2607,7 @@ const DEC_HELP = (k, type) => { if(/^lim/.test(k)){ const r = PF_LIMITS[type].fi
     ordinance:'Pays extra to rebuild to today’s building code.', contentsRC:'Replacement cost pays the price of new. Actual cash value pays the used value.',
     roofPay:'Some policies pay less for older roofs.', roofCosmetic:'Dents and marks that don’t cause leaks may not be paid.'})[k] || ''; };
 function decShow(k, val){
+  if(k==='street') return [val.street, val.zip].filter(Boolean).join(', ');
   if(k==='wind') return val.windType==='excluded' ? 'Wind is excluded' : val.windType==='pct' ? `${val.windAmt}%` : val.windType==='flat' ? fmt(val.windAmt) : val.windType==='same' ? 'Same as the regular deductible' : 'Not sure';
   if(/^lim|allPerils/.test(k)) return fmt(val);
   if(k==='renewal') return val ? fmtDay(val + 'T12:00:00') : '';
@@ -2597,7 +2617,7 @@ function decShow(k, val){
   if(['ordinance','waterBackup','mold','roofCosmetic'].includes(k)) return ({yes:'Yes', no:'No'})[val] || 'Not sure';
   return String(val == null ? '' : val);
 }
-const decNow = (a, k) => k==='wind' ? (a.windType ? {windType:a.windType, windAmt:a.windAmt||0} : null) : (a[k] == null || a[k] === '' || a[k] === 0 ? null : a[k]);
+const decNow = (a, k, P) => k==='street' ? (P && P.street ? {street:P.street, zip:P.zip||''} : null) : k==='wind' ? (a.windType ? {windType:a.windType, windAmt:a.windAmt||0} : null) : (a[k] == null || a[k] === '' || a[k] === 0 ? null : a[k]);
 const decSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 /* Read the chosen pages: PDFs by their own text (page pictures if it's a scan), photos with the phone's text reader. */
 async function decReadFiles(files, step){
@@ -2636,7 +2656,7 @@ async function decStart(newFiles){
   try{
     const lines = await decReadFiles(DECSCAN.files, step);
     step('Finding your coverage amounts…');
-    const rows = decRows(lines), found = parseDec(rows, P.type);
+    const rows = decRows(lines), found = parseDec(rows, P.type, String(P.address||'').replace(/,\s*[A-Za-z]{2}\s*$/,'').replace(/^Add your city$/,''));
     DECSCAN.rows = rows; DECSCAN.found = found;
     DECSCAN.stage = found.some(f=>/^lim|wind|allPerils/.test(f.k)) ? 'review' : (rows.length ? 'empty' : 'blank');
   }catch(e){ console.warn(e); DECSCAN.stage = e && e.message==='scanned' ? 'scanned' : e && e.message==='nophoto' ? 'nophoto' : 'error'; }
@@ -2654,10 +2674,12 @@ function decApply(){
       if(/^lim|allPerils|coins|wait/.test(f.k)){ const n = parseFloat(raw.replace(/[^0-9.]/g,'')); if(!(n > 0)) continue; val = n; }
       else if(f.k==='wind'){ const n = parseFloat(raw.replace(/[^0-9.]/g,'')); if(val.windType!=='excluded'){ if(!(n > 0)) continue; val = {windType:/%/.test(raw) || (val.windType==='pct' && n <= 25) ? 'pct' : 'flat', windAmt:n}; if(val.windType==='pct' && n > 25) return toast('That wind percentage looks too high. Enter 5 for 5%.'); } }
       else if(f.k==='renewal'){ if(!raw) continue; val = raw; }
+      else if(f.k==='street'){ if(!raw) continue; val = {street:raw.replace(/\s+/g,' ').slice(0,120), zip:f.val.zip}; }
       else { if(!raw) continue; val = raw; } }
-    const before = decNow(a, f.k);
+    const before = decNow(a, f.k, P);
     if(decSame(before, val)) continue;
     changes.push(`${DEC_LABEL(f.k, P.type)}: ${before == null ? 'blank' : decShow(f.k, before)} → ${decShow(f.k, val)}`);
+    if(f.k==='street'){ P.street = val.street; if(val.zip) P.zip = val.zip; continue; }
     if(f.k==='wind'){ a.windType = val.windType; a.windAmt = val.windAmt; } else a[f.k] = val;
   }
   if(!changes.length) return toast('Nothing to change. Your policy already matches.');
@@ -2713,16 +2735,16 @@ function viewDecScan(){
     <button class="ghost" data-act="decCancel">Cancel</button>`;
   }
   if(d.stage==='review'){
-    const ORDER = k => /^lim/.test(k) ? 0 : k==='wind' ? 1 : k==='allPerils' ? 2 : k==='renewal' ? 3 : 4;
+    const ORDER = k => /^lim/.test(k) ? 0 : k==='wind' ? 1 : k==='allPerils' ? 2 : k==='renewal' ? 3 : k==='street' ? 4 : 5;
     const found = d.found.slice().sort((x,y)=>ORDER(x.k)-ORDER(y.k)), keyMissing = [P.type==='business'?'limBLD':'limA', 'wind', 'renewal'].filter(k=>!found.some(f=>f.k===k));
-    const rows = found.map(f=>{ const now = decNow(a, f.k), same = decSame(now, f.val), editable = /^lim|allPerils|coins|wait|wind|number|carrier|claimPhone|renewal|form/.test(f.k) && !(f.k==='wind' && f.val.windType==='excluded');
-      const inVal = f.k==='wind' ? (f.val.windType==='pct' ? f.val.windAmt + '%' : f.val.windAmt) : f.val;
+    const rows = found.map(f=>{ const now = decNow(a, f.k, P), same = decSame(now, f.val), editable = /^lim|allPerils|coins|wait|wind|number|carrier|claimPhone|renewal|form|street/.test(f.k) && !(f.k==='wind' && f.val.windType==='excluded');
+      const inVal = f.k==='wind' ? (f.val.windType==='pct' ? f.val.windAmt + '%' : f.val.windAmt) : f.k==='street' ? f.val.street : f.val;
       return `<div class="decrow${same?' same':''}">
         <label class="deccheck"><input type="checkbox" id="dk-${esc(f.k)}" ${same?'':'checked'} aria-describedby="dh-${esc(f.k)}"><span><strong>${esc(DEC_LABEL(f.k, P.type))}</strong></span></label>
         <div class="small" id="dh-${esc(f.k)}">${same ? '<span class="chip ok">No change</span> ' : `Now: <strong>${esc(now == null ? 'blank' : decShow(f.k, now))}</strong> → New: `}<strong>${esc(decShow(f.k, f.val))}</strong>${DEC_HELP(f.k, P.type)?`<br><span class="muted">${esc(DEC_HELP(f.k, P.type))}</span>`:''}</div>
         ${editable && !same ? `<details class="decfix"><summary>Fix it if it’s wrong</summary><label class="field small"><span class="sr-only">${esc(DEC_LABEL(f.k, P.type))}</span><input id="dv-${esc(f.k)}" ${f.k==='renewal'?'type="date"':/^lim|allPerils|coins|wait/.test(f.k)?'type="number" inputmode="numeric"':f.k==='wind'?'inputmode="decimal"':''} value="${esc(inVal)}"></label></details>` : ''}
         <p class="small muted decsrc">Read from: <span data-notr="1">“${esc(f.line)}”</span></p></div>`; }).join('');
-    const changed = found.filter(f=>!decSame(decNow(a, f.k), f.val)).length;
+    const changed = found.filter(f=>!decSame(decNow(a, f.k, P), f.val)).length;
     return `${head('Check the numbers', 'Compare each one with your page. Uncheck anything that’s wrong, or fix it. Nothing changes until you tap Update my policy.')}${decStepper(2)}
     <div class="card"><div class="row"><h2>Found ${plural(found.length,'item')}</h2><span class="chip ${changed?'warn':'ok'}">${changed?plural(changed,'change'):'No changes'}</span></div>
       <div class="stack" style="gap:0">${rows}</div></div>
@@ -2895,7 +2917,11 @@ view.addEventListener('click', e=>{
   }
   if(t.dataset.act==='saveName'){
     const n = document.getElementById('rnName').value.trim(), a = document.getElementById('rnAddr').value.trim(), ty = document.getElementById('rnType').value, stv = document.getElementById('rnState').value;
+    const stEl = document.getElementById('rnStreet'), zEl = document.getElementById('rnZip'), st = stEl ? stEl.value.trim().replace(/\s+/g,' ').slice(0,120) : (P.street||''), z = zEl ? zEl.value.trim() : (P.zip||'');
     if(!stv) return toast('Pick your state so StormFile can remind you about its storm seasons.');
+    if(z && !/^\d{5}(-\d{4})?$/.test(z)) return toast('Enter a 5-digit ZIP code, or leave it blank.');
+    if(st !== (P.street||'') || z !== (P.zip||'')) logEvt(P, `Property address: ${[st, z].filter(Boolean).join(', ') || 'removed'}`);
+    P.street = st; P.zip = z;
     if(n) P.name = n; P.state = stv; P.address = (a ? a.replace(/,\s*[A-Za-z]{2}\s*$/,'') + ', ' : '') + stv;
     if(ty !== P.type){ P.type = ty; P.info = defaultInfo(ty); P.rooms = TYPES[ty].rooms.map(x=>room(x)); P.policyId = null; }
     S.renaming = false; S.tab = P.policyId ? 'home' : 'policy'; save(); render(); window.scrollTo(0,0); return;
@@ -3126,10 +3152,12 @@ view.addEventListener('submit', e=>{
     S.tab = 'policy'; save(); render(); window.scrollTo(0,0); toast('Here\u2019s what your policy covers.');
   } else if(f.id==='addProp'){
     const name=document.getElementById('apName').value.trim(), type=document.getElementById('apType').value, city=document.getElementById('apAddr').value.trim(), stv=document.getElementById('apState').value;
+    const street=(document.getElementById('apStreet')||{value:''}).value.trim().replace(/\s+/g,' ').slice(0,120), zip=(document.getElementById('apZip')||{value:''}).value.trim();
+    if(zip && !/^\d{5}(-\d{4})?$/.test(zip)) return toast('Enter a 5-digit ZIP code, or leave it blank.');
     if(!name||!city) return; if(!stv) return toast('Pick the state this property is in.');
     const addr = city.replace(/,\s*[A-Za-z]{2}\s*$/,'') + ', ' + stv;
     const info = defaultInfo(type);
-    const np = {upgrades:[], vehicles:[], id:uid(), type, name, address:addr, state:stv, inPath:false, policyId:document.getElementById('apPolicy').value||null, info, exterior:[], manual:{}, claim:blankClaim(), rooms:TYPES[type].rooms.map(n=>room(n))};
+    const np = {upgrades:[], vehicles:[], id:uid(), type, name, address:addr, street, zip, state:stv, inPath:false, policyId:document.getElementById('apPolicy').value||null, info, exterior:[], manual:{}, claim:blankClaim(), rooms:TYPES[type].rooms.map(n=>room(n))};
     S.properties.push(np); S.current = np.id; S.openAdd = false; S.tab = np.policyId ? 'home' : 'policy'; save(); render(); window.scrollTo(0,0); toast(np.policyId ? 'Added '+name : 'Added '+name+'. Now upload its policy.');
   }
 });
