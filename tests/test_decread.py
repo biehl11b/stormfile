@@ -144,7 +144,7 @@ with sync_playwright() as p:
     out['old_new_shown'] = 'Now: $312,000' in v and 'New: $335,000' in v and 'Now: 2%' in v and 'Read from:' in v
     out['checkboxes_labelled'] = pg.evaluate("()=>[...document.querySelectorAll('.decrow input[type=checkbox]')].every(c=>c.closest('label') && c.closest('label').textContent.trim().length>3)")
     # owner unchecks liability, fixes Coverage C, keeps the rest
-    pg.uncheck('#dk-limE'); pg.fill('#dv-limC', '170000')
+    pg.uncheck('#dk-limE'); pg.click('.decrow:has(#dk-limC) details.decfix summary'); pg.fill('#dv-limC', '170000')
     pg.click('[data-act=decApply]'); pg.wait_for_timeout(800)
     s = st(); P0 = s['properties'][0]; pol = [x for x in s['policies'] if x['id'] == P0['policyId']][0]; a = pol['answers']
     out['applied'] = a['limA'] == 335000 and a['limC'] == 170000 and a['windAmt'] == 5 and a['windType'] == 'pct' and a['renewal'] == '2027-06-01' and a.get('number') == '912 345 678' and a['allPerils'] == 2500

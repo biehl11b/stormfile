@@ -2713,13 +2713,14 @@ function viewDecScan(){
     <button class="ghost" data-act="decCancel">Cancel</button>`;
   }
   if(d.stage==='review'){
-    const found = d.found, keyMissing = [P.type==='business'?'limBLD':'limA', 'wind', 'renewal'].filter(k=>!found.some(f=>f.k===k));
+    const ORDER = k => /^lim/.test(k) ? 0 : k==='wind' ? 1 : k==='allPerils' ? 2 : k==='renewal' ? 3 : 4;
+    const found = d.found.slice().sort((x,y)=>ORDER(x.k)-ORDER(y.k)), keyMissing = [P.type==='business'?'limBLD':'limA', 'wind', 'renewal'].filter(k=>!found.some(f=>f.k===k));
     const rows = found.map(f=>{ const now = decNow(a, f.k), same = decSame(now, f.val), editable = /^lim|allPerils|coins|wait|wind|number|carrier|claimPhone|renewal|form/.test(f.k) && !(f.k==='wind' && f.val.windType==='excluded');
       const inVal = f.k==='wind' ? (f.val.windType==='pct' ? f.val.windAmt + '%' : f.val.windAmt) : f.val;
       return `<div class="decrow${same?' same':''}">
         <label class="deccheck"><input type="checkbox" id="dk-${esc(f.k)}" ${same?'':'checked'} aria-describedby="dh-${esc(f.k)}"><span><strong>${esc(DEC_LABEL(f.k, P.type))}</strong></span></label>
         <div class="small" id="dh-${esc(f.k)}">${same ? '<span class="chip ok">No change</span> ' : `Now: <strong>${esc(now == null ? 'blank' : decShow(f.k, now))}</strong> → New: `}<strong>${esc(decShow(f.k, f.val))}</strong>${DEC_HELP(f.k, P.type)?`<br><span class="muted">${esc(DEC_HELP(f.k, P.type))}</span>`:''}</div>
-        ${editable && !same ? `<label class="field small">Fix it if it’s wrong<input id="dv-${esc(f.k)}" ${f.k==='renewal'?'type="date"':/^lim|allPerils|coins|wait/.test(f.k)?'type="number" inputmode="numeric"':f.k==='wind'?'inputmode="decimal"':''} value="${esc(inVal)}"></label>` : ''}
+        ${editable && !same ? `<details class="decfix"><summary>Fix it if it’s wrong</summary><label class="field small"><span class="sr-only">${esc(DEC_LABEL(f.k, P.type))}</span><input id="dv-${esc(f.k)}" ${f.k==='renewal'?'type="date"':/^lim|allPerils|coins|wait/.test(f.k)?'type="number" inputmode="numeric"':f.k==='wind'?'inputmode="decimal"':''} value="${esc(inVal)}"></label></details>` : ''}
         <p class="small muted decsrc">Read from: <span data-notr="1">“${esc(f.line)}”</span></p></div>`; }).join('');
     const changed = found.filter(f=>!decSame(decNow(a, f.k), f.val)).length;
     return `${head('Check the numbers', 'Compare each one with your page. Uncheck anything that’s wrong, or fix it. Nothing changes until you tap Update my policy.')}${decStepper(2)}
