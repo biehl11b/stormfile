@@ -150,7 +150,57 @@ const usersOf = id => S.properties.filter(x=>x.policyId===id);
 const polLabel = p => `${p.form} · ${p.number}`;
 
 /* ---------- Calculations ---------- */
-const itemToday = it => it.v * Math.pow(1+CPI, Math.max(0, YEAR - it.y));
+/* Today's replacement price: the new price the owner checked or chose (raised about 3.1% a year since then), otherwise
+   the price paid raised about 3.1% a year since it was bought. */
+const itemToday = it => it.t > 0 ? it.t * Math.pow(1+CPI, Math.max(0, YEAR - new Date(it.tAt || Date.now()).getFullYear()))
+  : (+it.v || 0) * Math.pow(1+CPI, Math.max(0, YEAR - it.y));
+/* Rough new prices (US, mid-range brands, 2026) for common household things. Only a starting point that the owner picks
+   and approves, never an appraisal. Matched on the item name; the first match wins, so specific names come first. */
+const PRICE_GUIDE = [
+  [/sectional/i,'sectional sofa',1200,4000], [/sleeper|sofa bed|futon/i,'sleeper sofa or futon',400,1800], [/love ?seat/i,'loveseat',500,1500],
+  [/sofa|couch|sofá/i,'sofa',700,2500], [/recliner|reclinable/i,'recliner',400,1200], [/office chair|desk chair|gaming chair/i,'office chair',150,600],
+  [/dining chair|kitchen chair/i,'dining chair',80,300], [/bar ?stool/i,'bar stool',60,250], [/coffee table/i,'coffee table',150,600],
+  [/end table|side table/i,'end table',80,300], [/dining table|kitchen table|dining set|comedor/i,'dining table',400,1800],
+  [/tv stand|entertainment (center|unit)|media console/i,'TV stand',200,900], [/book ?(shelf|case)|shelving/i,'bookcase',100,500],
+  [/\bdesk\b|escritorio/i,'desk',150,700], [/mattress|colch[oó]n/i,'mattress',600,2000], [/crib|cuna/i,'crib',200,600], [/bunk bed|litera/i,'bunk bed',400,1200],
+  [/bed frame|headboard|\bbed\b|\bcama\b/i,'bed frame',300,1500], [/night ?stand/i,'nightstand',100,400], [/dresser|chest of drawers|c[oó]moda/i,'dresser',300,1200],
+  [/armoire|wardrobe|ropero/i,'wardrobe',300,1200], [/arm ?chair|accent chair|chair|sill[oó]n|silla/i,'armchair',250,900],
+  [/\brugs?\b|alfombra/i,'area rug',150,800], [/patio|outdoor (table|furniture|set)/i,'patio set',400,1500], [/lamp|l[aá]mpara/i,'lamp',40,200],
+  [/mirror|espejo/i,'mirror',80,400], [/curtain|drape|blinds?\b|cortina/i,'window curtains or blinds',50,300],
+  [/soundbar|sound bar|home theater/i,'soundbar',150,800], [/\btvs?\b|television|televisor|\btele\b/i,'TV',400,1500], [/speaker|bocina/i,'speaker',100,400],
+  [/laptop|macbook|chromebook|port[aá]til/i,'laptop',600,1800], [/monitor/i,'computer monitor',150,500], [/desktop|computer|computadora|\bpc\b|imac/i,'desktop computer',700,2000],
+  [/ipad|tablet|tableta/i,'tablet',330,1100], [/iphone|smart ?phone|cell ?phone|celular|\bphone\b|tel[eé]fono/i,'phone',500,1200],
+  [/printer|impresora/i,'printer',100,350], [/playstation|xbox|nintendo|game console|consola/i,'game console',450,700], [/camera|c[aá]mara/i,'camera',500,2000],
+  [/router|modem|m[oó]dem/i,'router',80,300], [/headphone|earbud|airpod|aud[ií]fono/i,'headphones',100,400], [/smart ?watch|apple watch/i,'smartwatch',250,800],
+  [/refrigerator|fridge|refrigerador|nevera/i,'refrigerator',1200,3500], [/freezer|congelador/i,'freezer',300,1200],
+  [/washer and dryer|washer\/dryer|washer & dryer/i,'washer and dryer set',1300,2800], [/dishwasher|lavaplatos|lavavajillas/i,'dishwasher',600,1300],
+  [/washer|washing machine|lavadora/i,'washer',700,1500], [/dryer|secadora/i,'dryer',600,1300], [/microwave|microondas/i,'microwave',150,500],
+  [/\brange\b|stove|oven|cooktop|estufa|horno/i,'range or stove',800,2500], [/window (ac|a\/c|unit)|air condition|aire acondicionado/i,'window air conditioner',250,700],
+  [/dehumidifier|deshumidificador/i,'dehumidifier',200,400], [/generator|generador|planta de luz/i,'portable generator',600,2500],
+  [/water heater|calentador/i,'water heater (unit only)',900,2500], [/vacuum|roomba|aspiradora/i,'vacuum',150,700], [/ceiling fan|ventilador/i,'ceiling fan',120,400],
+  [/air fryer|freidora/i,'air fryer',80,200], [/stand mixer|batidora/i,'stand mixer',250,500], [/coffee|espresso|cafetera/i,'coffee maker',50,300],
+  [/grill|smoker|parrilla/i,'grill',300,1200], [/riding mower|lawn tractor|zero.turn/i,'riding mower',1800,4000], [/mower|podadora|cortac[eé]sped/i,'lawn mower',300,700],
+  [/pressure washer|hidrolavadora/i,'pressure washer',200,600], [/chain ?saw|motosierra/i,'chainsaw',200,500], [/blower|sopladora/i,'leaf blower',150,400],
+  [/trimmer|weed ?eater|desbrozadora/i,'string trimmer',100,300], [/\bsaw\b|sierra/i,'power saw',200,800], [/drill|tool set|\btools?\b|taladro|herramientas/i,'power tools',100,500],
+  [/ladder|escalera/i,'ladder',100,400], [/e-?bike|electric bike/i,'electric bike',1000,2500], [/\bbike\b|bicycle|bicicleta/i,'bicycle',400,1200],
+  [/kayak|paddle ?board/i,'kayak',300,1200], [/golf clubs|palos de golf/i,'set of golf clubs',500,1500], [/treadmill|caminadora/i,'treadmill',800,2500],
+  [/exercise bike|peloton|elliptical|el[ií]ptica/i,'exercise machine',400,1500], [/stroller|carriola|cochecito/i,'stroller',150,600],
+  [/car seat|silla de auto/i,'car seat',150,400], [/piano/i,'upright piano',3000,8000], [/guitar|guitarra/i,'guitar',200,1200]
+];
+const priceGuide = n => { const x = String(n || ''); for(const [re, label, lo, hi] of PRICE_GUIDE) if(re.test(x)) return {label, lo, hi, mid: Math.round((lo + hi) / 20) * 10}; return null; };
+const shopUrl = n => 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(String(n || '').trim());
+const okLink = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '').trim()) ? String(u).trim().slice(0, 500) : '';
+/* What shows under the item name while it's typed: the rough guide (tap a price to use it) and a Google Shopping search. */
+function priceHint(key, name){
+  if(!String(name || '').trim()) return '';
+  const g = priceGuide(name);
+  return `<div class="stack pricehint" style="gap:6px">
+    ${g ? `<p class="small">Rough price for a new ${esc(g.label)}: <strong class="num">${fmt(g.lo)}–${fmt(g.hi)}</strong></p>
+      <div class="row" style="gap:6px;flex-wrap:wrap">${[g.lo, g.mid, g.hi].map(v=>`<button type="button" class="small-btn" data-useprice="${esc(key)}" data-v="${v}">Use ${fmt(v)}</button>`).join('')}</div>`
+      : `<p class="small">Check what a new one costs today, then enter it below.</p>`}
+    <a class="btn-like" href="${esc(shopUrl(name))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(key)}">Find today’s price on Google</a>
+    <p class="small muted">You choose the price. The guide is a rough range, not an appraisal.</p></div>`;
+}
 function invTotals(P){
   let today=0, count=0;
   P.rooms.forEach(r => r.items.forEach(it => { today+=itemToday(it); count++; }));
@@ -161,7 +211,7 @@ const nowISO = () => new Date().toISOString();
 const plural = (n, w) => n + ' ' + w + (n===1?'':'s');
 const fmtWhen = iso => { if(!iso) return ''; const d = new Date(iso); if(isNaN(d)) return ''; return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) + ', ' + d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}); };
 const fmtDay = iso => { if(!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); };
-function logEvt(P, what){ P.history = P.history || []; P.history.push({at: nowISO(), what}); if(P.history.length > 400) P.history.splice(0, P.history.length - 400); }
+function logEvt(P, what){ P.history = P.history || []; P.history.push(S.practice ? {at: nowISO(), what: 'Practice: ' + what, pr: true} : {at: nowISO(), what}); if(P.history.length > 400) P.history.splice(0, P.history.length - 400); }
 const lockedAt = P => P.claim && P.claim.lockedAt;
 const isAfterLock = (P, o) => !!(lockedAt(P) && o && o.addedAt && o.addedAt > P.claim.lockedAt);
 function photoObj(x){ return typeof x === 'string' ? {src:x} : (x || {}); }
@@ -351,7 +401,7 @@ function photoButtons(attr, label){
 }
 const BIG = 1000;
 function missingReceipts(P){
-  const items = []; P.rooms.forEach(r=>r.items.forEach(it=>{ if(it.v>=BIG && !it.r) items.push(it.n); }));
+  const items = []; P.rooms.forEach(r=>r.items.forEach(it=>{ if((it.v>=BIG || it.t>=BIG) && !it.r) items.push(it.n); }));
   (P.upgrades||[]).forEach(u=>{ if(!u.r) items.push(u.n); });
   return items;
 }
@@ -442,8 +492,22 @@ const LEVELS = {
   after:{name:'Storm has passed',short:'After',cadence:'Claim mode',tone:'info',msg:'The storm has moved inland. Only go back once officials say it is safe.'}
 };
 const active = () => ['forecast','watch','warning','after'].includes(S.threat);
-const DEMO = () => !!S.sample && TEST; // the storm-alert demo (Tropical Storm Delia) is only in the shared test version
-const levelFor = P => (DEMO() && active() && !P.inPath) ? 'none' : S.threat;
+const DEMO = () => !!S.sample && TEST && !S.practice; // the storm-alert demo (Tropical Storm Delia) is only in the shared test version
+/* Practice mode: walk through a pretend storm and claim with your own records. Every claim is copied first and put back
+   when practice ends, the practice lines come out of the record history, and nothing can be sent while it's on. */
+const PRACTICE = () => !!S.practice;
+const PRACTICE_MSG = {forecast:'Practice: a hurricane is forecast to reach your area in about 5 days.', watch:'Practice: hurricane conditions are possible here within 48 hours.',
+  warning:'Practice: hurricane conditions are expected within 36 hours. Finish the final checklist now.', after:'Practice: the storm has passed. Now see how a claim works, step by step.'};
+function startPractice(){ const claims = {}; S.properties.forEach(p=>{ claims[p.id] = JSON.stringify(p.claim); });
+  S.practice = {at: nowISO(), threat: S.threat, claims}; S.threat = 'forecast'; delete S.priceEdit; save(); }
+function endPractice(){ const pr = S.practice; if(!pr) return; const ids = j => new Set((String(j).match(/"r?id":"[^"]+"/g) || []).map(x=>x.split(':"')[1].slice(0,-1)));
+  S.properties.forEach(p=>{ const was = pr.claims[p.id];
+    const keep = was ? ids(was) : new Set(); ids(JSON.stringify(p.claim)).forEach(id=>{ if(!keep.has(id)) delFile(id).catch(()=>{}); }); // photos and receipts added only to the practice claim
+    if(was) p.claim = JSON.parse(was); else p.claim = blankClaim();
+    /* real records added during practice (belongings, photos, prices) keep their history line; practice-claim lines go */
+    p.history = (p.history || []).filter(h=>!h.pr || /^Practice: (Added |Removed |New price|Roof check-up|.*photo)/i.test(h.what)).map(h=>h.pr ? {at:h.at, what:h.what.replace(/^Practice: /,'')} : h); });
+  S.threat = pr.threat || 'none'; delete S.practice; save(); }
+const levelFor = P => PRACTICE() ? S.threat : (DEMO() && active() && !P.inPath) ? 'none' : S.threat;
 /* With your own properties StormFile doesn't track storms yet, so you choose what's happening and it shows the right checklist. */
 const OWN_LEVELS = {
   none:{name:'Getting ready',short:'Getting ready',tone:'ok',msg:'Use the quiet months to finish your photos, receipts and policy details.'},
@@ -453,7 +517,7 @@ const OWN_LEVELS = {
   warning:{name:'Storm on the way',short:'Storm on the way',tone:'bad',msg:'Finish the final checklist. Follow official alerts and leave if you are told to evacuate.'},
   after:{name:'After the storm',short:'After the storm',tone:'info',msg:'Only go back once officials say it is safe. Photograph the damage before you clean up.'}
 };
-const lvOf = P => DEMO() ? LEVELS[levelFor(P)] : {...LEVELS[levelFor(P)], ...OWN_LEVELS[levelFor(P)]};
+const lvOf = P => PRACTICE() ? {...LEVELS[levelFor(P)], msg: PRACTICE_MSG[levelFor(P)] || LEVELS[levelFor(P)].msg} : DEMO() ? LEVELS[levelFor(P)] : {...LEVELS[levelFor(P)], ...OWN_LEVELS[levelFor(P)]};
 
 /* ---------- Views ---------- */
 function ringSVG(pct){
@@ -862,13 +926,16 @@ function viewInventory(){
         ${photoGrid(P, r.photoData, r.name + ' photo')}
         ${r.photos?`<span class="small muted">${Number(r.photos)||0} sample photo${r.photos>1?'s':''} on file</span>`:''}
         ${photoButtons('data-roomphoto="' + r.id + '"', 'photos')}
-        ${r.items.length?`<div class="tblwrap"><table>${r.items.map((it,i)=>`<tr><td>${esc(it.n)}<br><span class="small muted">Bought ${it.y} for ${fmt(it.v)}${it.addedAt?' \u00B7 logged '+fmtDay(it.addedAt):''}</span>${isAfterLock(P,it)?' <span class="chip warn">Added after claim</span>':''}<br>${it.r?(it.rid?`<button class="chip ok chipbtn" data-viewfile="${esc(it.rid)}" data-cap="${esc('Receipt: '+it.n)}">Receipt \u2713 View</button>`:`<span class="chip ok">Receipt \u2713</span>`):`<label class="src" style="cursor:pointer;position:relative${it.v>=BIG?';color:var(--amber);font-weight:600':''}">${it.v>=BIG?'Big-ticket: add receipt':'Add receipt'}<input type="file" data-itemreceipt="${r.id}:${i}" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>`}</td><td>${fmt(itemToday(it))}<br><button class="src" data-delitem="${r.id}:${i}">Remove</button></td></tr>`).join('')}</table></div>`:'<p class="small muted">No items yet. Start with the most expensive things.</p>'}
+        ${r.items.length?`<div class="tblwrap"><table>${r.items.map((it,i)=>`<tr><td>${esc(it.n)}<br><span class="small muted">${it.v>0?`Bought ${it.y} for ${fmt(it.v)}`:`Bought ${it.y}`}${it.addedAt?' \u00B7 logged '+fmtDay(it.addedAt):''}</span>${it.t>0?`<br><span class="small muted">${it.tSrc==='guide'?`New price ${fmt(it.t)} from the rough guide, chosen ${fmtDay(it.tAt)}`:`New price ${fmt(it.t)}, checked ${fmtDay(it.tAt)}`}</span>${it.tu?` <a class="src" href="${esc(it.tu)}" target="_blank" rel="noopener noreferrer">Price link</a>`:''}`:''}${isAfterLock(P,it)?' <span class="chip warn">Added after claim</span>':''}<br>${it.r?(it.rid?`<button class="chip ok chipbtn" data-viewfile="${esc(it.rid)}" data-cap="${esc('Receipt: '+it.n)}">Receipt \u2713 View</button>`:`<span class="chip ok">Receipt \u2713</span>`):`<label class="src" style="cursor:pointer;position:relative${it.v>=BIG?';color:var(--amber);font-weight:600':''}">${it.v>=BIG?'Big-ticket: add receipt':'Add receipt'}<input type="file" data-itemreceipt="${r.id}:${i}" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>`}</td><td>${fmt(itemToday(it))}<br><button class="src" data-priceedit="${r.id}:${i}">${it.t>0?'Change price':'Check price'}</button><br><button class="src" data-delitem="${r.id}:${i}">Remove</button></td></tr>${S.priceEdit===r.id+':'+i?`<tr><td colspan="2"><form class="stack" data-setprice="${r.id}:${i}">${priceHint(r.id+':'+i, it.n)}<label class="field">Price new today<input name="t" id="t-${r.id}-${i}" type="number" inputmode="numeric" value="${it.t>0?Math.round(it.t):''}" placeholder="1200"></label><label class="field">Link to the price you found (optional)<input name="tu" id="tu-${r.id}-${i}" type="url" inputmode="url" value="${esc(it.tu||'')}" placeholder="Paste the product page link"></label><div class="row" style="gap:8px"><button class="primary" type="submit">Save price</button><button type="button" data-act="priceCancel">Cancel</button></div></form></td></tr>`:''}`).join('')}</table></div>`:'<p class="small muted">No items yet. Start with the most expensive things.</p>'}
         <form class="stack" data-additem="${r.id}">
-          <label class="field">Item<input name="n" id="n-${r.id}" placeholder="${esc(cfg.itemHint)}" required></label>
+          <label class="field">Item<input name="n" id="n-${r.id}" data-priceitem="${r.id}" placeholder="${esc(cfg.itemHint)}" autocomplete="off" required></label>
+          <div id="ph-${r.id}"></div>
           <div class="grid2">
-            <label class="field">Price paid<input name="v" id="v-${r.id}" type="number" inputmode="numeric" placeholder="800" required></label>
+            <label class="field">Price paid<input name="v" id="v-${r.id}" type="number" inputmode="numeric" placeholder="If you know it"></label>
             <label class="field">Year bought<input name="y" id="y-${r.id}" type="number" inputmode="numeric" value="${YEAR}"></label>
           </div>
+          <label class="field">Price new today<input name="t" id="t-${r.id}" type="number" inputmode="numeric" placeholder="Optional"></label>
+          <label class="field">Link to the price you found (optional)<input name="tu" id="tu-${r.id}" type="url" inputmode="url" placeholder="Paste the product page link"></label>
           <button class="primary" type="submit">Add item</button>
         </form>
       </div>`:''}
@@ -930,7 +997,7 @@ function notifications(P, level){
   const map = {
     none:[['Weekly',`${n}: take 5 minutes and finish one ${TYPES[P.type].area}. You’re at ${score(P)}/100.`]],
     preseason:[['Mon',`Hurricane season starts June 1. ${n} has ${tasks(P).filter(t=>!t.done).length} tasks left.`],['Thu','Flood policies take 30 days to start.']],
-    forecast:[['8:00 AM',`Tropical Storm Delia may reach ${n} in 5 days. Finish your photos today.`]],
+    forecast:[['8:00 AM',`${PRACTICE()?'A storm':'Tropical Storm Delia'} may reach ${n} in 5 days. Finish your photos today.`]],
     watch:[['8:00 AM',`Hurricane watch for ${n}. ${checklist(P,'watch').filter(t=>!t.done).length} checklist items left.`],['6:00 PM','Photograph the roof while it’s still daylight.']],
     warning:[['8:00 AM',`Hurricane warning for ${n}. Final checklist now.`],['6:00 PM','Last chance for "night before" photos. Stay safe.']],
     after:[['9:00 AM',`The storm has passed ${n}. When it’s safe, start documenting damage.`]]
@@ -960,17 +1027,28 @@ function coneSVG(P, level){
 }
 
 function viewStorm(){
-  const P = cur(), level = levelFor(P), lv = lvOf(P), list = checklist(P, level), demo = DEMO();
+  const P = cur(), level = levelFor(P), lv = lvOf(P), list = checklist(P, level), demo = DEMO(), prac = PRACTICE();
   const inPath = S.properties.filter(p=>p.inPath);
   return `
-  <section class="stack"><p class="label">${esc(P.name)} · ${demo?'storm alerts':'storm prep'}</p><h1>${esc(lv.name)}</h1></section>
+  <section class="stack"><p class="label">${esc(P.name)} · ${prac?'practice storm':demo?'storm alerts':'storm prep'}</p><h1>${esc(lv.name)}</h1></section>
   <div class="alert ${lv.tone==='info'?'ok':lv.tone}" style="background:var(--surface)"><p>${esc(demo && active() && !P.inPath ? 'Delia isn’t headed toward this property.' : lv.msg)}</p>
     ${demo?`<span class="small muted">Alerts: <strong>${esc(lv.cadence)}</strong></span>`:''}</div>
-  ${demo ? coneSVG(P, level) : `<div class="card">
+  ${prac ? `<div class="card" style="border-color:var(--amber);background:var(--amber-bg)">
+    <h2>Practice storm</h2>
+    <p class="small">No real storm is coming. This walks through what StormFile does before, during and after a hurricane, using your own home. Tap each step.</p>
+    <div class="levels">${['forecast','watch','warning','after'].map(k=>`<button data-level="${k}" aria-pressed="${S.threat===k}">${esc(LEVELS[k].short)}</button>`).join('')}</div>
+    ${level==='after'?`<button class="primary" data-act="startPracticeClaim">Try a practice claim</button>`:''}
+    <button data-act="endPractice">End practice</button>
+  </div>` : demo ? coneSVG(P, level) : `<div class="card">
     <h2>What’s happening?</h2>
     <p class="small">StormFile doesn’t track storms on its own yet. Pick what’s happening and it shows the right checklist. For forecasts and warnings, follow the National Hurricane Center and your local officials.</p>
     <div class="levels">${[['none','Getting ready'],['watch','Storm on the way'],['after','Storm has passed']].map(([k,t])=>`<button data-level="${k}" aria-pressed="${OWN_LEVELS[S.threat].name===OWN_LEVELS[k].name}">${t}</button>`).join('')}</div>
     <a class="btn-like" href="https://www.hurricanes.gov" target="_blank" rel="noopener noreferrer">Open the National Hurricane Center</a>
+  </div>
+  <div class="card">
+    <h2>Practice a storm</h2>
+    <p class="small">See what StormFile does before, during and after a hurricane, using your own home, then try a practice claim. Nothing is sent. When you end the practice, your real claim and storm settings go back to how they were.</p>
+    <button data-act="startPractice">Start a practice storm</button>
   </div>`}
   ${demo && active() && S.properties.length>1 ? `<div class="card"><h3>Your properties in the path</h3>
     <div class="stack">${S.properties.map(p=>`<button class="prop" data-prop="${p.id}" aria-current="${p.id===P.id}">
@@ -982,9 +1060,9 @@ function viewStorm(){
     <div>${list.map(t=>`<div class="task">
       ${t.manual?`<button class="check ${t.done?'done':''}" data-manual="${t.id}" aria-pressed="${t.done}" aria-label="Mark ${esc(t.t)} done" style="min-height:0;padding:0">${t.done?'✓':''}</button>`:`<span class="check ${t.done?'done':''}" aria-hidden="true">${t.done?'✓':''}</span>`}
       <div class="stack" style="gap:2px;min-width:0"><strong>${esc(t.t)}</strong><span class="small muted">${esc(t.d)}</span></div></div>`).join('')}</div>
-    ${level==='after'?`<button class="primary" data-go="claim">Start claim mode</button>`:''}
+    ${level==='after'?`<button class="primary" data-go="claim">${prac?'Go to the practice claim':'Start claim mode'}</button>`:''}
   </div>
-  ${!demo?'':`<div class="card">
+  ${!demo && !prac?'':`<div class="card">
     <h3>What your phone would show</h3>
     ${notifications(P, level).map(([t,m])=>`<div class="notif"><span class="ic">S</span><div class="stack" style="gap:0;min-width:0"><span class="small muted">StormFile · ${esc(t)}</span><span class="small">${esc(m)}</span></div></div>`).join('')}
   </div>`}
@@ -1052,7 +1130,9 @@ function viewClaim(){
     <h2>Had storm damage?</h2>
     <p class="small">Start here. StormFile walks you through it one step at a time:</p>
     <ol class="small steps"><li>Report it and save the claim number</li><li>Lock your before-storm record</li><li>Write down every call and keep every receipt</li><li>Send the adjuster one PDF with everything</li></ol>
-    <button class="primary" data-act="startClaim">Start a claim</button>
+    <button class="primary" data-act="startClaim">${PRACTICE()?'Start the practice claim':'Start a claim'}</button>
+    ${PRACTICE()?'':`<button data-act="startPracticeClaim">Try a practice claim first</button>
+    <p class="small muted">A practice claim uses your own records but sends nothing. End practice and it\u2019s all put back.</p>`}
     ${p&&p.claimPhone?`<p class="small muted">Your insurance company’s claims line: ${telLink(p.claimPhone)}</p>`:''}
   </div>
   ${sec('packet', 'Claim packet', '', packetBody(P, cfg, inv))}
@@ -1544,10 +1624,13 @@ async function makeClaimPacket(P, opt){
   // ---- Contents ----
   if(items.length){ need(140); gap(10); h1(P.type==='business'?'Equipment and contents':'Contents inventory');
     table(['Room','Item','Bought','Paid','Today (est.)','Receipt','Logged'],
-      items.map(it=>[it.room, it.n + (isAfterLock(P,it)?' (added after claim)':''), String(it.y||''), fmt(it.v), fmt(itemToday(it)), it.r?'Yes':(it.v>=BIG?'No - over $1,000':'No'), it.addedAt?fmtDay(it.addedAt):'Before tracking']),
+      items.map(it=>[it.room, it.n + (isAfterLock(P,it)?' (added after claim)':''), String(it.y||''), it.v>0?fmt(it.v):'Not known', fmt(itemToday(it)) + (it.t>0?' *':''), it.r?'Yes':((it.v>=BIG||it.t>=BIG)?'No - over $1,000':'No'), it.addedAt?fmtDay(it.addedAt):'Before tracking']),
       [0.14,0.3,0.08,0.11,0.12,0.13,0.12]);
-    text(`Total paid: ${fmt(items.reduce((a,b)=>a+(+b.v||0),0))}    Estimated replacement today: ${fmt(items.reduce((a,b)=>a+itemToday(b),0))}`, {bold:true, size:10});
-    text('Today\'s estimate adds about 3.1% a year for price increases. It is an estimate, not an appraisal.', {size:8, color:mute}); }
+    text(`Total paid (where known): ${fmt(items.reduce((a,b)=>a+(+b.v||0),0))}    Estimated replacement today: ${fmt(items.reduce((a,b)=>a+itemToday(b),0))}`, {bold:true, size:10});
+    text('Today\'s estimate adds about 3.1% a year for price increases. It is an estimate, not an appraisal.', {size:8, color:mute});
+    const priced = items.filter(it=>it.t>0);
+    if(priced.length){ gap(4); text('* New price checked or chosen by the policyholder. Where these prices came from:', {size:8.5, bold:true});
+      table(['Item','New price','Date','Where the price came from'], priced.map(it=>[it.n, fmt(it.t), it.tAt?fmtDay(it.tAt):'', it.tu ? it.tu : it.tSrc==='guide' ? 'Rough price guide in StormFile' : 'Entered by the policyholder']), [0.3,0.12,0.14,0.44]); } }
   if((P.upgrades||[]).length){ need(60); gap(8); h1(P.type==='business'?'Building upgrades':'Home upgrades and repairs');
     table(['Upgrade or repair','Year','Cost','Receipt'], P.upgrades.map(u=>[u.n, String(u.y||''), fmt(u.v), u.r?'Yes':'No']), [0.55,0.12,0.15,0.18]); }
   if((P.vehicles||[]).length){ need(60); gap(8); h1('Vehicles, campers and boats');
@@ -1580,7 +1663,7 @@ async function makeClaimPacket(P, opt){
 
   // ---- Footer on every page ----
   const pages = doc.getPages(), stamp = pdfText(`StormFile claim record - ${P.name} - prepared ${fmtDay(nowISO())}`);
-  pages.forEach((pg,i)=>{ const {width} = pg.getSize(); pg.drawText(stamp, {x:M, y:26, size:7.5, font:F, color:mute}); const t = `Page ${i+1} of ${pages.length}`; pg.drawText(t, {x:width-M-F.widthOfTextAtSize(t,7.5), y:26, size:7.5, font:F, color:mute}); });
+  pages.forEach((pg,i)=>{ const {width} = pg.getSize(); if(S.practice) pg.drawText('PRACTICE - NOT A REAL CLAIM', {x:M, y:H-30, size:11, font:FB, color:rgb(0.75,0.1,0.1)}); pg.drawText(stamp, {x:M, y:26, size:7.5, font:F, color:mute}); const t = `Page ${i+1} of ${pages.length}`; pg.drawText(t, {x:width-M-F.widthOfTextAtSize(t,7.5), y:26, size:7.5, font:F, color:mute}); });
   const bytes = await doc.save();
   return new Blob([bytes], {type:'application/pdf'});
 }
@@ -2250,6 +2333,7 @@ function render(){
   if(AGE_GATE){ document.querySelector('nav.tabs').hidden = true; menuBtn.hidden = true; document.getElementById('fbBtn').parentElement.hidden = true; view.innerHTML = viewAgeGate(); return; }
   if(first){ view.innerHTML = viewWelcome(); return; }
   view.innerHTML = VIEWS[S.tab]();
+  if(S.practice) view.insertAdjacentHTML('afterbegin', `<div class="practicebar" role="status"><div class="stack" style="gap:2px;min-width:0"><strong>Practice mode</strong><span class="small">No real storm. Nothing is sent.</span></div><button class="small-btn" data-act="endPractice">End practice</button></div>`);
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current', b.dataset.tab===S.tab?'page':'false'));
   document.getElementById('tabRooms').textContent = TYPES[P.type].tab;
   document.getElementById('samplePill').hidden = !S.sample || S.tab!=='home';
@@ -2476,8 +2560,16 @@ document.getElementById('fbBtn').addEventListener('click', ()=>go('settings'));
 document.querySelector('nav.tabs').addEventListener('click', e=>{ const b=e.target.closest('button[data-tab]'); if(b) go(b.dataset.tab); });
 
 view.addEventListener('click', e=>{
+  if(S.practice && e.target.closest('a#ltMail')){ e.preventDefault(); return toast('Practice mode: nothing is sent. End practice to send real letters.'); }
   const t = e.target.closest('button'); if(!t) return;
   const P = cur();
+  if(t.dataset.useprice){ const f = t.closest('form'), inp = f && f.querySelector('input[name=t]'); if(inp){ inp.value = t.dataset.v; f.dataset.tsrc = 'guide'; toast(`New price set to ${fmt(+t.dataset.v)}. Change it if you like.`); } return; }
+  if(t.dataset.priceedit){ S.priceEdit = t.dataset.priceedit; save(); return render(); }
+  if(t.dataset.act==='priceCancel'){ delete S.priceEdit; save(); return render(); }
+  if(t.dataset.act==='startPractice'){ startPractice(); toast('Practice storm started. Nothing real changes.'); return go('storm'); }
+  if(t.dataset.act==='startPracticeClaim'){ if(!S.practice) startPractice(); S.threat = 'after'; P.claim.started = true; logEvt(P, 'Claim started in StormFile'); S.open = S.open || {}; save(); render(); window.scrollTo(0,0); return toast('Practice claim started. Nothing is sent.'); }
+  if(t.dataset.act==='endPractice'){ endPractice(); render(); window.scrollTo(0,0); return toast('Practice ended. Your real records are back the way they were.'); }
+  if(S.practice && t.dataset.act==='packetSend') return toast('Practice mode: nothing is sent. You can still make the practice packet to see it.');
   if(t.dataset.prop){ S.current = t.dataset.prop; save(); render(); window.scrollTo(0,0); return; }
   if(t.dataset.viewphoto !== undefined && t.classList.contains('phbtn')) return openViewer(t.dataset.viewphoto, t.dataset.thumb, t.dataset.cap, t.dataset.fp);
   if(t.dataset.viewfile) return openViewer(t.dataset.viewfile, '', t.dataset.cap);
@@ -2652,6 +2744,8 @@ view.addEventListener('change', e=>{
 });
 
 view.addEventListener('input', e=>{
+  if(e.target.dataset && e.target.dataset.priceitem){ const k = e.target.dataset.priceitem, box = document.getElementById('ph-' + k); if(box) box.innerHTML = priceHint(k, e.target.value); return; }
+  if(e.target.name==='t' && e.target.form && (e.target.form.dataset.additem || e.target.form.dataset.setprice)){ delete e.target.form.dataset.tsrc; return; }
   const mk = e.target.id && e.target.id.startsWith('me-') ? e.target.id.slice(3) : null;
   if(e.target.id==='ltExtra' || e.target.id==='fuNote' || e.target.id==='fuDate'){ const P = cur();
     if(e.target.id==='ltExtra'){ S.ltExtra = e.target.value; const o = document.getElementById('ltOut'); if(o) o.value = letterText(P, LETTERS[S.ltKind]&&(!LETTERS[S.ltKind].only||LETTERS[S.ltKind].only===P.type)?S.ltKind:'followup', S.ltExtra); const m = document.getElementById('ltMail'); if(m) m.href = ltMailto(P); }
@@ -2668,9 +2762,19 @@ view.addEventListener('submit', e=>{
   const f = e.target, P = cur();
   if(f.dataset.additem){
     const r=P.rooms.find(x=>x.id===f.dataset.additem);
-    const n=f.n.value.trim(), v=parseFloat(f.v.value), y=parseInt(f.y.value)||YEAR;
-    if(!n||!(v>0)) return toast('Enter an item name and price.');
-    r.items.push({n,v,y:Math.min(YEAR,Math.max(1950,y)),r:'',addedAt:nowISO()}); logEvt(P, `Added ${n} (${fmt(v)}, bought ${y}) to ${r.name}`); S.sample=false; save(); render(); toast('Added '+n);
+    const n=f.n.value.trim(), v=parseFloat(f.v.value), y=parseInt(f.y.value)||YEAR, tv=parseFloat(f.t.value), tu=okLink(f.tu.value);
+    if(!n) return toast('Enter what the item is.');
+    if(!(v>0) && !(tv>0)) return toast('Enter what you paid, or what a new one costs today.');
+    const it = {n, v: v>0 ? v : 0, y:Math.min(YEAR,Math.max(1950,y)), r:'', addedAt:nowISO()};
+    if(tv>0) Object.assign(it, {t:tv, tAt:nowISO(), tSrc: f.dataset.tsrc==='guide' && !tu ? 'guide' : 'owner'}, tu ? {tu} : {});
+    r.items.push(it); logEvt(P, `Added ${n} (${v>0?fmt(v)+', ':''}bought ${it.y}${tv>0?', new price '+fmt(tv):''}) to ${r.name}`); S.sample=false; save(); render(); toast('Added '+n);
+  } else if(f.dataset.setprice){
+    const [rid, i] = f.dataset.setprice.split(':'), r = P.rooms.find(x=>x.id===rid), it = r && r.items[+i]; if(!it) return;
+    const tv = parseFloat(f.t.value), tu = okLink(f.tu.value);
+    if(!(tv>0)){ delete it.t; delete it.tAt; delete it.tSrc; delete it.tu; logEvt(P, `Removed the new price for ${it.n} in ${r.name}`); }
+    else { Object.assign(it, {t:tv, tAt:nowISO(), tSrc: f.dataset.tsrc==='guide' && !tu ? 'guide' : 'owner'}); if(tu) it.tu = tu; else delete it.tu;
+      logEvt(P, `New price for ${it.n} in ${r.name}: ${fmt(tv)}${tu?' (with link)':''}`); }
+    delete S.priceEdit; save(); render(); toast(tv>0 ? 'Price saved' : 'Price removed');
   } else if(f.id==='addRoom'){
     const n=document.getElementById('roomName').value.trim(); if(!n) return;
     P.rooms.push(Object.assign(room(n),{open:true})); save(); render();
