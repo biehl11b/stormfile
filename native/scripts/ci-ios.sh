@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 # Apple requires apps uploaded from April 28, 2026 to be built with Xcode 26 or later.
-XC=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+XC=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -vi beta | sort -V | tail -1 || true) # newest release Xcode (27 from Apple's April 2027 rule)
 if [ -n "$XC" ]; then sudo xcode-select -s "$XC"; fi
 node -v; xcodebuild -version
 XV=$(xcodebuild -version 2>/dev/null | awk 'NR==1{print $2}' | cut -d. -f1)
