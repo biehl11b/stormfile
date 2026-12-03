@@ -61,6 +61,9 @@ public class TextReaderPlugin extends Plugin {
                         JSObject x = new JSObject();
                         x.put("text", l.getText());
                         if (r != null) { x.put("x", r.left / w); x.put("y", r.top / h); x.put("w", r.width() / w); x.put("h", r.height() / h); }
+                        // how much the line leans (rise over run on the page, 0-1 both ways): StormFile straightens the page with it
+                        android.graphics.Point[] cp = l.getCornerPoints();
+                        if (cp != null && cp.length == 4 && cp[1].x - cp[0].x > 0) x.put("s", ((cp[1].y - cp[0].y) / h) / ((cp[1].x - cp[0].x) / w));
                         lines.put(x);
                     }
                 }

@@ -2483,23 +2483,56 @@ const READ_ERRORS = {
    the table rows back together from where each word sits, picks out the numbers it knows, and the owner checks each one
    before anything changes. */
 const DEC_PHOTO = () => !!(NAT && NAT.readText);
+const DEC_MAX = 20; // pages read at once: enough for a whole policy
 let DECSCAN = null; // {files:[File], rows:[], found:[], stage}
 const DEC_MONEY = /\$?\s?(\d{1,3}(?:[,.]\d{3})+|\d{4,7})(\.\d\d)?(?!\s*%)(?![\d/-])/g;
 const decMoneys = (s, min) => { const out = []; let m; DEC_MONEY.lastIndex = 0;
   while((m = DEC_MONEY.exec(s))){ const v = parseInt(m[1].replace(/[,.]/g,''), 10); if(v >= (min||0) && v < 1e8) out.push({v, cents:!!m[2], at:m.index}); } return out; };
 const decPick = (s, min) => { const a = decMoneys(s, min); if(!a.length) return 0; const whole = a.filter(x=>!x.cents); return (whole[0] || a.reduce((x,y)=>y.v>x.v?y:x)).v; };
 function decRows(lines, withPage){
-  const L = (lines||[]).map(l=>typeof l === 'string' ? {t:l} : l).filter(l=>l && (l.t || l.text)).map(l=>({t:String(l.t || l.text).replace(/\s+/g,' ').trim(), x:+l.x||0, y:+l.y||0, h:+l.h||0, w:+l.w||0})).filter(l=>l.t);
+  const L = (lines||[]).map(l=>typeof l === 'string' ? {t:l} : l).filter(l=>l && (l.t || l.text)).map(l=>({t:String(l.t || l.text).replace(/\s+/g,' ').trim(), x:+l.x||0, y:+l.y||0, h:+l.h||0, w:+l.w||0, s:l.s == null ? NaN : +l.s})).filter(l=>l.t);
   if(!L.length) return [];
   if(L.every(l=>!l.x && !l.y)) return L.map(l=>withPage ? {t:l.t, page:1} : l.t);
-  const mh = L.map(l=>l.h||0.012).sort((a,b)=>a-b)[Math.floor(L.length/2)] || 0.012;
-  L.sort((a,b)=>(a.y + (a.h||mh)/2) - (b.y + (b.h||mh)/2));
-  const rows = [];
-  for(const l of L){ const c = l.y + (l.h||mh)/2, r = rows[rows.length-1];
+  /* A photo taken by hand is usually a little tilted, so a label on the left and its amount on the right sit at
+     different heights. The phone's reader gives each line's tilt; straighten the page with the typical tilt first.
+     A tilted line's box is also taller than its letters, so line height comes from the straight-up height. */
+  const pg = l => Math.max(0, Math.floor(l.y + (l.h||0)/2)), tilt = {}; L.forEach(l=>{ const p = pg(l); if(isFinite(l.s) && l.w > 0.1 && Math.abs(l.s) < 0.2) (tilt[p] = tilt[p] || []).push(l.s); });
+  const med = a => a.slice().sort((x,y)=>x-y)[Math.floor(a.length/2)];
+  L.forEach(l=>{ const p = pg(l), s = tilt[p] && tilt[p].length >= 3 ? med(tilt[p]) : 0, cx = l.x + l.w/2;
+    if(s && l.h) l.h = Math.max(l.h - Math.abs(l.w * s), l.h * 0.3);
+    l.c = l.y + (l.h||0)/2 - (cx - 0.5) * s; });
+  const mh = med(L.map(l=>l.h||0.012)) || 0.012;
+  L.forEach(l=>{ if(!l.h) l.c += mh/2; });
+  L.sort((a,b)=>a.c - b.c);
+  let rows = [];
+  for(const l of L){ const c = l.c, r = rows[rows.length-1];
     if(r && Math.abs(c - r.c) < Math.max(mh, Math.min(r.h, l.h||mh)) * 0.6){ r.items.push(l); r.c = (r.c*(r.items.length-1) + c) / r.items.length; }
     else rows.push({c, h:l.h||mh, items:[l]}); }
+  /* Some forms print the amount half a line above or below its label. A row with only words and a row with only an
+     amount, next to each other, become one row: in order when a block has as many of each, otherwise nearest first. */
+  const kind = r => { const t = r.items.map(i=>i.t).join(' ');
+    if(decValOnly(t)) return 'v'; if(/[A-Za-z]{3}/.test(t) && !decMoneys(t, 100).length && !/\d\s*%/.test(t)) return 'l'; return ''; };
+  rows.forEach(r=>{ r.k = kind(r); });
+  const join = (lab, val) => { lab.items = lab.items.concat(val.items); val.gone = true; };
+  for(let i=0; i<rows.length;){ let j = i; while(j+1 < rows.length && rows[j].k && rows[j+1].k && rows[j+1].c - rows[j].c < mh * 2.2) j++;
+    const run = rows.slice(i, j+1).filter(r=>r.k), labs = run.filter(r=>r.k==='l'), vals = run.filter(r=>r.k==='v');
+    const right = (l, v) => Math.min(...v.items.map(x=>x.x)) > Math.min(...l.items.map(x=>x.x)) + 0.1;
+    if(labs.length && vals.length){
+      const near = labs.filter(l=>vals.some(v=>Math.abs(v.c - l.c) < mh * 1.6));
+      if(near.length === vals.length && near.every((l,n)=>right(l, vals[n]) && Math.abs(vals[n].c - l.c) < mh * 1.6)) near.forEach((l,n)=>join(l, vals[n]));
+      else vals.forEach(v=>{ const best = labs.filter(l=>!l.paired && right(l, v) && Math.abs(v.c - l.c) < mh * 1.2).sort((a,b)=>Math.abs(v.c-a.c) - Math.abs(v.c-b.c))[0];
+        if(best){ best.paired = true; join(best, v); } }); }
+    i = j + 1; }
+  rows = rows.filter(r=>!r.gone);
   return rows.map(r=>{ const t = r.items.sort((a,b)=>a.x-b.x).map(i=>i.t).join('   '); return withPage ? {t, page:Math.floor(r.c) + 1} : t; });
 }
+/* A cell with only an amount in it ("$5,000", "5% ($31,750)", "Included"). */
+const decValOnly = t => /\d/.test(t) && String(t).replace(/included|excluded|not covered|per (occurrence|person)|of coverage [a-f]/gi,'').replace(/[\s$\d,.%()\/-]/g,'').length < 2;
+/* The text that belongs with a label: its own cell plus the amount-only cells after it, stopping at the next label
+   ("Sq Footage: 3369" beside a coverage is not that coverage's amount). */
+const decCell = (r, at) => { const parts = String(r).slice(at).split(/\s{3,}/); let out = parts[0];
+  for(const p of parts.slice(1)){ if(decValOnly(p)) out += '   ' + p; else break; }
+  return out; };
 const DEC_CARRIERS = ['State Farm','Allstate','USAA','Farmers','Nationwide','Liberty Mutual','Travelers','Progressive','Mississippi Windstorm Underwriting Association','Louisiana Citizens','Citizens Property Insurance','Texas Windstorm Insurance Association','Texas FAIR Plan','Alabama Insurance Underwriting Association','Universal Property','American Integrity','Heritage','Tower Hill','Security First','Homeowners Choice','HCI','Olympus','Edison','SafePoint','Southern Fidelity','Florida Peninsula','Cypress','Openly','Kin Insurance','Hippo','Lemonade','Chubb','Erie','Auto-Owners','Shelter','Alfa','Farm Bureau','Assurant','American Strategic','Foremost','Safeco','Germania','Wright Flood','Neptune','National Flood Insurance Program','The Hartford','Hanover','Cincinnati','Selective','Amica','Encompass','Stillwater','Gulfstream','Citizens'];
 const DEC_DATE = '(\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\\.? \\d{1,2},? \\d{4})';
 function decIsoDate(s){
@@ -2517,7 +2550,7 @@ function parseDec(rows, type, city){
     if(/^lim|^wind$|^allPerils$|^renewal$/.test(k) && JSON.stringify(found[k].val) !== JSON.stringify(val)){
       const al = found[k].alt = found[k].alt || []; if(!al.some(x=>JSON.stringify(x.val) === JSON.stringify(val))) al.push({val, line:ln}); } };
   const rowWith = (re, not, min) => { const hits = []; for(let i=0;i<R.length;i++){ const r = R[i]; if(!re.test(r) || (not && not.test(r)) || /deductible|\d\s*%\s*of\b|hurricane|named storm|windstorm/i.test(r)) continue; // deductible lines mention coverages too
-      const lm = r.search(re), after = r.slice(lm); let v = decPick(after, min||100);
+      const lm = r.search(re), after = decCell(r, lm); let v = decPick(after, min||100);
       if(!v && R[i+1] && R[i+1].replace(/[\s$\d,.%()\/-]|included/gi,'').length < 4) v = decPick(R[i+1], min||100); // an amount alone on the line below the label
       if(v) hits.push({v, line:r}); } return hits; };
   // company
@@ -2525,7 +2558,7 @@ function parseDec(rows, type, city){
     if(r){ const cell = r.split(/\s{3,}/).find(x=>re.test(x)) || c, full = cell.replace(/^.*?(?=\b[A-Z])/,'').replace(/[,.\s]+$/,'');
       put('carrier', full.length <= 70 ? full : c, r); break; } }
   if(!found.carrier){ const r = R.find(x=>/\b(insurance company|mutual|underwriting association|casualty company|indemnity company|assurance company|insurance exchange)\b/i.test(x) && !/agent|agency|producer/i.test(x));
-    const part = r && r.split(/\s{3,}/).find(p=>/insurance|mutual|association|casualty|indemnity|assurance|exchange/i.test(p)); if(part) put('carrier', part.trim().slice(0,70), r); }
+    const cells = r ? r.split(/\s{3,}/) : [], part = cells.find(p=>/\b(insurance company|mutual|underwriting association|casualty company|indemnity company|assurance company|insurance exchange)\b/i.test(p)) || cells.find(p=>/insurance|mutual|association|casualty|indemnity|assurance|exchange/i.test(p)); if(part) put('carrier', part.trim().slice(0,70), r); }
   // policy number
   for(const r of R){ const m = r.match(/policy\s*(?:number|no\.?|#|num\.?)\s*[:#.]?\s*([A-Z0-9][A-Z0-9 -]{3,30})/i);
     const n = m && m[1].split(/\s{2,}/)[0].replace(/\s+[A-Za-z]{3,}.*$/,'').trim();
@@ -2571,11 +2604,11 @@ function parseDec(rows, type, city){
   for(const r of R){ if(!WIND.test(r)) continue;
     if(!/cosmetic/i.test(r) && /(windstorm|wind\s*(?:\/|and|&)\s*hail|\bwind\b)[^.]{0,40}(exclu|not covered|no coverage)|(exclu)[^.]{0,30}(windstorm|wind)/i.test(r)){ put('wind', {windType:'excluded', windAmt:0}, r); continue; }
     if(!/deduct|%/i.test(r) && !/deduct/i.test(all)) continue;
-    const seg = r.slice(r.search(WIND)); const p = seg.match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
+    const seg = decCell(r, r.search(WIND)); const p = seg.match(/(\d{1,2}(?:\.\d{1,2})?)\s*%/);
     if(p && +p[1] > 0 && +p[1] <= 25){ put('wind', {windType:'pct', windAmt:+p[1]}, r); continue; }
     if(/deduct/i.test(r)){ const v = decPick(seg, 100); if(v && v < 200000) put('wind', {windType:'flat', windAmt:v}, r); } }
   for(const r of R){ const m = r.match(/(all other perils|all perils|\bAOP\b|other perils|all other losses)/i); if(!m) continue;
-    const v = decPick(r.slice(m.index), 100); if(v && v < 100000) put('allPerils', v, r); }
+    const v = decPick(decCell(r, m.index), 100); if(v && v < 100000) put('allPerils', v, r); }
   if(!found.allPerils){ const r = R.find(x=>/deductible/i.test(x) && !WIND.test(x) && !/flood|earthquake|sinkhole/i.test(x)); const v = r && decPick(r.slice(r.search(/deductible/i)), 100); if(v && v < 100000) put('allPerils', v, r); }
   // other lines on the page
   { const r = R.find(x=>/ordinance (or|and|\/) law/i.test(x)); if(r) put('ordinance', /not covered|no coverage|excluded|not included|declined/i.test(r) ? 'no' : (/\d/.test(r) || /included|covered/i.test(r)) ? 'yes' : '', r); }
@@ -2640,16 +2673,16 @@ async function decReadFiles(files, step){
     if(isPdf){
       step('Opening the PDF…'); await loadPdfJs();
       const doc = await window.pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()), isEvalSupported:false}).promise;
-      if(page >= 12) break; const pages = Math.min(doc.numPages, 8, 12 - page); let chars = 0; const start = lines.length;
+      if(page >= DEC_MAX) break; const pages = Math.min(doc.numPages, DEC_MAX - page); let chars = 0; const start = lines.length;
       for(let n=1; n<=pages; n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:1}), tc = await pg.getTextContent(); page++;
         for(const it of tc.items){ if(!it.str || !it.str.trim()) continue; const t = it.transform, h = Math.abs(t[3]) || Math.hypot(t[2], t[3]) || 10; chars += it.str.length;
           lines.push({text:it.str, x:t[4]/vp.width, y:(page-1) + (vp.height - t[5] - h)/vp.height, w:(it.width||0)/vp.width, h:h/vp.height}); } }
       if(chars < 80){ lines.length = start; page -= pages; // a scanned PDF: read pictures of its pages
         if(!DEC_PHOTO()) throw new Error('scanned');
-        for(let n=1; n<=Math.min(pages, 4); n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:2}), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+        for(let n=1; n<=Math.min(pages, 8); n++){ const pg = await doc.getPage(n), vp = pg.getViewport({scale:2}), cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
           await pg.render({canvasContext:cv.getContext('2d'), viewport:vp}).promise; page++;
           await readPic(await new Promise(r=>cv.toBlob(r,'image/jpeg',0.9)), page); } }
-    } else { if(!DEC_PHOTO()) throw new Error('nophoto'); if(page >= 12) break; page++; await readPic(f, page); }
+    } else { if(!DEC_PHOTO()) throw new Error('nophoto'); if(page >= DEC_MAX) break; page++; await readPic(f, page); }
   }
   return lines;
 }
@@ -2704,14 +2737,15 @@ function decApply(){
 }
 const DEC_THUMBS = new WeakMap(); // small previews of the chosen photos, made once
 const decThumb = f => { if(!DEC_THUMBS.has(f)){ try{ DEC_THUMBS.set(f, URL.createObjectURL(f)); }catch(e){ DEC_THUMBS.set(f, ''); } } return DEC_THUMBS.get(f); };
-/* Photos and PDFs chosen before reading: kept in a list so every page is read together. Up to 10. */
+/* Photos and PDFs chosen before reading: kept in a list so every page is read together. Up to 20, so a whole policy fits;
+   pages without coverages are simply skipped. */
 function decAddFiles(nf){
   if(DECSCAN && DECSCAN.stage==='review') return decStart(nf); // more pages after a read: read them all again together
   const prev = DECSCAN && DECSCAN.stage==='pages' ? DECSCAN.files : [], all = prev.concat(nf);
-  if(all.length > 10) toast('That\u2019s more than 10 pages. Add just the declarations pages.');
-  DECSCAN = {stage:'pages', files:all.slice(0, 10)}; render(); window.scrollTo(0,0);
+  if(all.length > DEC_MAX) toast('StormFile reads up to 20 pages. It kept the first 20.');
+  DECSCAN = {stage:'pages', files:all.slice(0, DEC_MAX)}; render(); window.scrollTo(0,0);
   const h = document.getElementById('decHead'); if(h) h.focus({preventScroll:true});
-  if(all.length <= 10) toast(nf.length > 1 ? `Added ${plural(nf.length,'page')}. Add the next one, or read them.` : 'Added. Add the next page, or read it.');
+  if(all.length <= DEC_MAX) toast(nf.length > 1 ? `Added ${plural(nf.length,'page')}. Add the next one, or read them.` : 'Added. Add the next page, or read it.');
 }
 const DEC_STEPS = ['Find the page','Take a photo or choose the PDF','Check the numbers'];
 function decStepper(n){ return `<ol class="stepper" aria-label="Steps">${DEC_STEPS.map((t,i)=>`<li${i===n?' aria-current="step"':''}><span class="sn" aria-hidden="true">${i<n?'✓':i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>`; }

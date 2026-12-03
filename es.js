@@ -1471,7 +1471,7 @@ window.SF_ES = {
 "Got another page with coverage amounts, deductibles or dates? Add it here. The Forms and Endorsements list helps too.": "¿Tiene otra página con montos de cobertura, deducibles o fechas? Agréguela aquí. La lista de formularios y endosos también ayuda.",
 "Added {N} pages. Add the next one, or read them.": "Se agregaron {N} páginas. Agregue la siguiente, o léalas.",
 "Added. Add the next page, or read it.": "Agregada. Agregue la siguiente página, o léala.",
-"That’s more than 10 pages. Add just the declarations pages.": "Son más de 10 páginas. Agregue solo las páginas de declaraciones.",
+"StormFile reads up to 20 pages. It kept the first 20.": "StormFile lee hasta 20 páginas. Se quedó con las primeras 20.",
 "Removed": "Quitada",
 "Read from page {N}:": "Leído de la página {N}:",
 "Check this one": "Revise este",

@@ -23,7 +23,9 @@ public class TextReaderPlugin: CAPPlugin, CAPBridgedPlugin {
                 for o in (r.results as? [VNRecognizedTextObservation]) ?? [] {
                     guard let t = o.topCandidates(1).first?.string else { continue }
                     let b = o.boundingBox // 0-1 from the bottom left
-                    lines.append(["text": t, "x": b.minX, "y": 1 - b.maxY, "w": b.width, "h": b.height]); all.append(t)
+                    // how much the line leans (rise over run on the page, 0-1 both ways, down is +): StormFile straightens the page with it
+                    let run = o.topRight.x - o.topLeft.x, slope = run > 0.0001 ? -(o.topRight.y - o.topLeft.y) / run : 0
+                    lines.append(["text": t, "x": b.minX, "y": 1 - b.maxY, "w": b.width, "h": b.height, "s": slope]); all.append(t)
                 }
                 call.resolve(["text": all.joined(separator: "\n"), "lines": lines])
             }
