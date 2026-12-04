@@ -1,0 +1,856 @@
+info phone  → Android API 24, x86_64, screen 1080x1920, WebView ?
+info first frame on screen (Android's launch time)  → 1064 ms
+info app in front  → mResumedActivity: ActivityRecord{33dde4b u0 com.coastlinecode.stormfile/.MainActivity t5}
+FAIL start screen shows (I agree button on screen)  → Messenger has stopped | Close app
+---- first open stayed blank: phone log (filtered) ----
+12-04 02:19:30.011 D/AndroidRuntime( 3855): CheckJNI is OFF
+12-04 02:19:30.039 D/AndroidRuntime( 3855): Calling main entry com.android.commands.am.Am
+12-04 02:19:30.050 I/ActivityManager( 1645): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000 on display 0
+12-04 02:19:30.086 W/art     ( 3865): Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:19:30.088 I/ActivityManager( 1645): Start proc 3865:com.coastlinecode.stormfile/u0a78 for activity com.coastlinecode.stormfile/.MainActivity
+12-04 02:19:30.159 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:19:30.159 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:19:30.159 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:19:30.198 W/System  ( 3865): ClassLoader referenced unknown path: /system/app/Chrome/lib/x86_64
+12-04 02:19:30.199 I/WebViewFactory( 3865): Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-04 02:19:30.307 I/art     ( 3865): Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class java.lang.Class.classForName!(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:400)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:19:30.307 I/art     ( 3865):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1246)
+12-04 02:19:30.307 I/art     ( 3865):   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1024)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5361)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread.-wrap2(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1528)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.os.Looper.loop() (Looper.java:154)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:19:30.307 I/art     ( 3865):   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:866)
+12-04 02:19:30.307 I/art     ( 3865):   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:756)
+12-04 02:19:30.307 I/art     ( 3865): Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:56)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:380)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class java.lang.Class.classForName!(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:400)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:19:30.307 I/art     ( 3865):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1246)
+12-04 02:19:30.307 I/art     ( 3865):   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1024)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5361)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread.-wrap2(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1528)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.os.Looper.loop() (Looper.java:154)
+12-04 02:19:30.307 I/art     ( 3865):   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-04 02:19:30.307 I/art     ( 3865):   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:19:30.307 I/art     ( 3865):   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:866)
+12-04 02:19:30.307 I/art     ( 3865):   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:756)
+12-04 02:19:30.307 I/art     ( 3865): 
+12-04 02:19:30.330 I/cr_LibraryLoader( 3865): Time to load native libraries: 1 ms (timestamps 6930-6931)
+12-04 02:19:30.365 I/chromium( 3865): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:19:30.366 I/cr_LibraryLoader( 3865): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-04 02:19:30.409 E/cr_VariationsUtils( 3865): Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-04 02:19:30.409 E/cr_VariationsUtils( 3865): Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-04 02:19:30.414 W/System  ( 3865): ClassLoader referenced unknown path: 
+12-04 02:19:30.414 W/System  ( 3865): ClassLoader referenced unknown path: /system/app/Chrome/lib/x86_64
+12-04 02:19:30.432 I/ActivityManager( 1645): Start proc 3885:com.android.chrome:webview_service/u0a37 for service com.android.chrome/org.chromium.android_webview.services.VariationsSeedServer
+12-04 02:19:30.501 I/cr_BrowserStartup( 3865): Initializing chromium process, singleProcess=true
+12-04 02:19:30.502 W/ResourceType( 3865): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(1122)
+12-04 02:19:30.502 W/ResourceType( 3865): For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(220)
+12-04 02:19:30.502 W/ResourceType( 3865): Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+12-04 02:19:30.549 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:19:30.549 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:19:30.549 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:19:30.580 I/SF_LIFE ( 3865): web viewer ready before the first screen
+12-04 02:19:30.600 W/ResourceType( 3865): For resource 0x7f1100d1, entry index(209) is beyond type entryCount(208)
+12-04 02:19:30.601 D/AppCompatDelegate( 3865): Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-04 02:19:30.601 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:19:30.601 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:19:30.601 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:19:30.602 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:19:30.602 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:19:30.602 W/ResourceType( 3865): ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:19:30.609 W/ResourceType( 3865): For resource 0x7f12021c, entry index(540) is beyond type entryCount(220)
+12-04 02:19:30.609 W/ResourceType( 3865): For resource 0x7f120277, entry index(631) is beyond type entryCount(220)
+12-04 02:19:30.609 W/ResourceType( 3865): For resource 0x7f120278, entry index(632) is beyond type entryCount(220)
+12-04 02:19:30.609 W/ResourceType( 3865): For resource 0x7f120123, entry index(291) is beyond type entryCount(220)
+12-04 02:19:30.610 I/SF_LIFE ( 3865): onCreate restored=false
+12-04 02:19:30.615 W/art     ( 3865): Before Android 4.1, method android.graphics.PorterDuffColorFilter androidx.vectordrawable.graphics.drawable.VectorDrawableCompat.updateTintFilter(android.graphics.PorterDuffColorFilter, android.content.res.ColorStateList, android.graphics.PorterDuff$Mode) would have incorrectly overridden the package-private method in android.graphics.drawable.Drawable
+12-04 02:19:30.617 W/ResourceType( 3865): For resource 0x7f120217, entry index(535) is beyond type entryCount(220)
+12-04 02:19:30.617 W/ResourceType( 3865): For resource 0x7f120223, entry index(547) is beyond type entryCount(220)
+12-04 02:19:30.617 W/ResourceType( 3865): For resource 0x7f12021d, entry index(541) is beyond type entryCount(220)
+12-04 02:19:30.617 W/ResourceType( 3865): For resource 0x7f12013e, entry index(318) is beyond type entryCount(220)
+12-04 02:19:30.617 W/ResourceType( 3865): For resource 0x7f120147, entry index(327) is beyond type entryCount(220)
+12-04 02:19:30.618 W/ResourceType( 3865): For resource 0x7f120217, entry index(535) is beyond type entryCount(220)
+12-04 02:19:30.618 W/ResourceType( 3865): For resource 0x7f120223, entry index(547) is beyond type entryCount(220)
+12-04 02:19:30.618 W/ResourceType( 3865): For resource 0x7f12021d, entry index(541) is beyond type entryCount(220)
+12-04 02:19:30.618 W/ResourceType( 3865): For resource 0x7f12013e, entry index(318) is beyond type entryCount(220)
+12-04 02:19:30.618 W/ResourceType( 3865): For resource 0x7f120147, entry index(327) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:19:30.619 W/ResourceType( 3865): For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:19:30.620 W/ResourceType( 3865): For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:19:30.622 W/ResourceType( 3865): For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:19:30.623 W/ResourceType( 3865): For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:19:30.623 W/ResourceType( 3865): For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:19:30.623 W/ResourceType( 3865): For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:19:30.623 W/ResourceType( 3865): For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:19:30.624 W/ResourceType( 3865): For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:19:30.625 W/ResourceType( 3865): For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:19:30.625 W/ResourceType( 3865): For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:19:30.625 W/ResourceType( 3865): For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:19:30.625 W/ResourceType( 3865): For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:19:30.625 W/ResourceType( 3865): For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:19:30.625 W/ResourceType( 3865): For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:19:30.634 D/Capacitor( 3865): Starting BridgeActivity
+12-04 02:19:30.692 W/cr_media( 3865): Requires BLUETOOTH permission
+12-04 02:19:30.698 I/SF_LIFE ( 3865): screen started
+12-04 02:19:30.708 E/libEGL  ( 3865): validate_display:99 error 3008 (EGL_BAD_DISPLAY)
+12-04 02:19:30.720 D/        ( 3865): HostConnection::get() New Host Connection established 0x7fb3efea5a80, tid 3923
+12-04 02:19:30.724 D/EGL_emulation( 3865): eglCreateContext: 0x7fb401db4540: maj 3 min 0 rcv 3
+12-04 02:19:30.724 D/EGL_emulation( 3865): eglMakeCurrent: 0x7fb401db4540: ver 3 0 (tinfo 0x7fb401d93e80)
+12-04 02:19:30.725 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008cdf
+12-04 02:19:30.725 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008824
+12-04 02:19:30.732 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000087fe
+12-04 02:19:30.766 D/        ( 3865): HostConnection::get() New Host Connection established 0x7fb3efea70a0, tid 3865
+12-04 02:19:30.775 I/Choreographer( 3865): Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-04 02:19:30.784 I/VideoCapabilities( 3865): Unsupported profile 4 for video/mp4v-es
+12-04 02:19:30.786 W/cr_MediaCodecUtil( 3865): HW encoder for video/avc is not available on this device.
+12-04 02:19:30.794 D/EGL_emulation( 3865): eglCreateContext: 0x7fb3ee93fba0: maj 3 min 0 rcv 3
+12-04 02:19:30.794 D/EGL_emulation( 3865): eglMakeCurrent: 0x7fb3ee93fba0: ver 3 0 (tinfo 0x7fb401d93e80)
+12-04 02:19:30.794 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008cdf
+12-04 02:19:30.794 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008824
+12-04 02:19:30.806 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008a34
+12-04 02:19:30.807 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008073
+12-04 02:19:30.807 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000088ff
+12-04 02:19:30.823 I/OpenGLRenderer( 3865): Initialized EGL, version 1.4
+12-04 02:19:30.823 D/OpenGLRenderer( 3865): Swap behavior 1
+12-04 02:19:30.824 D/        ( 3865): HostConnection::get() New Host Connection established 0x7fb40476fe20, tid 3928
+12-04 02:19:30.825 D/EGL_emulation( 3865): eglCreateContext: 0x7fb4047d49a0: maj 3 min 0 rcv 3
+12-04 02:19:30.826 D/EGL_emulation( 3865): eglMakeCurrent: 0x7fb4047d49a0: ver 3 0 (tinfo 0x7fb4047f6480)
+12-04 02:19:30.826 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008cdf
+12-04 02:19:30.826 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008824
+12-04 02:19:30.876 D/EGL_emulation( 3865): eglMakeCurrent: 0x7fb4047d49a0: ver 3 0 (tinfo 0x7fb4047f6480)
+12-04 02:19:31.016 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000088ff
+12-04 02:19:31.022 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.032 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008a34
+12-04 02:19:31.032 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x00008073
+12-04 02:19:31.033 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000088ff
+12-04 02:19:31.140 I/ActivityManager( 1645): Displayed com.coastlinecode.stormfile/.MainActivity: +1s64ms
+12-04 02:19:31.201 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.207 I/WindowManager( 1645): Destroying surface Surface(name=Starting com.coastlinecode.stormfile) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-04 02:19:31.243 W/cr_CrashFileManager( 3865): /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-04 02:19:31.281 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.323 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.355 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.377 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.461 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.478 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.548 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.572 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.633 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.656 D/AndroidRuntime( 3939): CheckJNI is OFF
+12-04 02:19:31.672 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.722 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.768 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.813 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.857 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.905 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.929 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:31.965 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.026 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.142 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.249 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.393 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.773 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.822 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:32.964 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:33.008 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:33.067 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:33.088 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:33.119 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:33.184 E/eglCodecCommon( 3865): glUtilsParamSize: unknow param 0x000085b5
+12-04 02:19:33.993 D/AndroidRuntime( 3957): CheckJNI is OFF
+12-04 02:19:35.686 D/AndroidRuntime( 3970): CheckJNI is OFF
+12-04 02:19:36.240 D/ProfileInstaller( 3865): Installing profile for com.coastlinecode.stormfile
+12-04 02:19:37.097 D/VoldConnector( 1645): SND -> {32 volume mkdirs /storage/emulated/0/Android/data/com.coastlinecode.stormfile/cache/}
+12-04 02:19:37.393 D/AndroidRuntime( 3990): CheckJNI is OFF
+12-04 02:19:39.086 D/AndroidRuntime( 4003): CheckJNI is OFF
+12-04 02:19:40.791 D/AndroidRuntime( 4016): CheckJNI is OFF
+12-04 02:19:42.486 D/AndroidRuntime( 4035): CheckJNI is OFF
+12-04 02:19:44.188 D/AndroidRuntime( 4048): CheckJNI is OFF
+12-04 02:19:45.885 D/AndroidRuntime( 4064): CheckJNI is OFF
+12-04 02:19:47.585 D/AndroidRuntime( 4079): CheckJNI is OFF
+12-04 02:19:49.302 D/AndroidRuntime( 4092): CheckJNI is OFF
+12-04 02:19:51.011 D/AndroidRuntime( 4105): CheckJNI is OFF
+12-04 02:19:52.703 D/AndroidRuntime( 4119): CheckJNI is OFF
+12-04 02:19:54.399 D/AndroidRuntime( 4132): CheckJNI is OFF
+12-04 02:19:56.105 D/AndroidRuntime( 4145): CheckJNI is OFF
+12-04 02:19:57.809 D/AndroidRuntime( 4160): CheckJNI is OFF
+12-04 02:19:59.508 D/AndroidRuntime( 4173): CheckJNI is OFF
+12-04 02:20:01.206 D/AndroidRuntime( 4186): CheckJNI is OFF
+12-04 02:20:02.905 D/AndroidRuntime( 4199): CheckJNI is OFF
+12-04 02:20:04.609 D/AndroidRuntime( 4212): CheckJNI is OFF
+12-04 02:20:06.306 D/AndroidRuntime( 4225): CheckJNI is OFF
+12-04 02:20:08.004 D/AndroidRuntime( 4238): CheckJNI is OFF
+12-04 02:20:09.714 D/AndroidRuntime( 4251): CheckJNI is OFF
+12-04 02:20:11.396 D/AndroidRuntime( 4264): CheckJNI is OFF
+12-04 02:20:13.085 D/AndroidRuntime( 4277): CheckJNI is OFF
+12-04 02:20:14.178 I/ActivityManager( 1645): Crashing app skipping ANR: ProcessRecord{c922758 3106:com.google.android.apps.messaging/u0a63} Broadcast of Intent { act=com.android.Bugle.intent.action.ACTION_NOTIFY_CONVERSATIONS_CHANGED flg=0x10 cmp=com.google.android.apps.messaging/.widget.BugleWidgetProvider }
+12-04 02:20:14.792 D/AndroidRuntime( 4290): CheckJNI is OFF
+12-04 02:20:16.481 D/AndroidRuntime( 4307): CheckJNI is OFF
+12-04 02:20:18.176 D/AndroidRuntime( 4320): CheckJNI is OFF
+12-04 02:20:19.869 D/AndroidRuntime( 4333): CheckJNI is OFF
+12-04 02:20:21.568 D/AndroidRuntime( 4346): CheckJNI is OFF
+12-04 02:20:23.273 D/AndroidRuntime( 4360): CheckJNI is OFF
+12-04 02:20:24.969 D/AndroidRuntime( 4373): CheckJNI is OFF
+12-04 02:20:26.662 D/AndroidRuntime( 4386): CheckJNI is OFF
+12-04 02:20:28.357 D/AndroidRuntime( 4399): CheckJNI is OFF
+12-04 02:20:30.054 D/AndroidRuntime( 4412): CheckJNI is OFF
+12-04 02:20:31.750 D/AndroidRuntime( 4425): CheckJNI is OFF
+12-04 02:20:33.439 D/AndroidRuntime( 4438): CheckJNI is OFF
+12-04 02:20:35.136 D/AndroidRuntime( 4451): CheckJNI is OFF
+12-04 02:20:36.840 D/AndroidRuntime( 4464): CheckJNI is OFF
+12-04 02:20:38.540 D/AndroidRuntime( 4477): CheckJNI is OFF
+12-04 02:20:40.236 D/AndroidRuntime( 4490): CheckJNI is OFF
+12-04 02:20:41.938 D/AndroidRuntime( 4503): CheckJNI is OFF
+12-04 02:20:43.636 D/AndroidRuntime( 4516): CheckJNI is OFF
+12-04 02:20:45.342 D/AndroidRuntime( 4529): CheckJNI is OFF
+12-04 02:20:47.057 D/AndroidRuntime( 4554): CheckJNI is OFF
+12-04 02:20:48.746 D/AndroidRuntime( 4571): CheckJNI is OFF
+12-04 02:20:50.451 D/AndroidRuntime( 4584): CheckJNI is OFF
+12-04 02:20:52.148 D/AndroidRuntime( 4597): CheckJNI is OFF
+12-04 02:20:53.830 D/AndroidRuntime( 4611): CheckJNI is OFF
+12-04 02:20:55.518 D/AndroidRuntime( 4624): CheckJNI is OFF
+12-04 02:20:57.219 D/AndroidRuntime( 4637): CheckJNI is OFF
+12-04 02:20:58.916 D/AndroidRuntime( 4651): CheckJNI is OFF
+12-04 02:21:00.600 D/AndroidRuntime( 4664): CheckJNI is OFF
+12-04 02:21:02.284 D/AndroidRuntime( 4677): CheckJNI is OFF
+---- end ----
+---- window/activity ----
+TASK com.coastlinecode.stormfile id=5
+  ACTIVITY com.coastlinecode.stormfile/.MainActivity 33dde4b pid=3865
+    Local Activity f4e8891 State:
+      mResumed=true mStopped=false mFinished=false
+      mChangingConfigurations=false
+      mCurrentConfig={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h659dp 420dpi nrml port finger -keyb/v/h -nav/h s.7}
+      mLoadersStarted=true
+      Active Fragments in 5e7f64b:
+        #0: ReportFragment{9d0e828 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+          mFragmentId=#0 mContainerId=#0 mTag=androidx.lifecycle.LifecycleDispatcher.report_fragment_tag
+          mState=5 mIndex=0 mWho=android:fragment:0 mBackStackNesting=0
+          mAdded=true mRemoving=false mFromLayout=false mInLayout=false
+          mHidden=false mDetached=false mMenuVisible=true mHasMenu=false
+          mRetainInstance=false mRetaining=false mUserVisibleHint=true
+          mFragmentManager=FragmentManager{5e7f64b in HostCallbacks{b9f3941}}
+          mHost=android.app.Activity$HostCallbacks@b9f3941
+          Child FragmentManager{f835ee6 in ReportFragment{9d0e828}}:
+            FragmentManager misc state:
+              mHost=android.app.Activity$HostCallbacks@b9f3941
+              mContainer=android.app.Fragment$1@dbdac27
+              mParent=ReportFragment{9d0e828 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+              mCurState=5 mStateSaved=false mDestroyed=false
+      Added Fragments:
+        #0: ReportFragment{9d0e828 #0 androidx.lifecycle.LifecycleDispatcher.report_fragment_tag}
+      FragmentManager misc state:
+        mHost=android.app.Activity$HostCallbacks@b9f3941
+        mContainer=android.app.Activity$HostCallbacks@b9f3941
+        mCurState=5 mStateSaved=false mDestroyed=false
+    ViewRoot:
+      mAdded=true mRemoved=false
+      mConsumeBatchedInputScheduled=false
+      mConsumeBatchedInputImmediatelyScheduled=false
+      mPendingInputEventCount=0
+      mProcessInputEventsScheduled=false
+      mTraversalScheduled=false      mIsAmbientMode=false
+      android.view.ViewRootImpl$NativePreImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$ImeInputStage: mQueueLength=0
+      android.view.ViewRootImpl$NativePostImeInputStage: mQueueLength=0
+    Choreographer:
+      mFrameScheduled=false
+      mLastFrameTime=69699 (90419 ms ago)
+    View Hierarchy:
+      DecorView@1605ed4[MainActivity]
+        android.widget.LinearLayout{ee5287d V.E...... ........ 0,63-1080,1794}
+          android.view.ViewStub{7968372 G.E...... ......I. 0,0-0,0 #10203e8 android:id/action_mode_bar_stub}
+          android.widget.FrameLayout{34ee3c3 V.E...... ........ 0,0-1080,1731}
+            androidx.appcompat.widget.FitWindowsLinearLayout{dce9440 V.E...... ........ 0,0-1080,1731 #7f09003a app:id/action_bar_root}
+              androidx.appcompat.widget.ViewStubCompat{ba0cf79 G.E...... ......I. 0,0-0,0 #7f090045 app:id/action_mode_bar_stub}
+              androidx.appcompat.widget.ContentFrameLayout{34564be V.E...... 
+---- end ----
+info screen start-ups during first open  → web viewer ready before the first screen / onCreate restored=false / screen started
+ok   app still running  → pid 3865
+info cold start 1 screen  → in front: mResumedActivity: ActivityRecord{5f8e63 u0 com.coastlinecode.stormfile/.MainActivity t6} | pid 4731 | text: Messenger has stopped | Close app
+---- cold start 1 stayed blank; phone log (filtered) ----
+12-04 02:21:11.145 D/AndroidRuntime( 4805): CheckJNI is OFF
+12-04 02:21:11.179 D/AndroidRuntime( 4805): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:12.201 D/AndroidRuntime( 4805): Shutting down VM
+12-04 02:21:12.847 D/AndroidRuntime( 4820): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:12.848 D/AndroidRuntime( 4820): CheckJNI is OFF
+12-04 02:21:12.879 D/AndroidRuntime( 4820): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:13.899 D/AndroidRuntime( 4820): Shutting down VM
+12-04 02:21:14.191 I/ActivityManager( 1645): Crashing app skipping ANR: ProcessRecord{c922758 3106:com.google.android.apps.messaging/u0a63} Broadcast of Intent { act=com.android.Bugle.intent.action.ACTION_NOTIFY_CONVERSATIONS_CHANGED flg=0x10 cmp=com.google.android.apps.messaging/.wearable.WearableReceiver }
+12-04 02:21:14.355 I/ActivityManager( 1645): Start proc 4855:com.android.gallery3d/u0a46 for broadcast com.android.gallery3d/.app.PackagesMonitor
+12-04 02:21:14.536 D/ProfileInstaller( 4731): Skipping profile installation for com.coastlinecode.stormfile
+12-04 02:21:14.618 D/AndroidRuntime( 4888): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:14.619 D/AndroidRuntime( 4888): CheckJNI is OFF
+12-04 02:21:14.666 D/AndroidRuntime( 4888): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:15.221 I/ActivityManager( 1645): Start proc 4929:com.google.android.calendar/u0a33 for broadcast com.google.android.calendar/com.android.calendar.widget.CalendarAppWidgetProvider
+12-04 02:21:15.393 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.playlog.service.START pkg=com.google.android.gms } U=0: not found
+12-04 02:21:15.393 W/ActivityManager( 1645): Unbind failed: could not find connection for android.os.BinderProxy@eb840a5
+12-04 02:21:15.437 I/ActivityManager( 1645): Start proc 4955:com.google.android.deskclock/u0a64 for broadcast com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver
+12-04 02:21:15.544 I/ActivityManager( 1645): Start proc 4974:com.google.android.talk:matchstick/u0a52 for broadcast com.google.android.talk/com.google.android.libraries.matchstick.net.MatchstickInProcessReceiver
+12-04 02:21:15.683 D/AndroidRuntime( 4888): Shutting down VM
+12-04 02:21:15.959 W/GCM     ( 1769): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-04 02:21:15.960 W/GCM     ( 1769): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-04 02:21:15.980 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-04 02:21:15.980 W/ActivityManager( 1645): Unbind failed: could not find connection for android.os.BinderProxy@5766501
+12-04 02:21:15.987 I/ChromeSync( 2419): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-04 02:21:16.009 I/ChromeSync( 2419): [Persistence,AffiliationManager] One of affiliation or grouping data for android://mMmKHFWlNO1oHrcrOkUQ3dPlp23it5LfE76mcSV_gROL5KjHl2Y3Gpcmuo8i3OcSgVj5vaSL2Q8b_wHnCGI7Sg==@com.coastlinecode.stormfile/ was not found. Marking affiliation data as stale...
+12-04 02:21:16.156 I/UpdateIcingCorporaServi( 2244): Updating corpora: APPS=com.coastlinecode.stormfile, CONTACTS=MAYBE
+12-04 02:21:16.207 I/ActivityManager( 1645): Start proc 5014:com.google.android.talk/u0a52 for broadcast com.google.android.talk/com.google.android.apps.hangouts.service.GcmStateReceiver
+12-04 02:21:16.210 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-04 02:21:16.210 W/ActivityManager( 1645): Unbind failed: could not find connection for android.os.BinderProxy@f7949f5
+12-04 02:21:16.379 D/AndroidRuntime( 5030): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:16.380 D/AndroidRuntime( 5030): CheckJNI is OFF
+12-04 02:21:16.416 D/AndroidRuntime( 5030): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:16.827 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-04 02:21:16.828 W/ActivityManager( 1645): Unbind failed: could not find connection for android.os.BinderProxy@a632d63
+12-04 02:21:17.309 I/ActivityManager( 1645): Start proc 5089:com.android.settings/1000 for broadcast com.android.settings/.SettingsInitialize
+12-04 02:21:17.449 D/AndroidRuntime( 5030): Shutting down VM
+12-04 02:21:18.038 D/ActivityManager( 1645): Sending BOOT_COMPLETE user #0
+12-04 02:21:18.141 I/ActivityManager( 1645): Start proc 5131:com.android.dialer/u0a9 for broadcast com.android.dialer/.calllog.CallLogReceiver
+12-04 02:21:18.191 D/AndroidRuntime( 5119): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:18.192 D/AndroidRuntime( 5119): CheckJNI is OFF
+12-04 02:21:18.229 D/AndroidRuntime( 5119): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:18.381 I/ActivityManager( 1645): Start proc 5169:com.android.camera2/u0a34 for broadcast com.android.camera2/com.android.camera.DisableCameraReceiver
+12-04 02:21:18.500 I/ActivityManager( 1645): Start proc 5190:com.android.managedprovisioning/u0a21 for broadcast com.android.managedprovisioning/.BootReminder
+12-04 02:21:18.512 I/ActivityManager( 1645): Killing 3885:com.android.chrome:webview_service/u0a37 (adj 906): empty #17
+12-04 02:21:18.515 D/ActivityManager( 1645): cleanUpApplicationRecord -- 3885
+12-04 02:21:18.687 I/ActivityManager( 1645): Start proc 5206:com.google.android.apps.maps/u0a56 for broadcast com.google.android.apps.maps/com.google.android.apps.gmm.navigation.service.detection.StartDetectionReceiver
+12-04 02:21:18.922 I/ActivityManager( 1645): Killing 3787:com.android.defcontainer/u0a8 (adj 906): empty #17
+12-04 02:21:18.959 D/ActivityManager( 1645): cleanUpApplicationRecord -- 3787
+12-04 02:21:19.249 D/AndroidRuntime( 5119): Shutting down VM
+12-04 02:21:19.932 D/AndroidRuntime( 5237): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:19.933 D/AndroidRuntime( 5237): CheckJNI is OFF
+12-04 02:21:19.967 D/AndroidRuntime( 5237): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:20.974 I/ActivityManager( 1645): Killing 2177:com.android.printspooler/u0a66 (adj 906): empty #17
+12-04 02:21:20.982 D/AndroidRuntime( 5237): Shutting down VM
+12-04 02:21:21.011 D/ActivityManager( 1645): cleanUpApplicationRecord -- 2177
+12-04 02:21:21.637 D/AndroidRuntime( 5256): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:21.638 D/AndroidRuntime( 5256): CheckJNI is OFF
+12-04 02:21:21.672 D/AndroidRuntime( 5256): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:22.232 I/ActivityManager( 1645): Killing 2741:com.google.android.gm/u0a65 (adj 906): empty #17
+12-04 02:21:22.233 I/ActivityManager( 1645): Killing 3459:com.google.android.configupdater/u0a5 (adj 906): empty #17
+12-04 02:21:22.269 D/ActivityManager( 1645): cleanUpApplicationRecord -- 3459
+12-04 02:21:22.270 D/ActivityManager( 1645): cleanUpApplicationRecord -- 2741
+12-04 02:21:22.699 D/AndroidRuntime( 5256): Shutting down VM
+12-04 02:21:23.174 I/ActivityManager( 1645): Killing 2996:com.google.android.music:main/u0a57 (adj 906): empty #17
+12-04 02:21:23.209 D/ActivityManager( 1645): cleanUpApplicationRecord -- 2996
+12-04 02:21:23.360 D/AndroidRuntime( 5272): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:23.361 D/AndroidRuntime( 5272): CheckJNI is OFF
+12-04 02:21:23.394 D/AndroidRuntime( 5272): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:24.432 D/AndroidRuntime( 5272): Shutting down VM
+12-04 02:21:24.440 I/ActivityManager( 1645): Start proc 5286:com.android.printspooler/u0a66 for service com.android.printspooler/.model.PrintSpoolerService
+12-04 02:21:25.103 D/AndroidRuntime( 5305): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:25.104 D/AndroidRuntime( 5305): CheckJNI is OFF
+12-04 02:21:25.135 D/AndroidRuntime( 5305): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:26.165 D/AndroidRuntime( 5305): Shutting down VM
+12-04 02:21:26.820 D/AndroidRuntime( 5320): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:26.821 D/AndroidRuntime( 5320): CheckJNI is OFF
+12-04 02:21:26.853 D/AndroidRuntime( 5320): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:27.882 D/AndroidRuntime( 5320): Shutting down VM
+12-04 02:21:28.536 D/AndroidRuntime( 5335): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:28.537 D/AndroidRuntime( 5335): CheckJNI is OFF
+12-04 02:21:28.570 D/AndroidRuntime( 5335): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:29.508 I/ActivityManager( 1645): Killing 2843:com.google.android.gms.ui/u0a14 (adj 906): empty #17
+12-04 02:21:29.511 D/ActivityManager( 1645): cleanUpApplicationRecord -- 2843
+12-04 02:21:29.599 D/AndroidRuntime( 5335): Shutting down VM
+12-04 02:21:30.248 D/AndroidRuntime( 5353): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:30.249 D/AndroidRuntime( 5353): CheckJNI is OFF
+12-04 02:21:30.283 D/AndroidRuntime( 5353): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:31.315 D/AndroidRuntime( 5353): Shutting down VM
+12-04 02:21:31.965 D/AndroidRuntime( 5371): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:31.967 D/AndroidRuntime( 5371): CheckJNI is OFF
+12-04 02:21:32.000 D/AndroidRuntime( 5371): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:33.032 D/AndroidRuntime( 5371): Shutting down VM
+12-04 02:21:33.684 D/AndroidRuntime( 5386): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:33.685 D/AndroidRuntime( 5386): CheckJNI is OFF
+12-04 02:21:33.715 D/AndroidRuntime( 5386): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:34.732 D/AndroidRuntime( 5386): Shutting down VM
+12-04 02:21:35.386 D/AndroidRuntime( 5401): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:35.387 D/AndroidRuntime( 5401): CheckJNI is OFF
+12-04 02:21:35.419 D/AndroidRuntime( 5401): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:36.449 D/AndroidRuntime( 5401): Shutting down VM
+12-04 02:21:37.095 D/AndroidRuntime( 5416): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:37.096 D/AndroidRuntime( 5416): CheckJNI is OFF
+12-04 02:21:37.129 D/AndroidRuntime( 5416): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:38.149 D/AndroidRuntime( 5416): Shutting down VM
+12-04 02:21:38.802 D/AndroidRuntime( 5431): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:38.803 D/AndroidRuntime( 5431): CheckJNI is OFF
+12-04 02:21:38.834 D/AndroidRuntime( 5431): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:39.866 D/AndroidRuntime( 5431): Shutting down VM
+12-04 02:21:40.520 D/AndroidRuntime( 5446): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:40.521 D/AndroidRuntime( 5446): CheckJNI is OFF
+12-04 02:21:40.553 D/AndroidRuntime( 5446): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:41.582 D/AndroidRuntime( 5446): Shutting down VM
+12-04 02:21:42.231 D/AndroidRuntime( 5462): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:42.232 D/AndroidRuntime( 5462): CheckJNI is OFF
+12-04 02:21:42.266 D/AndroidRuntime( 5462): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:43.284 D/AndroidRuntime( 5462): Shutting down VM
+12-04 02:21:43.937 D/AndroidRuntime( 5477): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:43.939 D/AndroidRuntime( 5477): CheckJNI is OFF
+12-04 02:21:43.972 D/AndroidRuntime( 5477): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:44.999 D/AndroidRuntime( 5477): Shutting down VM
+12-04 02:21:45.639 D/AndroidRuntime( 5492): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:45.640 D/AndroidRuntime( 5492): CheckJNI is OFF
+12-04 02:21:45.673 D/AndroidRuntime( 5492): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:46.695 I/ActivityManager( 1645): Killing 2662:android.process.acore/u0a1 (adj 906): empty #17
+12-04 02:21:46.695 I/ActivityManager( 1645): Killing 4955:com.google.android.deskclock/u0a64 (adj 906): empty #18
+12-04 02:21:46.695 I/ActivityManager( 1645): Killing 3554:com.google.android.youtube/u0a70 (adj 906): empty #19
+12-04 02:21:46.699 D/AndroidRuntime( 5492): Shutting down VM
+12-04 02:21:46.701 D/ActivityManager( 1645): cleanUpApplicationRecord -- 4955
+12-04 02:21:46.745 D/ActivityManager( 1645): cleanUpApplicationRecord -- 2662
+12-04 02:21:46.755 D/ActivityManager( 1645): cleanUpApplicationRecord -- 3554
+12-04 02:21:47.366 D/AndroidRuntime( 5513): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:47.367 D/AndroidRuntime( 5513): CheckJNI is OFF
+12-04 02:21:47.400 D/AndroidRuntime( 5513): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:48.416 D/AndroidRuntime( 5513): Shutting down VM
+12-04 02:21:49.066 D/AndroidRuntime( 5528): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:49.067 D/AndroidRuntime( 5528): CheckJNI is OFF
+12-04 02:21:49.100 D/AndroidRuntime( 5528): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:50.137 D/AndroidRuntime( 5528): Shutting down VM
+12-04 02:21:50.797 D/AndroidRuntime( 5544): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:50.798 D/AndroidRuntime( 5544): CheckJNI is OFF
+12-04 02:21:50.830 D/AndroidRuntime( 5544): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:51.852 D/AndroidRuntime( 5544): Shutting down VM
+12-04 02:21:52.510 D/AndroidRuntime( 5559): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:52.511 D/AndroidRuntime( 5559): CheckJNI is OFF
+12-04 02:21:52.542 D/AndroidRuntime( 5559): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:53.566 D/AndroidRuntime( 5559): Shutting down VM
+12-04 02:21:54.411 D/AndroidRuntime( 5584): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:54.411 D/AndroidRuntime( 5584): CheckJNI is OFF
+12-04 02:21:54.442 D/AndroidRuntime( 5584): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:55.466 D/AndroidRuntime( 5584): Shutting down VM
+---- end ----
+info cold start 2 screen  → in front: mResumedActivity: ActivityRecord{bd9e0fc u0 com.coastlinecode.stormfile/.MainActivity t7} | pid 5622 | text: Messenger has stopped | Close app
+---- cold start 2 stayed blank; phone log (filtered) ----
+12-04 02:22:02.315 D/AndroidRuntime( 5696): Shutting down VM
+12-04 02:22:02.974 D/AndroidRuntime( 5711): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:02.975 D/AndroidRuntime( 5711): CheckJNI is OFF
+12-04 02:22:03.006 D/AndroidRuntime( 5711): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:04.032 D/AndroidRuntime( 5711): Shutting down VM
+12-04 02:22:04.254 D/ProfileInstaller( 5622): Skipping profile installation for com.coastlinecode.stormfile
+12-04 02:22:04.695 D/AndroidRuntime( 5730): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:04.696 D/AndroidRuntime( 5730): CheckJNI is OFF
+12-04 02:22:04.729 D/AndroidRuntime( 5730): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:05.753 D/AndroidRuntime( 5730): Shutting down VM
+12-04 02:22:06.399 D/AndroidRuntime( 5745): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:06.401 D/AndroidRuntime( 5745): CheckJNI is OFF
+12-04 02:22:06.434 D/AndroidRuntime( 5745): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:07.449 D/AndroidRuntime( 5745): Shutting down VM
+12-04 02:22:08.107 D/AndroidRuntime( 5761): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:08.108 D/AndroidRuntime( 5761): CheckJNI is OFF
+12-04 02:22:08.139 D/AndroidRuntime( 5761): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:09.166 D/AndroidRuntime( 5761): Shutting down VM
+12-04 02:22:09.811 D/AndroidRuntime( 5776): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:09.812 D/AndroidRuntime( 5776): CheckJNI is OFF
+12-04 02:22:09.845 D/AndroidRuntime( 5776): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:10.865 D/AndroidRuntime( 5776): Shutting down VM
+12-04 02:22:11.514 D/AndroidRuntime( 5791): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:11.515 D/AndroidRuntime( 5791): CheckJNI is OFF
+12-04 02:22:11.546 D/AndroidRuntime( 5791): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:12.582 D/AndroidRuntime( 5791): Shutting down VM
+12-04 02:22:13.229 D/AndroidRuntime( 5806): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:13.230 D/AndroidRuntime( 5806): CheckJNI is OFF
+12-04 02:22:13.262 D/AndroidRuntime( 5806): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:14.282 D/AndroidRuntime( 5806): Shutting down VM
+12-04 02:22:14.941 D/AndroidRuntime( 5821): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:14.941 D/AndroidRuntime( 5821): CheckJNI is OFF
+12-04 02:22:14.971 D/AndroidRuntime( 5821): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:15.999 D/AndroidRuntime( 5821): Shutting down VM
+12-04 02:22:16.639 D/AndroidRuntime( 5836): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:16.640 D/AndroidRuntime( 5836): CheckJNI is OFF
+12-04 02:22:16.671 D/AndroidRuntime( 5836): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:17.699 D/AndroidRuntime( 5836): Shutting down VM
+12-04 02:22:18.336 D/AndroidRuntime( 5851): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:18.337 D/AndroidRuntime( 5851): CheckJNI is OFF
+12-04 02:22:18.370 D/AndroidRuntime( 5851): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:18.928 I/ActivityManager( 1645): Crashing app skipping ANR: ProcessRecord{c922758 3106:com.google.android.apps.messaging/u0a63} Broadcast of Intent { act=android.intent.action.BOOT_COMPLETED flg=0x9000010 cmp=com.google.android.apps.messaging/.shared.receiver.BootAndPackageReplacedReceiver (has extras) }
+12-04 02:22:18.943 I/ActivityManager( 1645): Start proc 5862:com.google.android.apps.photos:CameraShortcut/u0a62 for service com.google.android.apps.photos/.camerashortcut.CameraShortcutServiceImpl
+12-04 02:22:18.993 I/ActivityManager( 1645): Start proc 5880:com.google.android.configupdater/u0a5 for broadcast com.google.android.configupdater/.CertPin.CertPinUpdateRequestReceiver
+12-04 02:22:19.032 I/ActivityManager( 1645): Start proc 5916:com.google.android.deskclock/u0a64 for broadcast com.google.android.deskclock/com.android.deskclock.AlarmInitReceiver
+12-04 02:22:19.077 I/ActivityManager( 1645): Start proc 5935:com.google.android.gm/u0a65 for broadcast com.google.android.gm/.GoogleMailDeviceStartupReceiver
+12-04 02:22:19.189 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gm.email.EXCHANGE_INTENT pkg=com.google.android.gm.exchange } U=0: not found
+12-04 02:22:19.200 I/ActivityManager( 1645): Killing 5935:com.google.android.gm/u0a65 (adj 0): change com.google.android.gm
+12-04 02:22:19.200 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5935
+12-04 02:22:19.209 W/ActivityManager( 1645): Scheduling restart of crashed service com.google.android.gm/.GmailIntentService in 1000ms
+12-04 02:22:19.209 W/ActivityManager( 1645): Scheduling restart of crashed service com.google.android.gm/com.android.email.service.EmailBroadcastProcessorService in 1000ms
+12-04 02:22:19.310 I/ActivityManager( 1645): Start proc 5981:com.google.android.onetimeinitializer/u0a17 for broadcast com.google.android.onetimeinitializer/.OneTimeInitializerReceiver
+12-04 02:22:19.399 D/AndroidRuntime( 5851): Shutting down VM
+12-04 02:22:19.447 I/ActivityManager( 1645): Start proc 6004:com.google.process.gapps/u0a47 for broadcast com.google.android.syncadapters.contacts/.ContactsSyncAdapterBroadcastReceiver
+12-04 02:22:19.611 I/ActivityManager( 1645): Start proc 6034:com.google.android.videos/u0a68 for broadcast com.google.android.videos/.service.pinning.TransferService$Receiver
+12-04 02:22:19.661 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-04 02:22:19.748 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.nearby.discovery:ACTION_INIT_MESSAGES_PATH cmp=com.google.android.gms/.nearby.discovery.service.DiscoveryService } U=0: not found
+12-04 02:22:19.873 I/ActivityManager( 1645): Start proc 6074:android.process.acore/u0a1 for content provider com.android.providers.contacts/.ContactsProvider2
+12-04 02:22:20.098 D/AndroidRuntime( 6095): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:20.099 D/AndroidRuntime( 6095): CheckJNI is OFF
+12-04 02:22:20.145 D/AndroidRuntime( 6095): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:20.220 I/ActivityManager( 1645): Start proc 6122:com.google.android.gm/u0a65 for service com.google.android.gm/com.android.email.service.EmailBroadcastProcessorService
+12-04 02:22:20.233 I/ActivityManager( 1645): Start proc 6138:com.google.android.gms.ui/u0a14 for service com.google.android.gms/.chimera.UiIntentOperationService
+12-04 02:22:20.611 W/ActivityManager( 1645): Unable to start service Intent { cmp=com.google.android.gm.exchange/com.android.exchange.service.EasService } U=0: not found
+12-04 02:22:20.645 W/ActivityManager( 1645): Unable to start service Intent { act=com.android.vending.contentfilters.IContentFiltersService.BIND pkg=com.android.vending } U=0: not found
+12-04 02:22:20.659 W/ActivityManager( 1645): Unable to start service Intent { cmp=com.google.android.gm/com.android.email.service.AttachmentService } U=0: not found
+12-04 02:22:20.729 I/ActivityManager( 1645): Start proc 6210:com.google.android.youtube/u0a70 for broadcast com.google.android.youtube/com.google.android.libraries.youtube.mdx.background.MdxBackgroundScanBootReceiver
+12-04 02:22:20.735 W/ActivityManager( 1645): Unable to start service Intent { cmp=com.google.android.gm.exchange/com.android.exchange.service.EasService } U=0: not found
+12-04 02:22:21.166 I/ActivityManager( 1645): Killing 5089:com.android.settings/1000 (adj 906): empty #17
+12-04 02:22:21.182 D/AndroidRuntime( 6095): Shutting down VM
+12-04 02:22:21.214 W/ActivityManager( 1645): Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-04 02:22:21.228 W/ActivityManager( 1645): Unbind failed: could not find connection for android.os.BinderProxy@68fa6b1
+12-04 02:22:21.291 I/ActivityManager( 1645): Start proc 6346:com.google.android.music:main/u0a57 for broadcast com.google.android.music/.store.MediaStoreImportService$Receiver
+12-04 02:22:21.305 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5089
+12-04 02:22:21.543 V/ActivityManager( 1645): Attempted to start a foreground service (ComponentInfo{com.google.android.music/com.google.android.music.download.cache.StorageMigrationService}) with a broken notification (no icon: Notification(pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x40 color=0x00000000 vis=PRIVATE))
+12-04 02:22:21.859 I/ActivityManager( 1645): Killing 5131:com.android.dialer/u0a9 (adj 906): empty #17
+12-04 02:22:21.943 D/AndroidRuntime( 6406): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:21.944 D/AndroidRuntime( 6406): CheckJNI is OFF
+12-04 02:22:21.974 D/AndroidRuntime( 6406): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:21.980 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5131
+12-04 02:22:22.999 D/AndroidRuntime( 6406): Shutting down VM
+12-04 02:22:23.663 D/AndroidRuntime( 6425): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:23.663 D/AndroidRuntime( 6425): CheckJNI is OFF
+12-04 02:22:23.694 D/AndroidRuntime( 6425): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:24.013 I/ActivityManager( 1645): Killing 5169:com.android.camera2/u0a34 (adj 906): empty #17
+12-04 02:22:24.049 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5169
+12-04 02:22:24.269 I/ActivityManager( 1645): Killing 4855:com.android.gallery3d/u0a46 (adj 906): empty #17
+12-04 02:22:24.309 D/ActivityManager( 1645): cleanUpApplicationRecord -- 4855
+12-04 02:22:24.716 D/AndroidRuntime( 6425): Shutting down VM
+12-04 02:22:25.367 D/AndroidRuntime( 6446): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:25.369 D/AndroidRuntime( 6446): CheckJNI is OFF
+12-04 02:22:25.400 D/AndroidRuntime( 6446): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:25.634 I/ActivityManager( 1645): Killing 5190:com.android.managedprovisioning/u0a21 (adj 906): empty #17
+12-04 02:22:25.637 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5190
+12-04 02:22:26.432 D/AndroidRuntime( 6446): Shutting down VM
+12-04 02:22:27.082 D/AndroidRuntime( 6469): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:27.083 D/AndroidRuntime( 6469): CheckJNI is OFF
+12-04 02:22:27.118 D/AndroidRuntime( 6469): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:28.149 D/AndroidRuntime( 6469): Shutting down VM
+12-04 02:22:28.801 D/AndroidRuntime( 6484): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:28.802 D/AndroidRuntime( 6484): CheckJNI is OFF
+12-04 02:22:28.836 D/AndroidRuntime( 6484): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:29.012 I/ActivityManager( 1645): Killing 5206:com.google.android.apps.maps/u0a56 (adj 906): empty #17
+12-04 02:22:29.049 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5206
+12-04 02:22:29.060 I/ActivityManager( 1645): Killing 5862:com.google.android.apps.photos:CameraShortcut/u0a62 (adj 906): empty #17
+12-04 02:22:29.062 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5862
+12-04 02:22:29.868 D/AndroidRuntime( 6484): Shutting down VM
+12-04 02:22:30.520 D/AndroidRuntime( 6501): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:30.521 D/AndroidRuntime( 6501): CheckJNI is OFF
+12-04 02:22:30.552 D/AndroidRuntime( 6501): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:31.521 W/ActivityManager( 1645): Timeout executing service: ServiceRecord{2df7a42 u0 com.google.android.apps.messaging/.shared.datamodel.sticker.StickerSyncService}
+12-04 02:22:31.525 I/ActivityManager( 1645): Crashing app skipping ANR: ProcessRecord{c922758 3106:com.google.android.apps.messaging/u0a63} executing service com.google.android.apps.messaging/.shared.datamodel.sticker.StickerSyncService
+12-04 02:22:31.583 D/AndroidRuntime( 6501): Shutting down VM
+12-04 02:22:32.236 D/AndroidRuntime( 6517): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:32.237 D/AndroidRuntime( 6517): CheckJNI is OFF
+12-04 02:22:32.269 D/AndroidRuntime( 6517): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:33.306 D/AndroidRuntime( 6517): Shutting down VM
+12-04 02:22:33.951 D/AndroidRuntime( 6532): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:33.952 D/AndroidRuntime( 6532): CheckJNI is OFF
+12-04 02:22:33.985 D/AndroidRuntime( 6532): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:33.998 I/ActivityManager( 1645): Waited long enough for: ServiceRecord{77a8225 u0 com.google.android.calendar/com.android.calendar.alerts.InitAlarmsService}
+12-04 02:22:35.022 D/AndroidRuntime( 6532): Shutting down VM
+12-04 02:22:35.679 D/AndroidRuntime( 6549): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:35.681 D/AndroidRuntime( 6549): CheckJNI is OFF
+12-04 02:22:35.714 D/AndroidRuntime( 6549): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:36.749 D/AndroidRuntime( 6549): Shutting down VM
+12-04 02:22:37.401 D/AndroidRuntime( 6564): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:37.402 D/AndroidRuntime( 6564): CheckJNI is OFF
+12-04 02:22:37.433 D/AndroidRuntime( 6564): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:38.466 D/AndroidRuntime( 6564): Shutting down VM
+12-04 02:22:39.123 D/AndroidRuntime( 6579): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:39.124 D/AndroidRuntime( 6579): CheckJNI is OFF
+12-04 02:22:39.160 D/AndroidRuntime( 6579): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:40.182 D/AndroidRuntime( 6579): Shutting down VM
+12-04 02:22:40.832 D/AndroidRuntime( 6594): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:40.834 D/AndroidRuntime( 6594): CheckJNI is OFF
+12-04 02:22:40.867 D/AndroidRuntime( 6594): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:41.638 I/ActivityManager( 1645): Killing 3432:com.google.android.apps.photos/u0a62 (adj 906): empty #17
+12-04 02:22:41.657 I/ActivityManager( 1645): Killing 5880:com.google.android.configupdater/u0a5 (adj 906): empty #17
+12-04 02:22:41.659 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5880
+12-04 02:22:41.689 D/ActivityManager( 1645): cleanUpApplicationRecord -- 3432
+12-04 02:22:41.903 D/AndroidRuntime( 6594): Shutting down VM
+12-04 02:22:42.561 D/AndroidRuntime( 6612): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:42.562 D/AndroidRuntime( 6612): CheckJNI is OFF
+12-04 02:22:42.593 D/AndroidRuntime( 6612): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:43.616 D/AndroidRuntime( 6612): Shutting down VM
+12-04 02:22:44.439 D/AndroidRuntime( 6637): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:44.440 D/AndroidRuntime( 6637): CheckJNI is OFF
+12-04 02:22:44.471 D/AndroidRuntime( 6637): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:45.502 D/AndroidRuntime( 6637): Shutting down VM
+---- end ----
+info cold start 3 screen  → in front: mResumedActivity: ActivityRecord{ce90cf5 u0 com.coastlinecode.stormfile/.MainActivity t8} | pid 6673 | text: Messenger has stopped | Close app
+---- cold start 3 stayed blank; phone log (filtered) ----
+12-04 02:22:46.071 E/InputDispatcher( 1645): channel '2834d5 com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-04 02:22:46.072 I/WindowManager( 1645): WIN DEATH: Window{2834d5 u0 com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity}
+12-04 02:22:46.072 W/InputDispatcher( 1645): Attempted to unregister already unregistered input channel '2834d5 com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity (server)'
+12-04 02:22:46.072 I/WindowManager( 1645): Destroying surface Surface(name=com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.removeLocked:1456 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2484 com.android.server.wm.WindowManagerService.removeWindowLocked:2442 com.android.server.wm.WindowState$DeathRecipient.binderDied:1787 android.os.BinderProxy.sendDeathNotice:688 <bottom of call stack> 
+12-04 02:22:46.075 W/ActivityManager( 1645): Force removing ActivityRecord{bd9e0fc u0 com.coastlinecode.stormfile/.MainActivity t7}: app died, no saved state
+12-04 02:22:46.100 I/ActivityManager( 1645): Killing 5916:com.google.android.deskclock/u0a64 (adj 906): empty #17
+12-04 02:22:46.133 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5916
+12-04 02:22:46.133 D/AndroidRuntime( 6653): Shutting down VM
+12-04 02:22:48.256 D/AndroidRuntime( 6663): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:48.257 D/AndroidRuntime( 6663): CheckJNI is OFF
+12-04 02:22:48.287 D/AndroidRuntime( 6663): Calling main entry com.android.commands.am.Am
+12-04 02:22:48.291 I/ActivityManager( 1645): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000 on display 0
+12-04 02:22:48.321 I/ActivityManager( 1645): Start proc 6673:com.coastlinecode.stormfile/u0a78 for activity com.coastlinecode.stormfile/.MainActivity
+12-04 02:22:48.402 I/WebViewFactory( 6673): Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-04 02:22:48.419 I/art     ( 6673):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:22:48.419 I/art     ( 6673):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:22:48.420 I/art     ( 6673):   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:22:48.420 I/art     ( 6673):   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:22:48.420 I/art     ( 6673):   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:22:48.420 I/art     ( 6673):   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:22:48.437 I/cr_LibraryLoader( 6673): Time to load native libraries: 1 ms (timestamps 5037-5038)
+12-04 02:22:48.444 I/chromium( 6673): [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:22:48.444 I/cr_LibraryLoader( 6673): Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-04 02:22:48.454 E/cr_VariationsUtils( 6673): Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-04 02:22:48.462 I/cr_BrowserStartup( 6673): Initializing chromium process, singleProcess=true
+12-04 02:22:48.495 I/chromium( 6673): [INFO:aw_field_trial_creator.cc(54)] First-WebView-Experiment not found
+12-04 02:22:48.595 I/SF_LIFE ( 6673): web viewer ready before the first screen
+12-04 02:22:48.633 I/SF_LIFE ( 6673): onCreate restored=false
+12-04 02:22:48.692 D/Capacitor( 6673): Starting BridgeActivity
+12-04 02:22:48.781 W/cr_media( 6673): Requires BLUETOOTH permission
+12-04 02:22:48.817 I/SF_LIFE ( 6673): screen started
+12-04 02:22:48.910 W/cr_MediaCodecUtil( 6673): HW encoder for video/avc is not available on this device.
+12-04 02:22:49.263 I/ActivityManager( 1645): Displayed com.coastlinecode.stormfile/.MainActivity: +952ms
+12-04 02:22:49.263 D/AndroidRuntime( 6663): Shutting down VM
+12-04 02:22:49.315 I/WindowManager( 1645): Destroying surface Surface(name=Starting com.coastlinecode.stormfile) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-04 02:22:49.319 W/cr_CrashFileManager( 6673): /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-04 02:22:49.657 D/AndroidRuntime( 6729): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:49.659 D/AndroidRuntime( 6729): CheckJNI is OFF
+12-04 02:22:49.824 D/AndroidRuntime( 6729): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:49.897 I/ActivityManager( 1645): Killing 4929:com.google.android.calendar/u0a33 (adj 906): empty #17
+12-04 02:22:49.951 D/ActivityManager( 1645): cleanUpApplicationRecord -- 4929
+12-04 02:22:50.857 D/AndroidRuntime( 6729): Shutting down VM
+12-04 02:22:51.066 I/WindowManager( 1645): Destroying surface Surface(name=com.android.launcher3/com.android.launcher3.Launcher) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.AppWindowToken.notifyAppStopped:389 com.android.server.wm.WindowManagerService.notifyAppStopped:4463 com.android.server.am.ActivityStack.activityStoppedLocked:1252 com.android.server.am.ActivityManagerService.activityStopped:6903 
+12-04 02:22:51.530 D/AndroidRuntime( 6749): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:51.531 D/AndroidRuntime( 6749): CheckJNI is OFF
+12-04 02:22:51.564 D/AndroidRuntime( 6749): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:52.590 D/AndroidRuntime( 6749): Shutting down VM
+12-04 02:22:53.239 D/AndroidRuntime( 6765): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:53.240 D/AndroidRuntime( 6765): CheckJNI is OFF
+12-04 02:22:53.272 D/AndroidRuntime( 6765): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:54.208 D/ProfileInstaller( 6673): Skipping profile installation for com.coastlinecode.stormfile
+12-04 02:22:54.299 D/AndroidRuntime( 6765): Shutting down VM
+12-04 02:22:54.958 D/AndroidRuntime( 6785): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:54.959 D/AndroidRuntime( 6785): CheckJNI is OFF
+12-04 02:22:54.994 D/AndroidRuntime( 6785): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:56.015 D/AndroidRuntime( 6785): Shutting down VM
+12-04 02:22:56.670 D/AndroidRuntime( 6801): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:56.671 D/AndroidRuntime( 6801): CheckJNI is OFF
+12-04 02:22:56.704 D/AndroidRuntime( 6801): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:57.732 D/AndroidRuntime( 6801): Shutting down VM
+12-04 02:22:58.381 D/AndroidRuntime( 6817): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:22:58.382 D/AndroidRuntime( 6817): CheckJNI is OFF
+12-04 02:22:58.413 D/AndroidRuntime( 6817): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:22:59.449 D/AndroidRuntime( 6817): Shutting down VM
+12-04 02:23:00.142 D/AndroidRuntime( 6832): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:00.143 D/AndroidRuntime( 6832): CheckJNI is OFF
+12-04 02:23:00.174 D/AndroidRuntime( 6832): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:01.199 D/AndroidRuntime( 6832): Shutting down VM
+12-04 02:23:01.854 D/AndroidRuntime( 6849): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:01.855 D/AndroidRuntime( 6849): CheckJNI is OFF
+12-04 02:23:01.887 D/AndroidRuntime( 6849): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:02.916 D/AndroidRuntime( 6849): Shutting down VM
+12-04 02:23:03.568 D/AndroidRuntime( 6864): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:03.569 D/AndroidRuntime( 6864): CheckJNI is OFF
+12-04 02:23:03.600 D/AndroidRuntime( 6864): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:04.615 D/AndroidRuntime( 6864): Shutting down VM
+12-04 02:23:05.267 D/AndroidRuntime( 6880): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:05.267 D/AndroidRuntime( 6880): CheckJNI is OFF
+12-04 02:23:05.299 D/AndroidRuntime( 6880): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:06.315 D/AndroidRuntime( 6880): Shutting down VM
+12-04 02:23:06.968 D/AndroidRuntime( 6895): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:06.969 D/AndroidRuntime( 6895): CheckJNI is OFF
+12-04 02:23:07.000 D/AndroidRuntime( 6895): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:08.037 D/AndroidRuntime( 6895): Shutting down VM
+12-04 02:23:08.686 D/AndroidRuntime( 6910): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:08.688 D/AndroidRuntime( 6910): CheckJNI is OFF
+12-04 02:23:08.720 D/AndroidRuntime( 6910): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:09.749 D/AndroidRuntime( 6910): Shutting down VM
+12-04 02:23:10.390 D/AndroidRuntime( 6925): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:10.391 D/AndroidRuntime( 6925): CheckJNI is OFF
+12-04 02:23:10.422 D/AndroidRuntime( 6925): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:11.449 D/AndroidRuntime( 6925): Shutting down VM
+12-04 02:23:11.653 I/ActivityManager( 1645): Killing 5981:com.google.android.onetimeinitializer/u0a17 (adj 906): empty #17
+12-04 02:23:11.689 D/ActivityManager( 1645): cleanUpApplicationRecord -- 5981
+12-04 02:23:12.101 D/AndroidRuntime( 6942): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:12.102 D/AndroidRuntime( 6942): CheckJNI is OFF
+12-04 02:23:12.135 D/AndroidRuntime( 6942): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:13.165 D/AndroidRuntime( 6942): Shutting down VM
+12-04 02:23:13.818 D/AndroidRuntime( 6957): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:13.818 D/AndroidRuntime( 6957): CheckJNI is OFF
+12-04 02:23:13.851 D/AndroidRuntime( 6957): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:14.882 D/AndroidRuntime( 6957): Shutting down VM
+12-04 02:23:15.522 D/AndroidRuntime( 6972): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:15.523 D/AndroidRuntime( 6972): CheckJNI is OFF
+12-04 02:23:15.554 D/AndroidRuntime( 6972): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:16.585 D/AndroidRuntime( 6972): Shutting down VM
+12-04 02:23:17.245 D/AndroidRuntime( 6987): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:17.246 D/AndroidRuntime( 6987): CheckJNI is OFF
+12-04 02:23:17.279 D/AndroidRuntime( 6987): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:18.302 D/AndroidRuntime( 6987): Shutting down VM
+12-04 02:23:18.951 D/AndroidRuntime( 7002): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:18.952 D/AndroidRuntime( 7002): CheckJNI is OFF
+12-04 02:23:18.984 D/AndroidRuntime( 7002): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:20.015 D/AndroidRuntime( 7002): Shutting down VM
+12-04 02:23:20.674 D/AndroidRuntime( 7017): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:20.675 D/AndroidRuntime( 7017): CheckJNI is OFF
+12-04 02:23:20.706 D/AndroidRuntime( 7017): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:21.737 D/AndroidRuntime( 7017): Shutting down VM
+12-04 02:23:22.387 D/AndroidRuntime( 7035): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:22.388 D/AndroidRuntime( 7035): CheckJNI is OFF
+12-04 02:23:22.419 D/AndroidRuntime( 7035): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:23.455 D/AndroidRuntime( 7035): Shutting down VM
+12-04 02:23:24.110 D/AndroidRuntime( 7050): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:24.111 D/AndroidRuntime( 7050): CheckJNI is OFF
+12-04 02:23:24.143 D/AndroidRuntime( 7050): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:25.165 D/AndroidRuntime( 7050): Shutting down VM
+12-04 02:23:25.814 D/AndroidRuntime( 7065): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:25.816 D/AndroidRuntime( 7065): CheckJNI is OFF
+12-04 02:23:25.849 D/AndroidRuntime( 7065): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:26.883 D/AndroidRuntime( 7065): Shutting down VM
+12-04 02:23:27.534 D/AndroidRuntime( 7082): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:27.535 D/AndroidRuntime( 7082): CheckJNI is OFF
+12-04 02:23:27.566 D/AndroidRuntime( 7082): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:28.599 D/AndroidRuntime( 7082): Shutting down VM
+12-04 02:23:29.250 D/AndroidRuntime( 7097): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:29.251 D/AndroidRuntime( 7097): CheckJNI is OFF
+12-04 02:23:29.282 D/AndroidRuntime( 7097): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:30.299 D/AndroidRuntime( 7097): Shutting down VM
+12-04 02:23:30.946 D/AndroidRuntime( 7112): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:30.947 D/AndroidRuntime( 7112): CheckJNI is OFF
+12-04 02:23:30.978 D/AndroidRuntime( 7112): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:31.999 D/AndroidRuntime( 7112): Shutting down VM
+12-04 02:23:32.650 D/AndroidRuntime( 7128): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:32.651 D/AndroidRuntime( 7128): CheckJNI is OFF
+12-04 02:23:32.682 D/AndroidRuntime( 7128): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:33.700 D/AndroidRuntime( 7128): Shutting down VM
+12-04 02:23:34.527 D/AndroidRuntime( 7153): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:23:34.529 D/AndroidRuntime( 7153): CheckJNI is OFF
+12-04 02:23:34.561 D/AndroidRuntime( 7153): Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:23:35.582 D/AndroidRuntime( 7153): Shutting down VM
+---- end ----
+ok   first open after a fresh install, 3 more times  → 2.2s, 3.8s, 2.2s
+FAIL opens every time (5 more cold starts)  → BLANK, BLANK, BLANK, 36.8s, 4.6s
+info cold start, slowest / typical  → 36.8 s / 36.8 s
+ok   no crashes
+ok   no script errors
+Store version on Android API 24 (1080x1920): 4 passed, 2 failed

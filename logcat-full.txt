@@ -1,0 +1,294 @@
+--------- beginning of main
+12-04 02:24:54.342  8432  8432 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:24:54.343  8432  8432 D AndroidRuntime: CheckJNI is OFF
+12-04 02:24:54.357  8432  8432 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:24:54.359  8432  8432 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-04 02:24:54.369  8432  8432 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-04 02:24:54.369  8432  8432 E android.os.Debug: failed to load memtrack module: -2
+12-04 02:24:54.369  8432  8432 I Radio-JNI: register_android_hardware_Radio DONE
+12-04 02:24:54.373  8432  8432 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+--------- beginning of system
+12-04 02:24:54.376  1645  2124 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000 on display 0
+12-04 02:24:54.377  1645  2124 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:24:54.377  1645  2124 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:24:54.377  1645  2124 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:24:54.377  1645  2124 W ResourceType: For resource 0x7f120277, entry index(631) is beyond type entryCount(220)
+12-04 02:24:54.377  1645  2124 W ResourceType: For resource 0x7f120278, entry index(632) is beyond type entryCount(220)
+12-04 02:24:54.377  1645  2124 W ResourceType: For resource 0x7f120123, entry index(291) is beyond type entryCount(220)
+12-04 02:24:54.379  1645  1666 W ResourceType: For resource 0x7f1100d1, entry index(209) is beyond type entryCount(208)
+12-04 02:24:54.388  8432  8432 D AndroidRuntime: Shutting down VM
+12-04 02:24:54.394  8442  8442 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:24:54.399  1645  1657 I ActivityManager: Start proc 8442:com.coastlinecode.stormfile/u0a81 for activity com.coastlinecode.stormfile/.MainActivity
+12-04 02:24:54.424  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:24:54.425  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:24:54.425  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:24:54.461  8442  8442 W System  : ClassLoader referenced unknown path: /system/app/Chrome/lib/x86_64
+12-04 02:24:54.462  8442  8442 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-04 02:24:54.478  8442  8442 I art     : Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Class java.lang.Class.classForName!(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:400)
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:24:54.478  8442  8442 I art     :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1246)
+12-04 02:24:54.478  8442  8442 I art     :   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1024)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5361)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.app.ActivityThread.-wrap2(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1528)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.os.Looper.loop() (Looper.java:154)
+12-04 02:24:54.478  8442  8442 I art     :   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:24:54.478  8442  8442 I art     :   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:866)
+12-04 02:24:54.478  8442  8442 I art     :   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:756)
+12-04 02:24:54.478  8442  8442 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:56)
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:380)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.Class java.lang.Class.classForName!(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:400)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:24:54.479  8442  8442 I art     :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1246)
+12-04 02:24:54.479  8442  8442 I art     :   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1024)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5361)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.app.ActivityThread.-wrap2(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1528)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.os.Looper.loop() (Looper.java:154)
+12-04 02:24:54.479  8442  8442 I art     :   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:24:54.479  8442  8442 I art     :   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:866)
+12-04 02:24:54.479  8442  8442 I art     :   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:756)
+12-04 02:24:54.479  8442  8442 I art     : 
+12-04 02:24:54.483  1311  1318 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8294400
+12-04 02:24:54.497  8442  8442 I cr_LibraryLoader: Time to load native libraries: 1 ms (timestamps 1097-1098)
+12-04 02:24:54.501  1819  1819 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:24:54.503  1819  1819 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:24:54.503  1819  1819 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:24:54.504  1819  1819 W ResourceType: For resource 0x7f1100d1, entry index(209) is beyond type entryCount(208)
+12-04 02:24:54.511  8442  8442 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:24:54.511  8442  8442 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-04 02:24:54.540  8442  8463 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-04 02:24:54.541  8442  8463 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-04 02:24:54.545  8442  8463 W System  : ClassLoader referenced unknown path: 
+12-04 02:24:54.545  8442  8463 W System  : ClassLoader referenced unknown path: /system/app/Chrome/lib/x86_64
+12-04 02:24:54.561  8442  8442 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
+12-04 02:24:54.570  8442  8442 W ResourceType: For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(1122)
+12-04 02:24:54.570  8442  8442 W ResourceType: For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(220)
+12-04 02:24:54.570  8442  8442 W ResourceType: Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+12-04 02:24:54.588  2338  2476 D EGL_emulation: eglMakeCurrent: 0x7fb404649b40: ver 3 0 (tinfo 0x7fb4046d6060)
+12-04 02:24:54.596  1645  1742 I WindowManager: Destroying surface Surface(name=com.android.launcher3/com.android.launcher3.Launcher) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.WindowManagerService.tryStartExitingAnimation:3024 com.android.server.wm.WindowManagerService.relayoutWindow:2904 com.android.server.wm.Session.relayout:224 android.view.IWindowSession$Stub.onTransact:286 com.android.server.wm.Session.onTransact:145 
+12-04 02:24:54.612  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:24:54.612  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:24:54.612  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:24:54.681  8442  8442 I SF_LIFE : web viewer ready before the first screen
+12-04 02:24:54.685  8456  8456 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:24:54.686  8456  8456 D AndroidRuntime: CheckJNI is OFF
+12-04 02:24:54.701  8456  8456 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:24:54.702  8456  8456 D ICU     : No timezone override file found: /data/local/tmp/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-04 02:24:54.702  8442  8442 W ResourceType: For resource 0x7f1100d1, entry index(209) is beyond type entryCount(208)
+12-04 02:24:54.703  8442  8442 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-04 02:24:54.703  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:24:54.703  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:24:54.703  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:24:54.704  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:24:54.704  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:24:54.704  8442  8442 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:24:54.705  8442  8442 W ResourceType: For resource 0x7f12021c, entry index(540) is beyond type entryCount(220)
+12-04 02:24:54.705  8442  8442 W ResourceType: For resource 0x7f120277, entry index(631) is beyond type entryCount(220)
+12-04 02:24:54.705  8442  8442 W ResourceType: For resource 0x7f120278, entry index(632) is beyond type entryCount(220)
+12-04 02:24:54.705  8442  8442 W ResourceType: For resource 0x7f120123, entry index(291) is beyond type entryCount(220)
+12-04 02:24:54.705  8442  8442 I SF_LIFE : onCreate restored=false
+12-04 02:24:54.711  8442  8442 W art     : Before Android 4.1, method android.graphics.PorterDuffColorFilter androidx.vectordrawable.graphics.drawable.VectorDrawableCompat.updateTintFilter(android.graphics.PorterDuffColorFilter, android.content.res.ColorStateList, android.graphics.PorterDuff$Mode) would have incorrectly overridden the package-private method in android.graphics.drawable.Drawable
+12-04 02:24:54.711  8456  8456 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-04 02:24:54.711  8456  8456 E android.os.Debug: failed to load memtrack module: -2
+12-04 02:24:54.712  8456  8456 I Radio-JNI: register_android_hardware_Radio DONE
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f120217, entry index(535) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f120223, entry index(547) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f12021d, entry index(541) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f12013e, entry index(318) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f120147, entry index(327) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f120217, entry index(535) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f120223, entry index(547) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f12021d, entry index(541) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f12013e, entry index(318) is beyond type entryCount(220)
+12-04 02:24:54.713  8442  8442 W ResourceType: For resource 0x7f120147, entry index(327) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:24:54.714  8442  8442 W ResourceType: For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:24:54.715  8442  8442 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:24:54.716  8456  8456 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:24:54.724  8442  8442 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:24:54.724  8442  8442 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:24:54.724  8442  8442 W ResourceType: For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:24:54.724  8442  8442 W ResourceType: For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:24:54.724  8442  8442 W ResourceType: For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:24:54.725  8442  8442 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:24:54.730  8442  8442 W ResourceType: For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:24:54.731  8442  8442 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:24:54.744  8442  8442 D Capacitor: Starting BridgeActivity
+12-04 02:24:54.799  8442  8471 W cr_media: Requires BLUETOOTH permission
+12-04 02:24:54.816  8442  8495 E libEGL  : validate_display:99 error 3008 (EGL_BAD_DISPLAY)
+12-04 02:24:54.816  8442  8442 I SF_LIFE : screen started
+12-04 02:24:54.842  8442  8453 W art     : Suspending all threads took: 11.612ms
+12-04 02:24:54.847  8442  8495 D         : HostConnection::get() New Host Connection established 0x7fb3f1f1ce80, tid 8495
+12-04 02:24:54.848  8442  8453 I art     : Background partial concurrent mark sweep GC freed 22442(1879KB) AllocSpace objects, 34(3MB) LOS objects, 35% free, 7MB/11MB, paused 12.778ms total 29.592ms
+12-04 02:24:54.855  8442  8495 D EGL_emulation: eglCreateContext: 0x7fb3efe779a0: maj 3 min 0 rcv 3
+12-04 02:24:54.855  1311  1318 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-04 02:24:54.855  8442  8495 D EGL_emulation: eglMakeCurrent: 0x7fb3efe779a0: ver 3 0 (tinfo 0x7fb401dadd20)
+12-04 02:24:54.856  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-04 02:24:54.856  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-04 02:24:54.862  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x000087fe
+12-04 02:24:54.869  8442  8442 D         : HostConnection::get() New Host Connection established 0x7fb3f1f8a740, tid 8442
+12-04 02:24:54.877  8442  8495 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-04 02:24:54.878  8442  8495 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-04 02:24:54.885  8442  8495 D EGL_emulation: eglCreateContext: 0x7fb3ef63b9a0: maj 3 min 0 rcv 3
+12-04 02:24:54.897  8442  8495 D EGL_emulation: eglMakeCurrent: 0x7fb3ef63b9a0: ver 3 0 (tinfo 0x7fb401dadd20)
+12-04 02:24:54.900  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-04 02:24:54.903  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-04 02:24:54.913  8442  8503 I OpenGLRenderer: Initialized EGL, version 1.4
+12-04 02:24:54.913  8442  8503 D OpenGLRenderer: Swap behavior 1
+12-04 02:24:54.914  8442  8503 D         : HostConnection::get() New Host Connection established 0x7fb3f1f1a3c0, tid 8503
+12-04 02:24:54.926  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008a34
+12-04 02:24:54.926  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-04 02:24:54.927  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ff
+12-04 02:24:54.931  8442  8503 D EGL_emulation: eglCreateContext: 0x7fb3efe7a2e0: maj 3 min 0 rcv 3
+12-04 02:24:54.931  8442  8503 D EGL_emulation: eglMakeCurrent: 0x7fb3efe7a2e0: ver 3 0 (tinfo 0x7fb3eff42240)
+12-04 02:24:54.932  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-04 02:24:54.932  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-04 02:24:54.941  8442  8503 D EGL_emulation: eglMakeCurrent: 0x7fb3efe7a2e0: ver 3 0 (tinfo 0x7fb3eff42240)
+12-04 02:24:55.059  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.062  8442  8495 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ff
+12-04 02:24:55.074  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008a34
+12-04 02:24:55.074  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-04 02:24:55.074  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ff
+12-04 02:24:55.143  1645  1666 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +757ms
+12-04 02:24:55.165  1645  1666 I WindowManager: Destroying surface Surface(name=Starting com.coastlinecode.stormfile) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-04 02:24:55.216  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.227  8442  8460 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-04 02:24:55.265  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.301  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.332  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.372  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.406  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.436  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.485  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.526  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:55.563  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:56.021  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:56.179  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:56.343  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:24:56.374  8456  8456 W AccessibilityNodeInfoDumper: Fetch time: 40ms
+12-04 02:24:56.374  1645  1742 W WindowManager: Attempted to remove non-existing token: android.os.Binder@e364f43
+12-04 02:24:56.381  8456  8456 D AndroidRuntime: Shutting down VM
+12-04 02:24:56.424  8442  8503 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5

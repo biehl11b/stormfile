@@ -1,0 +1,25 @@
+12-04 02:24:54.342  8432  8432 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:24:54.343  8432  8432 D AndroidRuntime: CheckJNI is OFF
+12-04 02:24:54.373  8432  8432 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-04 02:24:54.376  1645  2124 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000 on display 0
+12-04 02:24:54.388  8432  8432 D AndroidRuntime: Shutting down VM
+12-04 02:24:54.399  1645  1657 I ActivityManager: Start proc 8442:com.coastlinecode.stormfile/u0a81 for activity com.coastlinecode.stormfile/.MainActivity
+12-04 02:24:54.462  8442  8442 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-04 02:24:54.478  8442  8442 I art     :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:24:54.478  8442  8442 I art     :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:24:54.478  8442  8442 I art     :   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:24:54.479  8442  8442 I art     :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-04 02:24:54.479  8442  8442 I art     :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-04 02:24:54.479  8442  8442 I art     :   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:24:54.511  8442  8442 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:24:54.540  8442  8463 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-04 02:24:54.541  8442  8463 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-04 02:24:54.561  8442  8442 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
+12-04 02:24:54.685  8456  8456 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:24:54.686  8456  8456 D AndroidRuntime: CheckJNI is OFF
+12-04 02:24:54.716  8456  8456 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:24:54.744  8442  8442 D Capacitor: Starting BridgeActivity
+12-04 02:24:55.143  1645  1666 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +757ms
+12-04 02:24:55.165  1645  1666 I WindowManager: Destroying surface Surface(name=Starting com.coastlinecode.stormfile) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-04 02:24:55.227  8442  8460 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-04 02:24:56.381  8456  8456 D AndroidRuntime: Shutting down VM
