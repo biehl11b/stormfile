@@ -1,0 +1,4 @@
+OCR RESULT (turned 0 degrees) {"lines":12,"f":{"carrier":"GULF MUTUAL INSURANCE COMPANY","number":"912 345 678","renewal":"2027-06-01","limA":335000,"limC":167500,"wind":{"windType":"pct","windAmt":5},"allPerils":2500}}
+OCR RESULT (turned -3 degrees) {"lines":12,"f":{"carrier":"GULF MUTUAL INSURANCE COMPANY","number":"912 345 678","renewal":"2027-06-01","limA":335000,"limC":167500,"wind":{"windType":"pct","windAmt":5},"allPerils":2500}}
+OCR OK the phone read the sample declarations page correctly, straight and tilted
+ocr exit 0
