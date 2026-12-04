@@ -1,0 +1,227 @@
+--------- beginning of main
+12-04 02:20:58.062  7970  8044 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-04 02:20:58.096  7970  8044 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-04 02:20:58.114  7970  8044 I droid.apps.doc: The ClassLoaderContext is a special shared library.
+12-04 02:20:58.115  7970  8044 I chatty  : uid=10136(com.google.android.apps.docs) TaskSchedulerLo identical 1 line
+12-04 02:20:58.125  7970  8044 I droid.apps.doc: The ClassLoaderContext is a special shared library.
+12-04 02:20:58.174  7970  8044 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-04 02:20:58.218  7970  8044 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-04 02:20:58.219  7970  8044 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-04 02:20:59.415  8095  8095 I dex2oat : Explicit concurrent copying GC freed 56449(12MB) AllocSpace objects, 0(0B) LOS objects, 99% free, 712B/1536KB, paused 373us total 3.010ms
+12-04 02:20:59.416  8095  8095 W dex2oat : Accessing hidden method Landroid/icu/number/UnlocalizedNumberFormatter;->locale(Ljava/util/Locale;)Landroid/icu/number/LocalizedNumberFormatter; (blacklist, linking, denied)
+--------- beginning of system
+12-04 02:20:59.454  1904  2911 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService } to com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService from pid=3667 uid=10132 pkg=com.google.android.apps.messaging startFg?=false
+12-04 02:20:59.456  3667  3667 W BugleDataModel: ActionExecutorImpl: Action started execution, but we can't guarantee it will complete, the app may be killed. Action: class com.google.android.apps.messaging.shared.datamodel.action.SelfParticipantsRefreshAction-SelfParticipantsRefreshAction:30979005
+12-04 02:20:59.456  3667  3667 W BugleDataModel: java.lang.IllegalStateException: Not allowed to start service Intent { cmp=com.google.android.apps.messaging/.shared.datamodel.action.execution.ActionExecutorImpl$EmptyService }: app is in background uid UidRecord{3405fd u0a132 CEM  idle change:cached procs:1 seq(0,0,0)}
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.app.ContextImpl.startServiceCommon(ContextImpl.java:1616)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.app.ContextImpl.startService(ContextImpl.java:1571)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.content.ContextWrapper.startService(ContextWrapper.java:669)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.e(SourceFile:107)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(SourceFile:19)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at com.google.android.apps.messaging.shared.datamodel.action.execution.ActionExecutorImpl.a(SourceFile:16)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at dya.c(SourceFile:12)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at dyb.run(Unknown Source:2)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.os.Handler.handleCallback(Handler.java:883)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.os.Looper.loop(Looper.java:214)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at android.app.ActivityThread.main(ActivityThread.java:7356)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:492)
+12-04 02:20:59.456  3667  3667 W BugleDataModel: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:930)
+12-04 02:20:59.483  8095  8095 I dex2oat : dex2oat took 3.848s (6.618s cpu) (threads: 2) arena alloc=1000B (1000B) java alloc=16KB (17096B) native alloc=15MB (16043896B) free=952KB (974984B)
+12-04 02:20:59.488  1791  1798 V installd: DexInv: --- END '/data/app/com.coastlinecode.stormfile-FaNHkNvKTIBJieJZ60pZUg==/base.apk' (success) ---
+12-04 02:20:59.490  1664  1894 I netd    : trafficSetNetPermForUids(4, [10149]) <0.03ms>
+12-04 02:20:59.491  1791  1798 E         : Couldn't opendir /data/app/vmdl89738143.tmp: No such file or directory
+12-04 02:20:59.491  1791  1798 E installd: Failed to delete /data/app/vmdl89738143.tmp: No such file or directory
+12-04 02:20:59.480  1904  1904 W Binder:1904_13: type=1400 audit(0.0:217): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-04 02:20:59.480  1904  1904 I chatty  : uid=1000 system_server identical 1 line
+12-04 02:20:59.480  1904  1904 W Binder:1904_13: type=1400 audit(0.0:219): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-04 02:20:59.480  1777  1777 W adbd    : type=1400 audit(0.0:220): avc: denied { shutdown } for scontext=u:r:adbd:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-04 02:20:59.513  1664  1894 I netd    : firewallSetUidRule(2, 10149, 2) <0.03ms>
+12-04 02:20:59.516  1904  1904 I RoleManagerService: Granting default permissions...
+12-04 02:20:59.522  1904  1990 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-04 02:20:59.523  2528  3263 E ActivityThread: Failed to find provider info for com.google.android.apps.wellbeing.api
+12-04 02:20:59.552  2225  5105 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+12-04 02:20:59.552  2225  5105 I Auth    : [SupervisedAccountIntentOperation] This operation is disabled
+12-04 02:20:59.556  2040  7992 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-04 02:20:59.556  2040  7979 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-04 02:20:59.565  1904  1904 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@AEM
+12-04 02:20:59.567  2225  8101 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-04 02:20:59.570  1904  5903 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.auth.key.retrieval.service.START pkg=com.google.android.gms } U=0: not found
+12-04 02:20:59.581  1904  5969 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@5b4cb5f
+12-04 02:20:59.582  2225  3210 E GmsClient: unable to connect to service: com.google.android.gms.auth.key.retrieval.service.START on com.google.android.gms
+12-04 02:20:59.601  2371  2371 D CarrierSvcBindHelper: No carrier app for: 0
+12-04 02:20:59.635  2371  2371 D CarrierConfigLoader: mHandler: 9 phoneId: 0
+12-04 02:20:59.637  7541  8061 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-04 02:20:59.700  1904  1915 I system_server: Background concurrent copying GC freed 47784(2936KB) AllocSpace objects, 22(1484KB) LOS objects, 35% free, 10MB/16MB, paused 490us total 209.085ms
+12-04 02:20:59.898  2225  8101 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://8DrGtEej38jcSxp4N9BY97DaQBG_zzry1ggJt_VnHl6hE9ELCX6RoSyq9mPKI2j6SUXzar89y-4Q4CQukC1x0g==@com.coastlinecode.stormfile/ was not found. Marking affiliation data as stale...
+12-04 02:20:59.977  1904  2361 I ActivityManager: Killing 4149:com.google.android.calendar/u0a139 (adj 985): empty #17
+12-04 02:21:00.002  2056  2056 D KeyguardClockSwitch: Updating clock: 221
+12-04 02:21:00.013  2056  2293 D EGL_emulation: eglMakeCurrent: 0x71bd2da62e60: ver 3 0 (tinfo 0x71bd2da18f40)
+12-04 02:21:00.015  1665  1665 I Zygote  : Process 4149 exited due to signal 9 (Killed)
+12-04 02:21:00.020  1904  1932 I libprocessgroup: Successfully killed process cgroup uid 10139 pid 4149 in 42ms
+12-04 02:21:00.413  1904  1929 I RoleUserState: Wrote roles.xml successfully
+12-04 02:21:00.882  2225  7632 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-04 02:21:00.926  2225  7632 I Icing   : Indexing done com.google.android.gms-apps
+12-04 02:21:00.993  2225  7632 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-04 02:21:01.000  2225  7632 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-04 02:21:01.540  1904  4777 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+12-04 02:21:01.551  1904  1925 E system_server: Invalid ID 0x00000000.
+12-04 02:21:01.556  1904  2361 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.556  1904  2361 I chatty  : uid=1000(system) Binder:1904_8 identical 8 lines
+12-04 02:21:01.557  1904  2361 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.587  1904  1929 E memtrack: Couldn't load memtrack module
+12-04 02:21:01.587  1904  1929 W android.os.Debug: failed to get memory consumption info: -1
+12-04 02:21:01.588  1665  1665 D Zygote  : Forked child process 8120
+12-04 02:21:01.590  1904  1931 I ActivityManager: Start proc 8120:com.coastlinecode.stormfile/u0a149 for activity {com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity}
+12-04 02:21:01.593  8120  8120 W ecode.stormfil: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:21:01.603  1709  1724 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9850880
+12-04 02:21:01.636  1904  2361 I ActivityManager: Killing 6356:com.android.providers.calendar/u0a62 (adj 985): empty #17
+12-04 02:21:01.646  1904  2361 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.652  1904  2361 I chatty  : uid=1000(system) Binder:1904_8 identical 18 lines
+12-04 02:21:01.652  1904  2361 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.695  1665  1665 I Zygote  : Process 6356 exited due to signal 9 (Killed)
+12-04 02:21:01.707  1904  2361 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.708  1904  2361 W ActivityManager: Slow operation: 66ms so far, now at attachApplicationLocked: after mServices.attachApplicationLocked
+12-04 02:21:01.707  1904  2361 I chatty  : uid=1000(system) Binder:1904_8 identical 8 lines
+12-04 02:21:01.707  1904  2361 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.717  1904  1932 I libprocessgroup: Successfully killed process cgroup uid 10062 pid 6356 in 81ms
+12-04 02:21:01.720  2920  3089 I MicroDetector: Keeping mic open: false
+12-04 02:21:01.721  2920  3502 I AudioController: internalShutdown
+12-04 02:21:01.721  2920  6403 I MicroRecognitionRunner: Stopping hotword detection.
+12-04 02:21:01.722  2920  3190 I DeviceStateChecker: DeviceStateChecker cancelled
+12-04 02:21:01.722  1904  1925 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.722  1904  1925 I chatty  : uid=1000(system) android.anim identical 8 lines
+12-04 02:21:01.722  1904  1925 W InputReader: Device has associated, but no associated display id.
+12-04 02:21:01.747  8120  8120 W ecode.stormfil: JIT profile information will not be recorded: profile file does not exits.
+12-04 02:21:01.747  8120  8120 I chatty  : uid=10149(com.coastlinecode.stormfile) identical 1 line
+12-04 02:21:01.747  8120  8120 W ecode.stormfil: JIT profile information will not be recorded: profile file does not exits.
+12-04 02:21:01.786  1904  1915 I system_server: NativeAlloc concurrent copying GC freed 19910(1307KB) AllocSpace objects, 7(204KB) LOS objects, 35% free, 10MB/16MB, paused 512us total 141.745ms
+12-04 02:21:01.795  1709  1724 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9850880
+12-04 02:21:01.849  2920  3502 I MicrophoneInputStream: mic_close  SR : 16000 CC : 16 SO : 1999
+12-04 02:21:01.849  2920  3502 E AudioSource: Stop listening is called on already closed AudioSource
+12-04 02:21:01.849  2920  3301 W earchbox:searc: Long monitor contention with owner UserFacing8 (3502) at void android.media.AudioRecord.native_stop()(AudioRecord.java:-2) waiters=0 in int com.google.android.apps.gsa.speech.audio.ar.read(byte[], int, int) for 126ms
+12-04 02:21:01.851  2920  3080 I MicroRecognitionRunner: Detection finished
+12-04 02:21:01.854  8120  8120 I WebViewFactory: Loading com.google.android.webview version 74.0.3729.185 (code 373018568)
+12-04 02:21:01.856  8120  8120 I ecode.stormfil: The ClassLoaderContext is a special shared library.
+12-04 02:21:01.857  8120  8120 I ecode.stormfil: The ClassLoaderContext is a special shared library.
+12-04 02:21:01.886  2528  2965 D EGL_emulation: eglMakeCurrent: 0x71bce2567060: ver 3 0 (tinfo 0x71bce2576a80)
+12-04 02:21:01.891  2920  3171 D EGL_emulation: eglMakeCurrent: 0xea00cd60: ver 3 0 (tinfo 0xc6521500)
+12-04 02:21:01.904  8120  8120 I cr_LibraryLoader: Time to load native libraries: 0 ms (timestamps 4029-4029)
+12-04 02:21:01.942  8120  8120 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:01.942  8120  8120 I cr_LibraryLoader: Expected native library version number "74.0.3729.185", actual native library version number "74.0.3729.185"
+12-04 02:21:01.955  8136  8136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:01.965  8136  8136 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-04 02:21:01.965  8136  8136 I AndroidRuntime: Using default boot image
+12-04 02:21:01.965  8136  8136 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-04 02:21:01.966  8136  8136 I AndroidRuntime: Leaving lock profiling enabled
+12-04 02:21:01.966  8136  8136 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-04 02:21:01.969  8136  8136 I app_process: Core platform API reporting enabled, enforcing=false
+12-04 02:21:02.002  8136  8136 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-04 02:21:02.004  8136  8136 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:21:02.005  8136  8136 I app_process: The ClassLoaderContext is a special shared library.
+12-04 02:21:02.005  8136  8136 I app_process: The ClassLoaderContext is a special shared library.
+12-04 02:21:02.013  1664  1894 I netd    : firewallSetUidRule(2, 10149, 1) <0.02ms>
+12-04 02:21:01.950  8136  8136 W app_process: type=1400 audit(0.0:221): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6883 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 02:21:01.960  8136  8136 I chatty  : uid=2000(shell) app_process identical 1 line
+12-04 02:21:01.960  8136  8136 W app_process: type=1400 audit(0.0:223): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=6883 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-04 02:21:02.019  8120  8156 W cr_ChildProcLH: Create a new ChildConnectionAllocator with package name = com.google.android.webview, sandboxed = true
+12-04 02:21:02.022  8136  8136 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-04 02:21:02.023  8120  8120 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-04 02:21:02.026  8136  8136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:02.030  2308  2308 D Zygote  : Forked child process 8161
+12-04 02:21:02.032  8120  8120 E chromium: [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crashpad: No such file or directory (2)
+12-04 02:21:02.032  8120  8120 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crashpad: No such file or directory (2)
+12-04 02:21:02.034  8161  8161 W ProcessService: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:21:02.035  1904  1904 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-04 02:21:02.037  1904  1931 I ActivityManager: Start proc 8161:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i8 for  {com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0}
+12-04 02:21:02.061  8161  8161 I LoadedApk: No resource references to update in package com.google.android.webview
+12-04 02:21:02.062  8161  8161 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-04 02:21:02.063  8161  8161 I cr_ChildProcessService: Creating new ChildProcessService pid=8161
+12-04 02:21:02.109  1904  5190 D ConnectivityService: requestNetwork for uid/pid:10149/8120 NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ]
+12-04 02:21:02.109  2371  2371 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ] with score 60 and serial -1
+12-04 02:21:02.110  1904  2001 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ] with score 60 and serial -1
+12-04 02:21:02.110  1904  2001 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ] with score 60 and serial -1
+12-04 02:21:02.123  8120  8120 I SF_LIFE : web viewer ready before the first screen
+12-04 02:21:02.125  1904  5190 D ConnectivityService: requestNetwork for uid/pid:10149/8120 NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ]
+12-04 02:21:02.126  2371  2371 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ] with score 60 and serial -1
+12-04 02:21:02.126  1904  2001 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ] with score 60 and serial -1
+12-04 02:21:02.126  1904  2001 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=60, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10149] ] with score 60 and serial -1
+12-04 02:21:02.133  1746  1766 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-04 02:21:02.133  1746  1766 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-04 02:21:02.137  8120  8120 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-04 02:21:02.138  8120  8120 I SF_LIFE : onCreate restored=false
+12-04 02:21:02.144  8120  8196 D libEGL  : Emulator has host GPU support, qemu.gles is set to 1.
+12-04 02:21:02.151  8120  8196 W libc    : Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-04 02:21:02.140  8120  8120 W RenderThread: type=1400 audit(0.0:224): avc: denied { write } for name="property_service" dev="tmpfs" ino=6977 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.coastlinecode.stormfile
+12-04 02:21:02.174  8120  8196 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-04 02:21:02.176  8120  8196 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-04 02:21:02.176  8120  8120 D Capacitor: Starting BridgeActivity
+12-04 02:21:02.177  8120  8196 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-04 02:21:02.191  8120  8120 W ecode.stormfil: Accessing hidden method Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+12-04 02:21:02.191  8120  8120 W ecode.stormfil: Accessing hidden method Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+12-04 02:21:02.212  8120  8185 W cr_media: Requires BLUETOOTH permission
+12-04 02:21:02.220  8120  8120 I SF_LIFE : screen started
+12-04 02:21:02.231  8120  8201 D HostConnection: HostConnection::get() New Host Connection established 0x71bcdf9c9240, tid 8201
+12-04 02:21:02.232  8120  8201 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-04 02:21:02.235  8120  8201 D EGL_emulation: eglCreateContext: 0x71bcdf9c9420: maj 3 min 0 rcv 3
+12-04 02:21:02.236  8120  8201 D EGL_emulation: eglMakeCurrent: 0x71bcdf9c9420: ver 3 0 (tinfo 0x71bcdfa75660)
+12-04 02:21:02.255  8161  8180 I cr_LibraryLoader: Time to load native libraries: 0 ms (timestamps 4380-4380)
+12-04 02:21:02.255  8161  8180 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:02.255  8161  8180 I cr_LibraryLoader: Expected native library version number "74.0.3729.185", actual native library version number "74.0.3729.185"
+12-04 02:21:02.293  8120  8194 D HostConnection: HostConnection::get() New Host Connection established 0x71bce17a6e80, tid 8194
+12-04 02:21:02.301  8120  8194 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-04 02:21:02.305  8120  8194 D EGL_emulation: eglCreateContext: 0x71bce17a6f20: maj 3 min 0 rcv 3
+12-04 02:21:02.307  8120  8194 D EGL_emulation: eglMakeCurrent: 0x71bce17a6f20: ver 3 0 (tinfo 0x71bce1810ee0)
+12-04 02:21:02.311  8120  8201 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-04 02:21:02.312  8120  8201 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-04 02:21:02.317  1709  1724 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9850880
+12-04 02:21:02.355  1567  1567 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-04 02:21:02.355  8120  8194 W Gralloc3: mapper 3.x is not supported
+12-04 02:21:02.356  8120  8194 D HostConnection: createUnique: call
+12-04 02:21:02.356  8120  8194 D HostConnection: HostConnection::get() New Host Connection established 0x71bce17a4860, tid 8194
+12-04 02:21:02.356  8120  8194 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-04 02:21:02.357  8120  8194 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-04 02:21:02.357  8120  8194 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ffff6000 size 0x2000
+12-04 02:21:02.357  8120  8201 D EGL_emulation: eglCreateContext: 0x71bce17a51c0: maj 3 min 0 rcv 3
+12-04 02:21:02.357  8120  8201 D EGL_emulation: eglMakeCurrent: 0x71bce17a51c0: ver 3 0 (tinfo 0x71bcdfa75660)
+12-04 02:21:02.361  1709  1724 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9850880
+12-04 02:21:02.361  1709  1724 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 9850880
+12-04 02:21:02.363  8120  8194 D EGL_emulation: eglMakeCurrent: 0x71bce17a6f20: ver 3 0 (tinfo 0x71bce1810ee0)
+12-04 02:21:02.367  8120  8201 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.367  8120  8201 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.378  8120  8194 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.379  8120  8194 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.529  1904  1929 I ActivityTaskManager: Displayed com.coastlinecode.stormfile/.MainActivity: +928ms
+12-04 02:21:02.532  8120  8201 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.532  8120  8201 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.630  2056  2293 D EGL_emulation: eglMakeCurrent: 0x71bd2da62e60: ver 3 0 (tinfo 0x71bd2da18f40)
+12-04 02:21:02.678  2920  3502 I PBSessionCacheImpl: Deleted sessionId[86682984861] from persistence.
+12-04 02:21:02.689  2920  3089 W SearchServiceCore: Abort, client detached.
+12-04 02:21:02.776  8120  8201 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:02.779  8120  8201 I chatty  : uid=10149(com.coastlinecode.stormfile) Chrome_InProcGp identical 2 lines
+12-04 02:21:02.780  8120  8201 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ef
+12-04 02:21:03.222  2225  7632 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-04 02:21:03.241  2225  7632 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-04 02:21:03.261  2225  7632 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-04 02:21:03.705  8120  8131 I ecode.stormfil: Background young concurrent copying GC freed 73756(9611KB) AllocSpace objects, 46(4160KB) LOS objects, 72% free, 2278KB/8422KB, paused 757us total 111.542ms
+12-04 02:21:04.225  1904  1923 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-04 02:21:04.454  2225  8101 I Vision  : Requesting optional module download of ocr.
+12-04 02:21:04.458  2225  8101 I Vision  : Checking for download completion for 166584 -- ocr
+12-04 02:21:04.459  2225  7985 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-04 02:21:04.230  1904  1923 I chatty  : uid=1000(system) android.io identical 6 lines
+12-04 02:21:04.231  1904  1923 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-04 02:21:04.524  2528  3263 E ActivityThread: Failed to find provider info for com.google.android.apps.wellbeing.api
+12-04 02:21:04.947  2225  2637 I CastDatabase: Saving the database
+12-04 02:21:04.951  2225  2637 I SQLiteCastStore: [CastNetworkInfo] saved: 0, skipped: 0, [CastDeviceInfo]: saved 0, skipped 0, [Paired Guest Mode DeviceInfo] saved: 0, skipped: 0. [ProbedNetworks]: saved 0, skipped: 0, [ProbedSocketAddress]: saved 0, skipped: 0, [Network-Device pairs]: saved: 0
+12-04 02:21:05.098  8136  8136 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-04 02:21:05.099  1904  4777 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b6d2304
+12-04 02:21:05.100  1904  1904 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-04 02:21:05.103  8136  8136 D AndroidRuntime: Shutting down VM

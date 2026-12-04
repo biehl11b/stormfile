@@ -1,0 +1,31 @@
+12-04 02:20:59.488  1791  1798 V installd: DexInv: --- END '/data/app/com.coastlinecode.stormfile-FaNHkNvKTIBJieJZ60pZUg==/base.apk' (success) ---
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-04 02:20:59.503  1904  1930 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-04 02:20:59.556  2040  7992 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-04 02:20:59.556  2040  7979 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-04 02:20:59.567  2225  8101 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-04 02:20:59.898  2225  8101 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://8DrGtEej38jcSxp4N9BY97DaQBG_zzry1ggJt_VnHl6hE9ELCX6RoSyq9mPKI2j6SUXzar89y-4Q4CQukC1x0g==@com.coastlinecode.stormfile/ was not found. Marking affiliation data as stale...
+12-04 02:21:01.540  1904  4777 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+12-04 02:21:01.590  1904  1931 I ActivityManager: Start proc 8120:com.coastlinecode.stormfile/u0a149 for activity {com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity}
+12-04 02:21:01.747  8120  8120 I chatty  : uid=10149(com.coastlinecode.stormfile) identical 1 line
+12-04 02:21:01.854  8120  8120 I WebViewFactory: Loading com.google.android.webview version 74.0.3729.185 (code 373018568)
+12-04 02:21:01.942  8120  8120 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:01.955  8136  8136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:01.965  8136  8136 I AndroidRuntime: Using default boot image
+12-04 02:21:01.966  8136  8136 I AndroidRuntime: Leaving lock profiling enabled
+12-04 02:21:02.023  8120  8120 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-04 02:21:02.026  8136  8136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:02.032  8120  8120 E chromium: [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crashpad: No such file or directory (2)
+12-04 02:21:02.032  8120  8120 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crashpad: No such file or directory (2)
+12-04 02:21:02.037  1904  1931 I ActivityManager: Start proc 8161:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i8 for  {com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0}
+12-04 02:21:02.140  8120  8120 W RenderThread: type=1400 audit(0.0:224): avc: denied { write } for name="property_service" dev="tmpfs" ino=6977 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.coastlinecode.stormfile
+12-04 02:21:02.176  8120  8120 D Capacitor: Starting BridgeActivity
+12-04 02:21:02.255  8161  8180 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:02.529  1904  1929 I ActivityTaskManager: Displayed com.coastlinecode.stormfile/.MainActivity: +928ms
+12-04 02:21:02.779  8120  8201 I chatty  : uid=10149(com.coastlinecode.stormfile) Chrome_InProcGp identical 2 lines
+12-04 02:21:05.103  8136  8136 D AndroidRuntime: Shutting down VM
