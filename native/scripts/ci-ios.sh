@@ -37,6 +37,14 @@ ruby -e '
   puts "Entitlements file set (age check)"'
 npx capacitor-assets generate --ios --iconBackgroundColor '#0d2350' --splashBackgroundColor '#0d2350' --splashBackgroundColorDark '#091630' || echo "ICON STEP FAILED (using defaults)"
 npx cap sync ios
+# Register StormFile's own reader like any other plugin: `cap sync` lists the npm plugins only
+python3 - <<'PY'
+import json
+p = "ios/App/App/capacitor.config.json"; c = json.load(open(p))
+l = c.setdefault("packageClassList", [])
+if "TextReaderPlugin" not in l: l.append("TextReaderPlugin")
+json.dump(c, open(p, "w"), indent="\t"); print("Plugin list:", ", ".join(l))
+PY
 cd ios/App
 if [ -d App.xcworkspace ]; then T=(-workspace App.xcworkspace); else T=(-project App.xcodeproj); fi
 echo "${T[@]}" > ../../.xcode-target

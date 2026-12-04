@@ -5,12 +5,33 @@ import Foundation
 import Capacitor
 import Vision
 import UIKit
+import WebKit
 
 @objc(TextReaderPlugin)
 public class TextReaderPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "TextReaderPlugin"
     public let jsName = "TextReader"
     public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "read", returnType: CAPPluginReturnPromise)]
+
+    override public func load() {
+        print("SF TextReader ready")
+        #if DEBUG
+        // Build check only (never in the App Store version): on the virtual iPhone, the build runs StormFile's own
+        // declarations-page reader on sample photos and prints the result, so a broken reader is caught before release.
+        if let js = ProcessInfo.processInfo.environment["SF_SELFTEST_JS"] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10) { [weak self] in
+                guard let wv = self?.bridge?.webView else { print("SFTEST ERROR no web view"); fflush(stdout); return }
+                wv.callAsyncJavaScript(js, arguments: [:], in: nil, in: .page) { result in
+                    switch result {
+                    case .success(let v): print("SFTEST RESULT \(v as? String ?? String(describing: v))")
+                    case .failure(let e): print("SFTEST ERROR \(e.localizedDescription)")
+                    }
+                    fflush(stdout)
+                }
+            }
+        }
+        #endif
+    }
 
     @objc func read(_ call: CAPPluginCall) {
         guard let s = call.getString("data"), let d = Data(base64Encoded: s, options: .ignoreUnknownCharacters),
