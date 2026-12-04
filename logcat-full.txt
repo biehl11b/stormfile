@@ -1,0 +1,390 @@
+--------- beginning of system
+12-04 02:21:18.410  1622  1803 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+--------- beginning of main
+12-04 02:21:18.411  1622  1803 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.411  1622  1803 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.411  1622  1803 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.411  1622  1803 W ResourceType: For resource 0x7f120277, entry index(631) is beyond type entryCount(220)
+12-04 02:21:18.411  1622  1803 W ResourceType: For resource 0x7f120278, entry index(632) is beyond type entryCount(220)
+12-04 02:21:18.411  1622  1803 W ResourceType: For resource 0x7f120123, entry index(291) is beyond type entryCount(220)
+12-04 02:21:18.413  1622  1708 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.413  1622  1708 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.413  1622  1708 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.413  1622  1708 W ResourceType: For resource 0x7f120277, entry index(631) is beyond type entryCount(220)
+12-04 02:21:18.413  1622  1708 W ResourceType: For resource 0x7f120278, entry index(632) is beyond type entryCount(220)
+12-04 02:21:18.413  1622  1708 W ResourceType: For resource 0x7f120123, entry index(291) is beyond type entryCount(220)
+12-04 02:21:18.415  1622  1708 W ResourceType: For resource 0x7f1100d1, entry index(209) is beyond type entryCount(208)
+12-04 02:21:18.432  1622  1803 I ActivityManager: Start proc 6477:com.coastlinecode.stormfile/u0a80 for activity com.coastlinecode.stormfile/.MainActivity
+12-04 02:21:18.435  6477  6477 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:21:18.446  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.446  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.446  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.461  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-04 02:21:18.470  6477  6477 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-04 02:21:18.492  6477  6477 I zygote64: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.492  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1259)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1118)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5791)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread.-wrap1(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1661)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-04 02:21:18.492  6477  6477 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.492  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1259)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1118)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5791)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread.-wrap1(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1661)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-04 02:21:18.493  6477  6477 I zygote64: 
+12-04 02:21:18.493  6477  6477 I zygote64: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.493  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1259)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1118)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5791)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.-wrap1(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1661)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-04 02:21:18.493  6477  6477 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.493  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1259)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1118)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5791)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.-wrap1(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1661)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-04 02:21:18.493  6477  6477 I zygote64: 
+12-04 02:21:18.493  6477  6477 I zygote64: Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.493  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1259)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1118)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5791)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread.-wrap1(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1661)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-04 02:21:18.494  6477  6477 I zygote64: Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:93)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:379)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.classForName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:453)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.494  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1259)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1118)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5791)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.app.ActivityThread.-wrap1(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1661)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:105)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.os.Looper.loop() (Looper.java:164)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6541)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Object java.lang.reflect.Method.invoke(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void com.android.internal.os.Zygote$MethodAndArgsCaller.run() (Zygote.java:240)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:767)
+12-04 02:21:18.494  6477  6477 I zygote64: 
+12-04 02:21:18.498  6477  6477 I cr_LibraryLoader: Time to load native libraries: 1 ms (timestamps 6837-6838)
+12-04 02:21:18.511  2503  2618 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-04 02:21:18.512  2503  2618 D EGL_emulation: eglMakeCurrent: 0x7527955b7800: ver 3 0 (tinfo 0x75279539fbe0)
+12-04 02:21:18.513  2605  2756 D EGL_emulation: eglMakeCurrent: 0xe5c7fca0: ver 3 0 (tinfo 0xe5da3a30)
+12-04 02:21:18.517  6477  6499 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-04 02:21:18.517  6477  6499 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-04 02:21:18.518  6477  6477 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:18.519  6477  6477 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-04 02:21:18.530  6477  6500 W cr_ChildProcLH: Create a new ChildConnectionAllocator with package name = com.android.chrome, sandboxed = true
+12-04 02:21:18.534  6477  6477 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-04 02:21:18.539  6477  6477 W ResourceType: For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(1122)
+12-04 02:21:18.539  6477  6477 W ResourceType: For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(220)
+12-04 02:21:18.539  6477  6477 W ResourceType: Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+12-04 02:21:18.554  6508  6508 E /system/bin/webview_zygote32: failed to make and chown /acct/uid_99008: Permission denied
+12-04 02:21:18.554  6508  6508 E Zygote  : createProcessGroup(99008, 0) failed: Permission denied
+12-04 02:21:18.554  1622  4533 I ActivityManager: Start proc 6508:com.android.chrome:sandboxed_process0/u0i8 for webview_service com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0
+12-04 02:21:18.554  6508  6508 W /system/bin/webview_zygote32: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.572  6508  6508 I SamplingProfilerIntegration: Profiling disabled.
+12-04 02:21:18.573  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.573  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.573  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.577  2605  2663 E ContentStoreEUAS: Failed to commit the deferred actions
+12-04 02:21:18.594  6531  6531 E asset   : setgid: Operation not permitted
+12-04 02:21:18.610  6477  6477 I SF_LIFE : web viewer ready before the first screen
+12-04 02:21:18.612  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.613  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.613  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.619  6477  6477 W ResourceType: For resource 0x7f1100d1, entry index(209) is beyond type entryCount(208)
+12-04 02:21:18.621  6477  6477 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-04 02:21:18.621  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.621  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.621  6477  6477 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.623  6477  6477 W ResourceType: For resource 0x7f12021c, entry index(540) is beyond type entryCount(220)
+12-04 02:21:18.623  6477  6477 W ResourceType: For resource 0x7f120277, entry index(631) is beyond type entryCount(220)
+12-04 02:21:18.623  6477  6477 W ResourceType: For resource 0x7f120278, entry index(632) is beyond type entryCount(220)
+12-04 02:21:18.623  6477  6477 W ResourceType: For resource 0x7f120123, entry index(291) is beyond type entryCount(220)
+12-04 02:21:18.623  6477  6477 I SF_LIFE : onCreate restored=false
+12-04 02:21:18.624  6508  6508 I cr_ChildProcessService: Creating new ChildProcessService pid=6508
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f120217, entry index(535) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f120223, entry index(547) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f12021d, entry index(541) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f12013e, entry index(318) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f120149, entry index(329) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f120217, entry index(535) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f120223, entry index(547) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f12021d, entry index(541) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f12013e, entry index(318) is beyond type entryCount(220)
+12-04 02:21:18.633  6477  6477 W ResourceType: For resource 0x7f120149, entry index(329) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:21:18.640  6477  6477 W ResourceType: For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:21:18.641  6477  6477 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:21:18.642  6477  6477 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120304, entry index(772) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120306, entry index(774) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f12030a, entry index(778) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120308, entry index(776) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120318, entry index(792) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202ef, entry index(751) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202f1, entry index(753) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f12027b, entry index(635) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120316, entry index(790) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202f2, entry index(754) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120281, entry index(641) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202f3, entry index(755) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202f7, entry index(759) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202fa, entry index(762) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120280, entry index(640) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f12031c, entry index(796) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120301, entry index(769) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120302, entry index(770) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120319, entry index(793) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f12031a, entry index(794) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120210, entry index(528) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120315, entry index(789) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120317, entry index(791) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120328, entry index(808) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120300, entry index(768) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1202fe, entry index(766) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120198, entry index(408) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1201af, entry index(431) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1201c2, entry index(450) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1201ab, entry index(427) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f1201ac, entry index(428) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120331, entry index(817) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f120330, entry index(816) is beyond type entryCount(220)
+12-04 02:21:18.644  6477  6477 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-04 02:21:18.652  6477  6477 D Capacitor: Starting BridgeActivity
+12-04 02:21:18.671  6482  6482 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:18.685  6477  6477 I SF_LIFE : screen started
+12-04 02:21:18.688  6477  6516 W cr_media: Requires BLUETOOTH permission
+12-04 02:21:18.714  6482  6482 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-04 02:21:18.725  6477  6484 I zygote64: Do partial code cache collection, code=25KB, data=22KB
+12-04 02:21:18.725  6482  6482 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:18.726  6477  6540 D         : HostConnection::get() New Host Connection established 0x752788061e20, tid 6540
+12-04 02:21:18.727  6477  6484 I zygote64: After code cache collection, code=25KB, data=22KB
+12-04 02:21:18.727  6477  6484 I zygote64: Increasing code cache capacity to 128KB
+12-04 02:21:18.729  1399  1721 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-04 02:21:18.732  6477  6549 D OpenGLRenderer: HWUI GL Pipeline
+12-04 02:21:18.734  6477  6540 D EGL_emulation: eglCreateContext: 0x752788069160: maj 3 min 0 rcv 3
+12-04 02:21:18.735  6477  6540 D EGL_emulation: eglMakeCurrent: 0x752788069160: ver 3 0 (tinfo 0x75278815d340)
+12-04 02:21:18.750  6477  6549 I OpenGLRenderer: Initialized EGL, version 1.4
+12-04 02:21:18.750  6477  6549 D OpenGLRenderer: Swap behavior 1
+12-04 02:21:18.751  6477  6549 D         : HostConnection::get() New Host Connection established 0x752788061fa0, tid 6549
+12-04 02:21:18.751  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-04 02:21:18.752  6477  6549 D EGL_emulation: eglCreateContext: 0x752788068f80: maj 3 min 0 rcv 3
+12-04 02:21:18.752  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-04 02:21:18.753  6477  6549 D EGL_emulation: eglMakeCurrent: 0x752788068f80: ver 3 0 (tinfo 0x75278815d700)
+12-04 02:21:18.756  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-04 02:21:18.765  6508  6535 I cr_LibraryLoader: Time to load native libraries: 0 ms (timestamps 7105-7105)
+12-04 02:21:18.765  6508  6535 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:18.766  6508  6535 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-04 02:21:18.770  6477  6540 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-04 02:21:18.771  6477  6540 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-04 02:21:18.779  6508  6535 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-04 02:21:18.780  6508  6535 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-04 02:21:18.780  6508  6535 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-04 02:21:18.788  6477  6549 D EGL_emulation: eglMakeCurrent: 0x752788068f80: ver 3 0 (tinfo 0x75278815d700)
+12-04 02:21:18.827  1397  1397 I boot-pipe: done populating /dev/random
+12-04 02:21:18.868  6477  6540 D EGL_emulation: eglCreateContext: 0x752789521d20: maj 3 min 0 rcv 3
+12-04 02:21:18.868  6477  6540 D EGL_emulation: eglMakeCurrent: 0x752789521d20: ver 3 0 (tinfo 0x75278815d340)
+12-04 02:21:18.886  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:18.886  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:18.953  1622  1662 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +530ms
+12-04 02:21:18.961  1808  2120 D EGL_emulation: eglMakeCurrent: 0x75278aac5c20: ver 3 0 (tinfo 0x75278aa38000)
+12-04 02:21:18.981  1808  2120 D EGL_emulation: eglMakeCurrent: 0x75278aac5c20: ver 3 0 (tinfo 0x75278aa38000)
+12-04 02:21:18.998  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:18.998  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:19.001  1399  1721 E SurfaceFlinger: Failed to find layer (Splash Screen com.coastlinecode.stormfile#0) in layer parent (no-parent).
+12-04 02:21:19.020  6477  6496 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-04 02:21:19.045  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:19.045  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:19.077  1399  1399 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-04 02:21:19.101  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:19.127  6477  6549 I chatty  : uid=10080(u0_a80) RenderThread identical 2 lines
+12-04 02:21:19.127  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:19.145  2605  2605 W SearchService: Abort, client detached.
+12-04 02:21:19.145  2605  2605 I chatty  : uid=10030(u0_a30) com.google.android.googlequicksearchbox:search identical 1 line
+12-04 02:21:19.145  2605  2605 W SearchService: Abort, client detached.
+12-04 02:21:19.167  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:20.526  6477  6549 I chatty  : uid=10080(u0_a80) RenderThread identical 24 lines
+12-04 02:21:20.526  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:20.558  2196  6458 I Vision  : Requesting optional module download of ocr.
+12-04 02:21:20.566  2196  6458 I Vision  : Checking for download completion for 168906 -- ocr
+12-04 02:21:20.567  2196  5114 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-04 02:21:20.577  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:20.720  6477  6549 I chatty  : uid=10080(u0_a80) RenderThread identical 6 lines
+12-04 02:21:20.720  6477  6549 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-04 02:21:20.986  6477  6484 I zygote64: Do partial code cache collection, code=62KB, data=44KB
+12-04 02:21:20.986  6477  6484 I zygote64: After code cache collection, code=62KB, data=44KB
+12-04 02:21:20.986  6477  6484 I zygote64: Increasing code cache capacity to 256KB
+12-04 02:21:20.993  6482  6482 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-04 02:21:20.994  1622  2855 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f175382
+12-04 02:21:20.996  6482  6482 D AndroidRuntime: Shutting down VM

@@ -1,0 +1,10 @@
+Archive:  sf.apks
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      334  1981-01-01 01:01   toc.pb
+    45402  1981-01-01 01:01   splits/base-en.apk
+  8576354  1981-01-01 01:01   splits/base-master.apk
+ 11649398  1981-01-01 01:01   splits/base-x86_64.apk
+   468540  1981-01-01 01:01   splits/base-xxhdpi.apk
+---------                     -------
+ 20740028                     5 files

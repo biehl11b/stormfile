@@ -1,0 +1,58 @@
+12-04 02:21:18.410  1622  1803 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+12-04 02:21:18.432  1622  1803 I ActivityManager: Start proc 6477:com.coastlinecode.stormfile/u0a80 for activity com.coastlinecode.stormfile/.MainActivity
+12-04 02:21:18.470  6477  6477 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.492  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.492  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.492  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.492  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.493  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.493  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.493  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.493  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.493  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-04 02:21:18.494  6477  6477 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-04 02:21:18.494  6477  6477 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-04 02:21:18.494  6477  6477 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (StormFileApp.java:26)
+12-04 02:21:18.517  6477  6499 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-04 02:21:18.517  6477  6499 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-04 02:21:18.518  6477  6477 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:18.534  6477  6477 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-04 02:21:18.554  1622  4533 I ActivityManager: Start proc 6508:com.android.chrome:sandboxed_process0/u0i8 for webview_service com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.557  1808  2217 W asset   : Asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk is neither a directory nor file (type=1).
+12-04 02:21:18.557  1808  2217 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-sKUdwzYReZFqNgTxds25jQ==/base.apk
+12-04 02:21:18.557  1808  2217 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-04 02:21:18.640  6477  6477 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-04 02:21:18.642  6477  6477 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-04 02:21:18.644  6477  6477 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-04 02:21:18.652  6477  6477 D Capacitor: Starting BridgeActivity
+12-04 02:21:18.671  6482  6482 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-04 02:21:18.725  6482  6482 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-04 02:21:18.765  6508  6535 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-04 02:21:18.953  1622  1662 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +530ms
+12-04 02:21:19.001  1399  1721 E SurfaceFlinger: Failed to find layer (Splash Screen com.coastlinecode.stormfile#0) in layer parent (no-parent).
+12-04 02:21:19.020  6477  6496 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-04 02:21:20.996  6482  6482 D AndroidRuntime: Shutting down VM
