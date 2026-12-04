@@ -2670,7 +2670,7 @@ async function decReadFiles(files, step){
     catch(e){ // try once more as a smaller standard picture (very large or unusual photo files)
       try{ const img = await loadImg(blob); r = await NAT.readText(drawTo(img, 2400).canvas.toDataURL('image/jpeg', 0.9).split(',')[1]); }
       catch(e2){ const x = new Error('reader'); x.detail = String((e && e.message) || e).slice(0, 160); throw x; } }
-    (r && r.lines || []).forEach(l=>lines.push({text:l.text, x:l.x, y:(n-1) + (+l.y||0), w:l.w, h:l.h}));
+    (r && r.lines || []).forEach(l=>lines.push({text:l.text, x:l.x, y:(n-1) + (+l.y||0), w:l.w, h:l.h, s:l.s}));
   };
   for(const f of files){
     const isPdf = f.type==='application/pdf' || /\.pdf$/i.test(f.name||'');

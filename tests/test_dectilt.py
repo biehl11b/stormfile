@@ -55,6 +55,12 @@ with sync_playwright() as p:
         r = pg.evaluate("L => { const f = {}; SF_DEC.parseDec(SF_DEC.decRows(L), 'home', 'Pass Christian').forEach(x=>{ f[x.k] = x.alt ? 'TWO VALUES' : x.val; }); return f; }", lines(deg, True))
         for k, v in want.items():
             if r.get(k) != v: bad.append(f'tilt {deg}: {k} = {r.get(k)!r}, expected {v!r}')
+    # the whole path a photo takes in the app (file, phone reader, page rows): the tilt must come through too
+    pg.evaluate("L => { window.__ocr = () => ({text:'', lines: L}); }", lines(3, True))
+    r = pg.evaluate("""async () => { const f = new File([new Uint8Array([255,216,255,217])], 'p.jpg', {type:'image/jpeg'});
+      const L = await SF_DEC.decReadFiles([f], ()=>{}); const o = {}; SF_DEC.parseDec(SF_DEC.decRows(L), 'home', '').forEach(x=>{ o[x.k] = x.alt ? 'TWO VALUES' : x.val; }); return o; }""")
+    for k in ['limA', 'limB', 'limC', 'limD', 'limE', 'limF', 'allPerils', 'wind']:
+        if r.get(k) != want[k]: bad.append(f'photo path, tilt 3: {k} = {r.get(k)!r}')
     # a straight page from an older app version (no tilt sent) still reads
     r = pg.evaluate("L => { const f = {}; SF_DEC.parseDec(SF_DEC.decRows(L), 'home', '').forEach(x=>{ f[x.k] = x.val; }); return f; }", lines(0.47, False))
     for k in ['limA', 'limB', 'limC', 'limD', 'limE', 'allPerils']:
