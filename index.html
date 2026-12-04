@@ -108,6 +108,8 @@ input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid 
 label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
 label.upload{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px dashed var(--accent);color:var(--accent);border-radius:10px;padding:12px;font-weight:600;cursor:pointer;min-height:44px;text-align:center}
 label.upload input{position:absolute;width:1px;height:1px;opacity:0}
+/* iPhones zoom in on any form field with text under 16px (and don't zoom back out) */
+input,select,textarea{font-size:max(16px,1em)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;max-width:100%}
 .ok{background:var(--green-bg);color:var(--green)} .warn{background:var(--amber-bg);color:var(--amber)} .bad{background:var(--red-bg);color:var(--red)}
 .info{background:var(--surface-2);color:var(--muted)}

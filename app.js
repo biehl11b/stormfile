@@ -2665,7 +2665,11 @@ async function decReadFiles(files, step){
     let b64;
     if(blob.size && blob.size <= 8e6 && /jpe?g|png|heic|heif|webp/i.test(blob.type||'image/jpeg')) b64 = await new Promise((ok, no)=>{ const r = new FileReader(); r.onload = ()=>ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
     else { const img = await loadImg(blob); b64 = drawTo(img, 2400).canvas.toDataURL('image/jpeg', 0.9).split(',')[1]; }
-    const r = await NAT.readText(b64);
+    let r;
+    try{ r = await NAT.readText(b64); }
+    catch(e){ // try once more as a smaller standard picture (very large or unusual photo files)
+      try{ const img = await loadImg(blob); r = await NAT.readText(drawTo(img, 2400).canvas.toDataURL('image/jpeg', 0.9).split(',')[1]); }
+      catch(e2){ const x = new Error('reader'); x.detail = String((e && e.message) || e).slice(0, 160); throw x; } }
     (r && r.lines || []).forEach(l=>lines.push({text:l.text, x:l.x, y:(n-1) + (+l.y||0), w:l.w, h:l.h}));
   };
   for(const f of files){
@@ -2699,7 +2703,8 @@ async function decStart(newFiles){
     found.forEach(f=>{ f.page = pageOf(f.line); (f.alt||[]).forEach(x=>{ x.page = pageOf(x.line); }); });
     DECSCAN.rows = rows; DECSCAN.found = found; DECSCAN.pages = rowsP.reduce((m,r)=>Math.max(m, r.page), 1);
     DECSCAN.stage = found.some(f=>/^lim|wind|allPerils/.test(f.k)) ? 'review' : (rows.length ? 'empty' : 'blank');
-  }catch(e){ console.warn(e); DECSCAN.stage = e && e.message==='scanned' ? 'scanned' : e && e.message==='nophoto' ? 'nophoto' : 'error'; }
+  }catch(e){ console.warn(e); DECSCAN.stage = e && e.message==='scanned' ? 'scanned' : e && e.message==='nophoto' ? 'nophoto' : 'error';
+    DECSCAN.detail = DECSCAN.stage==='error' ? String((e && (e.detail || e.message)) || e).slice(0, 160) : ''; }
   render(); window.scrollTo(0,0);
   const h = document.getElementById('decHead'); if(h) h.focus({preventScroll:true});
   toast(DECSCAN.stage==='review' ? `Found ${plural(DECSCAN.found.length,'item')}. Check each one.` : 'Couldn’t find the coverage amounts.');
@@ -2793,7 +2798,7 @@ function viewDecScan(){
       scanned:'That PDF is a picture of the page, and pictures can only be read in the StormFile app on a phone. Open StormFile on your phone, or enter the numbers by hand.',
       nophoto:'Reading photos works in the StormFile app on your phone. Here, choose the PDF from your insurer, or enter the numbers by hand.'}[d.stage];
     return `${head('Let’s try that again')}${decStepper(1)}
-    <div class="alert warn" style="background:var(--surface)" role="alert"><p>${esc(why)}</p></div>
+    <div class="alert warn" style="background:var(--surface)" role="alert"><p>${esc(why)}</p>${d.stage==='error' && d.detail ? `<p class="small muted"><span>If it keeps happening, send this to Coastline Code:</span> <span data-notr>${esc(d.detail)}</span></p>` : ''}</div>
     <div class="card"><h2>Tips</h2><ul class="small" style="padding-left:18px;margin:0">
       <li>Use the page with “Declarations” at the top and a list of coverages with dollar amounts.</li>
       <li>Lay it flat in good light. Hold the phone straight above it so the whole page fills the screen.</li>

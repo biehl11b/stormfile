@@ -1472,6 +1472,7 @@ window.SF_ES = {
 "Added {N} pages. Add the next one, or read them.": "Se agregaron {N} páginas. Agregue la siguiente, o léalas.",
 "Added. Add the next page, or read it.": "Agregada. Agregue la siguiente página, o léala.",
 "StormFile reads up to 20 pages. It kept the first 20.": "StormFile lee hasta 20 páginas. Se quedó con las primeras 20.",
+"If it keeps happening, send this to Coastline Code:": "Si sigue pasando, envíe esto a Coastline Code:",
 "Removed": "Quitada",
 "Read from page {N}:": "Leído de la página {N}:",
 "Check this one": "Revise este",

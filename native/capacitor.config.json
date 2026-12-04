@@ -23,5 +23,6 @@
       "showSpinner": false
     }
   },
-  "backgroundColor": "#0d2350"
+  "backgroundColor": "#0d2350",
+  "zoomEnabled": true
 }

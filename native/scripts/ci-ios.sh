@@ -42,3 +42,5 @@ if [ -d App.xcworkspace ]; then T=(-workspace App.xcworkspace); else T=(-project
 echo "${T[@]}" > ../../.xcode-target
 xcodebuild "${T[@]}" -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build
 echo "IOS SIMULATOR BUILD OK"
+# Run the declarations-page reader on a virtual iPhone with sample photos (stops the release if it reads them wrong)
+bash ../../scripts/ci-ios-selftest.sh
