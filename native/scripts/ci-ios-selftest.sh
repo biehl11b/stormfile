@@ -31,6 +31,7 @@ for i in $(seq 1 90); do grep -q "SFTEST" "$LOG" 2>/dev/null && break; sleep 2; 
 sleep 1; kill $PID 2>/dev/null; xcrun simctl terminate "$UDID" com.coastlinecode.stormfile 2>/dev/null || true
 RES=$(grep -a "SFTEST" "$LOG" | head -1)
 echo "$RES"
+echo "--- app start-up ---"; grep -a "Loading app at\|WebView loaded\|SF_NATIVE_OK\|SF TextReader\|SF main\|\[error\]" "$LOG" | cut -c1-300 | head -20
 if [ -z "$RES" ]; then echo "--- app output ---"; tail -40 "$LOG"; echo "IOS READER CHECK FAILED: no result from the app"; exit 1; fi
 echo "$RES" | python3 -c '
 import json,sys
