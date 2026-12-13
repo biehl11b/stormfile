@@ -190,9 +190,30 @@ const PRICE_GUIDE = [
   [/car seat|silla de auto/i,'car seat',150,400], [/piano/i,'upright piano',3000,8000], [/guitar|guitarra/i,'guitar',200,1200]
 ];
 const priceGuide = n => { const x = String(n || ''); for(const [re, label, lo, hi] of PRICE_GUIDE) if(re.test(x)) return {label, lo, hi, mid: Math.round((lo + hi) / 20) * 10}; return null; };
-const shopUrl = n => 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(String(n || '').trim());
+/* Where "Find today's price" searches. People pick the search site or AI helper they like; only the item name (as a
+   question) goes to that site, and only when they tap. */
+const PRICE_SITES = [
+  ['google', 'Google', q => 'https://www.google.com/search?q=' + q.ask],
+  ['gshop', 'Google Shopping', q => 'https://www.google.com/search?tbm=shop&q=' + q.name],
+  ['bing', 'Bing', q => 'https://www.bing.com/search?q=' + q.ask],
+  ['ddg', 'DuckDuckGo', q => 'https://duckduckgo.com/?q=' + q.ask],
+  ['yahoo', 'Yahoo', q => 'https://search.yahoo.com/search?p=' + q.ask],
+  ['amazon', 'Amazon', q => 'https://www.amazon.com/s?k=' + q.name],
+  ['walmart', 'Walmart', q => 'https://www.walmart.com/search?q=' + q.name],
+  ['chatgpt', 'ChatGPT', q => 'https://chatgpt.com/?q=' + q.ai],
+  ['claude', 'Claude', q => 'https://claude.ai/new?q=' + q.ai],
+  ['perplexity', 'Perplexity', q => 'https://www.perplexity.ai/search?q=' + q.ai]
+];
+const priceSite = () => PRICE_SITES.find(x=>x[0]===S.priceSite) || PRICE_SITES[0];
+const shopUrl = (n, site) => { const name = String(n || '').trim(), es = S.lang === 'es', e = encodeURIComponent;
+  const q = {name: e(name), ask: e(es ? `cuánto cuesta un ${name} nuevo` : `how much does a new ${name} cost`),
+    ai: e(es ? `¿Cuánto cuesta hoy un ${name} nuevo en Estados Unidos? Dé un rango de precios típico y dónde comprarlo, con enlaces.`
+             : `What does a new ${name} cost today in the US? Give a typical price range and where to buy one, with links.`)};
+  return (site || priceSite())[2](q); };
+const priceSiteSelect = key => `<label class="small row" style="gap:6px;align-items:center">Search with
+    <select data-pricesite="${esc(key)}" aria-label="Search site for prices">${PRICE_SITES.map(x=>`<option value="${x[0]}"${x===priceSite()?' selected':''} data-notr>${x[1]}</option>`).join('')}</select></label>`;
 const okLink = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '').trim()) ? String(u).trim().slice(0, 500) : '';
-/* What shows under the item name while it's typed: the rough guide (tap a price to use it) and a Google Shopping search. */
+/* What shows under the item name while it's typed: the rough guide (tap a price to use it) and a price search on the site they pick. */
 function priceHint(key, name){
   if(!String(name || '').trim()) return '';
   const g = priceGuide(name);
@@ -200,7 +221,8 @@ function priceHint(key, name){
     ${g ? `<p class="small">Rough price for a new ${esc(g.label)}: <strong class="num">${fmt(g.lo)}–${fmt(g.hi)}</strong></p>
       <div class="row" style="gap:6px;flex-wrap:wrap">${[g.lo, g.mid, g.hi].map(v=>`<button type="button" class="small-btn" data-useprice="${esc(key)}" data-v="${v}">Use ${fmt(v)}</button>`).join('')}</div>`
       : `<p class="small">Check what a new one costs today, then enter it below.</p>`}
-    <a class="btn-like" href="${esc(shopUrl(name))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(key)}">Find today’s price on Google</a>
+    <a class="btn-like" href="${esc(shopUrl(name))}" target="_blank" rel="noopener noreferrer" data-shop="${esc(key)}" data-name="${esc(name)}">Find today’s price on ${esc(priceSite()[1])}</a>
+    ${priceSiteSelect(key)}
     <p class="small muted">You choose the price. The guide is a rough range, not an appraisal.</p></div>`;
 }
 function invTotals(P){
@@ -370,21 +392,27 @@ async function openViewer(id, fallbackSrc, caption, fp){
 async function addPhotos(P, files, target, label, source){
   const list = [...files]; if(!list.length) return;
   toast('Saving ' + list.length + ' photo' + (list.length>1?'s':'') + '…');
-  const gps = await getGPS();
-  let added = 0;
+  /* The photo shows as soon as it's saved. The location is looked up at the same time and added to the photo's record
+     when it arrives (finding it can take several seconds, or wait on the phone asking permission). */
+  const gpsP = getGPS();
+  const added = [];
   for(const f of list){
     const taken = await exifDate(f);
     let ph = null;
     try{ ph = await processPhoto(f); }catch(e){}
-    if(!ph){ const src = await shrinkP(f); if(!src) continue; target.push({src, addedAt: nowISO(), taken, gps, source, fp: await sha256Hex(src)}); added++; continue; }
+    if(!ph){ const src = await shrinkP(f); if(!src) continue; const o = {src, addedAt: nowISO(), taken, gps:null, source, fp: await sha256Hex(src)}; target.push(o); added.push(o); continue; }
     const id = fid();
     try{ await putFile({id, name:f.name||'photo.jpg', type:'image/jpeg', blob:ph.blob, w:ph.w, h:ph.h, at:nowISO()}); }
     catch(e){ toast('This phone is out of space for photos. Free up space, then try again.'); break; }
-    target.push({id, src:ph.thumb, w:ph.w, h:ph.h, addedAt: nowISO(), taken, gps, source, fp: await sha256Hex(ph.blob)});
-    added++;
+    const o = {id, src:ph.thumb, w:ph.w, h:ph.h, addedAt: nowISO(), taken, gps:null, source, fp: await sha256Hex(ph.blob)};
+    target.push(o); added.push(o);
+    S.sample = false; save(); render(); // show each photo as soon as it's saved
   }
-  if(!added) return toast('Those photos couldn’t be read. Try a JPG or a new photo.');
-  logEvt(P, `Added ${added} photo${added>1?'s':''}: ${label}${source==='camera'?' (camera)':' (from library)'}${gps?'':' · no location'}${isAfterLock(P,{addedAt:nowISO()})?' · after claim started':''}`);
+  if(!added.length) return toast('Those photos couldn’t be read. Try a JPG or a new photo.');
+  const n = added.length, after = isAfterLock(P,{addedAt:nowISO()}) ? ' · after claim started' : '';
+  const gps = await gpsP;
+  if(gps) added.forEach(o=>{ o.gps = gps; });
+  logEvt(P, `Added ${n} photo${n>1?'s':''}: ${label}${source==='camera'?' (camera)':' (from library)'}${gps?'':' · no location'}${after}`);
   S.sample = false; save(); render();
   toast(gps ? 'Saved with date, time and location.' : 'Saved with date and time. Location was not available.');
 }
@@ -3129,6 +3157,9 @@ view.addEventListener('change', e=>{
   if(el.id==='decCam' || el.id==='decLib' || el.id==='decPdf'){ if(el.files.length) decAddFiles([...el.files]); return; }
   if(el.id==='decUploadNew'){ if(el.files.length) readDecPage(el.files[0], null); return; }
   if(el.id==='stockUpload'){ if(el.files.length){ P.info.stockReport = `${el.files[0].name} · uploaded ${new Date().toLocaleDateString()}`; save(); render(); toast('Stock report saved'); } return; }
+  if(el.dataset.pricesite){ S.priceSite = el.value; save(); const site = priceSite();
+    document.querySelectorAll('a[data-shop]').forEach(x=>{ x.href = shopUrl(x.dataset.name, site); x.textContent = T('Find today\u2019s price on ' + site[1]); });
+    document.querySelectorAll('select[data-pricesite]').forEach(x=>{ x.value = site[0]; }); return; }
   if(el.dataset.itemreceipt){ if(el.files.length){ const [rid,i]=el.dataset.itemreceipt.split(':'); const it = P.rooms.find(x=>x.id===rid).items[+i]; const f = el.files[0];
     storeDoc(f).then(d=>{ it.rid = d.id; it.r = f.name || 'Receipt'; it.receiptAt = nowISO(); logEvt(P, `Receipt added for ${it.n}`); S.sample=false; save(); render(); toast('Receipt saved'); }).catch(()=>toast('Couldn\u2019t save that receipt. Try a photo instead.')); } return; }
   if(el.dataset.upreceipt){ if(el.files.length){ const u = P.upgrades[+el.dataset.upreceipt]; const f = el.files[0];

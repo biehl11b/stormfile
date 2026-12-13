@@ -30,7 +30,14 @@ with sync_playwright() as p:
     hint = pg.text_content(f'#ph-{rid}')
     out['guide_shows'] = 'Rough price for a new sofa' in hint and '$700' in hint and '$2,500' in hint
     href = pg.get_attribute(f'#ph-{rid} a[data-shop]', 'href') or ''
-    out['shop_link'] = href.startswith('https://www.google.com/search?tbm=shop&q=') and 'Leather%20couch' in href and pg.get_attribute(f'#ph-{rid} a[data-shop]', 'target') == '_blank'
+    out['shop_link'] = href.startswith('https://www.google.com/search?q=') and 'Leather%20couch' in href and pg.get_attribute(f'#ph-{rid} a[data-shop]', 'target') == '_blank'
+    # 1b. pick a different search site or AI helper: the button changes right away, the name stays typed, and the choice is remembered
+    pg.select_option(f'#ph-{rid} select[data-pricesite]', 'chatgpt'); pg.wait_for_timeout(200)
+    href2 = pg.get_attribute(f'#ph-{rid} a[data-shop]', 'href') or ''
+    out['site_switch'] = href2.startswith('https://chatgpt.com/?q=') and 'Leather%20couch' in href2 and 'ChatGPT' in pg.text_content(f'#ph-{rid} a[data-shop]') and st().get('priceSite') == 'chatgpt' and pg.input_value(f'#n-{rid}') == 'Leather couch'
+    pg.select_option(f'#ph-{rid} select[data-pricesite]', 'amazon'); pg.wait_for_timeout(200)
+    out['site_amazon'] = (pg.get_attribute(f'#ph-{rid} a[data-shop]', 'href') or '').startswith('https://www.amazon.com/s?k=Leather%20couch')
+    pg.select_option(f'#ph-{rid} select[data-pricesite]', 'google'); pg.wait_for_timeout(200)
     out['focus_kept'] = pg.evaluate(f"()=>document.activeElement && document.activeElement.id==='n-{rid}'") and pg.input_value(f'#n-{rid}') == 'Leather couch'
 
     # 2. tap a guide price: it fills "Price new today"; nothing is saved until the owner taps Add item
@@ -90,7 +97,7 @@ with sync_playwright() as p:
     r2 = q2.get_attribute('[data-priceitem]', 'data-priceitem')
     q2.fill(f'#n-{r2}', 'Refrigerador'); q2.dispatch_event(f'#n-{r2}', 'input'); q2.wait_for_timeout(300)
     h2 = q2.text_content(f'#ph-{r2}'); f2 = q2.text_content(f'form[data-additem="{r2}"]')
-    out['spanish'] = 'Precio aproximado de uno nuevo (refrigerador)' in h2 and 'Usar $' in h2 and 'Buscar el precio de hoy en Google' in h2 and 'Precio nuevo hoy' in f2 and not re.search(r'Rough price|Find today|Price new today', h2 + f2)
+    out['spanish'] = 'Precio aproximado de uno nuevo (refrigerador)' in h2 and 'Usar $' in h2 and 'Buscar el precio de hoy en Google' in h2 and 'Buscar con' in h2 and 'Precio nuevo hoy' in f2 and not re.search(r'Rough price|Find today|Price new today', h2 + f2)
     out['errors'] = errs
     b.close()
 ok = all(v for k, v in out.items() if k != 'errors') and not out['errors']
