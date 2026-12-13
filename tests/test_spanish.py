@@ -5,7 +5,7 @@ import json, sys, re, datetime
 from playwright.sync_api import sync_playwright
 from helpers import URL, agree, start_own, open_claim, open_settings
 
-SCREENS = ['home', 'policy', 'inventory', 'storm', 'claim', 'feedback', 'settings', 'resources', 'policyForm']
+SCREENS = ['home', 'policy', 'inventory', 'storm', 'claim', 'feedback', 'settings', 'resources', 'policyForm', 'extraForm']
 FIT = """()=>{const W=document.documentElement.clientWidth;const bad=[];document.querySelectorAll('body *').forEach(e=>{const r=e.getBoundingClientRect();
   if(r.width>0&&r.right>W+1&&!e.closest('.tblwrap')&&getComputedStyle(e).position!=='fixed')bad.push(e.tagName+'.'+(e.className||'')+' '+Math.round(r.right)+' '+(e.textContent||'').trim().slice(0,30))});return {sw:document.documentElement.scrollWidth,W,bad:bad.slice(0,3)}}"""
 _STATES = re.findall(r"\['[A-Z]{2}','([A-Za-z .]+)'\]", open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), '..', 'app.js')).read())

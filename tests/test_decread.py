@@ -170,7 +170,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     pol = [x for x in st()['policies'] if x['id'] == st()['properties'][0]['policyId']][0]
     out['page_copy_kept'] = len(pol.get('decDocs') or []) == 1 and 'Page 1 you scanned' in pg.text_content('#view')
-    out['policy_view_updated'] = '$335,000' in pg.text_content('#view') and pg.is_visible('text=What Coast house is covered for')
+    out['policy_view_updated'] = '$335,000' in pg.text_content('#view') and pg.is_visible('h1:has-text("What’s covered")')
     # 3. a blurry photo: nothing read -> tips, try again, enter by hand
     pg.click('[data-act=decOpen]'); pg.wait_for_timeout(200)
     pg.evaluate("()=>{ window.__ocr = () => ({text:'', lines:[]}); }")
@@ -208,7 +208,7 @@ with sync_playwright() as p:
     s = st(); P0 = s['properties'][0]; pol = [x for x in s['policies'] if x['id'] == P0['policyId']][0]
     out['chosen_applied'] = pol['answers']['limA'] == 350000
     pg.click('[data-act=decOpen]'); pg.wait_for_timeout(200); pg.click('[data-act=decCancel]'); pg.wait_for_timeout(200)
-    out['cancel_back'] = 'What Coast house is covered for' in pg.text_content('#view')
+    out['cancel_back'] = 'What’s covered' in pg.text_content('#view h1')
     # 5. Spanish
     pg.evaluate("()=>{ const s=JSON.parse(localStorage.getItem('stormfile_v4')); s.lang='es'; localStorage.setItem('stormfile_v4', JSON.stringify(s)); }")
     pg.reload(wait_until='networkidle'); pg.wait_for_timeout(600)

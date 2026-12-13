@@ -468,6 +468,8 @@ function calc(P){
   const r = {building, contents, loss, rebuild,
     rebuildNext: rebuild*(1+i.localInfl/100), buildingNext: building*(1+pol.inflationGuardPct/100),
     hurDed: hurDedOf(pol, building), inv: invTotals(P), ratio: rebuild ? building/rebuild : 1};
+  // wind left out of the main policy: a separate wind and hail policy's deductible is the hurricane deductible
+  const wp = extrasOf(P, 'wind')[0]; if(wp && answersOf(pol).windType === 'excluded') r.hurDed = extraDed(wp, building);
   if(P.type==='rental'){ r.rentNeed = (i.rent||0)*12; }
   if(P.type==='business'){
     r.noCoins = !pol.coinsurancePct;
@@ -485,7 +487,7 @@ function tasks(P){
   const done = P.rooms.filter(roomDone).length;
   const list = [
     {title:'Upload the policy',why:'So StormFile can explain the coverage',done:!!polOf(P),w:20,go:'policy'},
-    {title:'Decide on flood coverage',why:P.info.flood==='none'?'No flood policy. New ones take 30 days to start.':'Flood decision on file',done:P.info.flood!=='none',w:15,go:'policy'},
+    {title:'Decide on flood coverage',why:extrasOf(P,'flood').length?'Flood policy on file':P.info.flood==='none'?(polOf(P)?'No flood policy listed. New ones take 30 days to start.':'Homeowners policies don’t cover flooding. Check if you have a flood policy.'):'Flood decision on file',done:P.info.flood!=='none'||extrasOf(P,'flood').length>0,w:15,go:'policy'},
     {title:'Photograph the outside',why:'Roof and all four sides. This is your dated "before" proof.',done:P.exterior.length>=4,w:15,progress:`${P.exterior.length} of 4 photos`,go:'inventory'},
     {title:`Document every ${cfg.area}`,why:`At least one photo and 3 items per ${cfg.area}`,done:done===P.rooms.length,w:30,progress:`${done} of ${P.rooms.length}`,frac:P.rooms.length?done/P.rooms.length:0,go:'inventory'},
     {title:'Fix the building coverage gap',
@@ -495,7 +497,7 @@ function tasks(P){
      done:buildingOK(P,c),w:10,go:'policy'}
   ];
   const miss = missingReceipts(P);
-  list.push({title:'Save receipts for big-ticket items',why:miss.length?`${miss.length} item${miss.length>1?'s':''} over $1,000 or home upgrades without a receipt`:'Receipts on file for everything over $1,000',done:!miss.length,w:10,go:'inventory'});
+  list.push({title:'Save receipts for big-ticket items',why:miss.length?`${miss.length} item${miss.length>1?'s':''} over $1,000 or home upgrades without a receipt`:P.rooms.some(r=>r.items.length)?'Receipts on file for everything over $1,000':'As you log things worth over $1,000, add a photo of the receipt',done:!miss.length,w:10,go:'inventory'});
   const badV = (P.vehicles||[]).filter(v=>VCOV[v.cov].tone!=='ok');
   if((P.vehicles||[]).length) list.push({title:'Insure vehicles and campers for storms',why:badV.length?`${badV.map(v=>v.n).join(', ')} not fully covered`:'All vehicles have storm coverage',done:!badV.length,w:5,go:'inventory'});
   if(P.type==='rental') list.push({title:'Get proof of tenant’s renter’s insurance',why:'Your policy doesn’t cover their belongings',done:!!P.info.renterProof,w:10,go:'policy'});
@@ -716,66 +718,84 @@ function viewPolicy(){
     ${S.policies.some(po=>usersOf(po.id).length)?`<label class="field">Or use a policy you already uploaded
       <select id="polSwitch"><option value="new" selected>Choose a policy</option>${S.policies.filter(po=>usersOf(po.id).length).map(po=>`<option value="${po.id}">${esc(po.form)} · ${esc(usersOf(po.id).map(u=>u.name).join(', '))}</option>`).join('')}</select></label>`:''}
   </div>`;
-  const c = calc(P);
+  const c = calc(P), ev = coverageEvents(P), ord = coverageOrder(P), byK = Object.fromEntries(ev.map(e=>[e.k, e]));
+  const top = ord.first.map(k=>byK[k]).filter(Boolean), rest = ev.filter(e=>!ord.first.includes(e.k));
+  const hurr = ord.first.includes('hurricane'), w = byK.hurricane;
+  const sumLines = [
+    c.building ? `Up to <strong class="num">${fmt(c.building)}</strong> to rebuild the ${P.type==='business'?'building':P.type==='rental'?'rental':'house'}` : '',
+    c.contents ? `Up to <strong class="num">${fmt(c.contents)}</strong> for ${P.type==='business'?'equipment and stock':'your belongings'}` : '',
+    hurr && w && w.status!=='no' && w.pay > 0 ? `In a hurricane, you pay the first <strong class="num">${fmt(w.pay)}</strong>`
+      : hurr && w && w.status==='no' ? `<span style="color:var(--red)">Hurricane wind isn’t covered by the policies listed</span>`
+      : (byK.theft && byK.theft.pay > 0 ? `For most other damage, you pay the first <strong class="num">${fmt(byK.theft.pay)}</strong>` : '')].filter(Boolean);
+  const pols = [{main:true}].concat(extrasOf(P));
   return `
   <section class="stack">
-    <p class="label">${esc(p.carrier)} · ${esc(p.form)}</p>
-    <h1>What ${esc(P.name)} is covered for</h1>
+    <p class="label">${esc(P.name)} · ${esc(p.carrier)}</p>
+    <h1>What’s covered</h1>
+    <p class="small muted">StormFile explains your policies. It doesn’t decide coverage. Confirm anything important with your agent or insurance company.</p>
   </section>
-  <div class="alert warn" style="background:var(--surface)">
-    <strong>Confirm anything that surprises you</strong>
-    <p class="small">StormFile explains your policy. It doesn\u2019t decide coverage. If you think you have more coverage than this shows, or less, check with your agent or insurance company before you rely on it.</p>
-    ${p.agent && p.agent!=='Not entered' && p.agent!=='Not shown' ? `<span class="small muted">Your agent: ${esc(p.agent)}</span>` : ''}
-  </div>
-  ${p.manual?`<div class="alert ok" style="background:var(--surface)"><strong>Built from what you entered</strong>
-    <p class="small">Items marked \u201CCheck full policy\u201D come from your answers or are common gaps. Confirm them with your agent.</p>
-    <button class="small-btn" data-go="policyForm" style="align-self:flex-start">Edit policy details</button></div>`:''}
-  ${p.live?`<div class="alert ok" style="background:var(--surface)"><strong>Read from the uploaded declarations page</strong>
-    <p class="small">Claude read this summary from ${esc(p.fileName||'the upload')}. Check it against the document. Items marked \u201CCheck full policy\u201D are common for this kind of policy but aren\u2019t shown on a declarations page.</p>
-    ${p.notes?`<p class="small muted">${esc(p.notes)}</p>`:''}</div>`:''}
+  ${sumLines.length?`<div class="card covsum"><h2>In short</h2><ul class="covlines">${sumLines.map(x=>`<li>${x}</li>`).join('')}</ul>
+    ${p.manual?`<p class="small muted">Built from what you entered or what StormFile read from your page.</p>`:''}</div>`:''}
 
-  <div class="card">
-    <div class="grid2">
-      <label class="field">Policy number<input id="polNum" value="${esc(p.number)}"></label>
-      <label class="field">Renews<input id="polRenew" type="date" value="${esc(p.renewal)}"></label>
-    </div>
-    <div class="row small"><span class="muted">Agent</span><span>${esc(p.agent)}</span></div>
-    <div class="row small"><span class="muted">Claims line</span><span class="num">${esc(p.claimPhone)}</span></div>
-    ${(()=>{ const others = usersOf(p.id).filter(x=>x.id!==P.id); return others.length ? `<div class="alert ok" style="background:var(--bg)"><strong>This policy also covers ${esc(others.map(o=>o.name).join(', '))}</strong>
-      <p class="small">One policy, ${others.length+1} locations. Changes you make here apply to all of them. Check the policy’s schedule of locations for the limit at each place.</p></div>` : ''; })()}
-    <label class="field">Policy for this property
-      <select id="polSwitch">
-        ${S.policies.filter(po=>po.id===p.id || usersOf(po.id).length).map(po=>`<option value="${po.id}" ${po.id===p.id?'selected':''}>${esc(polLabel(po))}${po.id===p.id?'':' (also used by '+esc(usersOf(po.id).map(u=>u.name).join(', '))+')'}</option>`).join('')}
-        <option value="new">Upload a separate policy</option>
-      </select></label>
+  <div class="stack" style="gap:10px">
+    <h2 style="margin:6px 0 0">${ord.st ? `Most likely in ${esc((STATES.find(x=>x[0]===ord.st)||[])[1]||ord.st)}` : 'If this happens'}</h2>
+    ${top.map(covCard).join('')}
+  </div>
+  ${rest.length?`<details class="card sec" data-sec="cov-more" id="sec-cov-more" ${(S.open||{})['cov-more']?'open':''}>
+    <summary><span class="sec-t"><span class="sec-h">Other kinds of damage</span><span class="sec-s sec-n">${rest.map(e=>`<span>${esc(e.title)}</span>`).join(', ')}</span></span><span class="sec-c" aria-hidden="true"></span></summary>
+    <div class="stack sec-b" style="gap:10px">${rest.map(covCard).join('')}</div></details>`:''}
+
+  <div class="card" id="polList">
+    <h2>Your policies</h2>
+    ${pols.map(x=>x.main ? `<div class="polrow stack" style="gap:4px">
+      <div class="row"><strong>${esc(TYPES[P.type].label)} policy</strong><span class="chip info">Main</span></div>
+      <span class="small">${esc(p.carrier)} · ${esc(p.form)}</span>
+      <div class="grid2">
+        <label class="field">Policy number<input id="polNum" value="${esc(p.number)}"></label>
+        <label class="field">Renews<input id="polRenew" type="date" value="${esc(p.renewal)}"></label>
+      </div>
+      <div class="row small"><span class="muted">Claims line</span><span class="num">${esc(p.claimPhone)}</span></div>
+      ${p.agent && !/^not /i.test(p.agent) ? `<div class="row small"><span class="muted">Agent</span><span>${esc(p.agent)}</span></div>` : ''}
+      ${(()=>{ const others = usersOf(p.id).filter(o=>o.id!==P.id); return others.length ? `<p class="small muted">This policy also covers ${esc(others.map(o=>o.name).join(', '))}. Changes here apply to all of them.</p>` : ''; })()}
+      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="small-btn" data-act="decOpen">Update from the page</button><button class="small-btn" data-go="policyForm">Edit by hand</button></div>
+    </div>` : `<div class="polrow stack" style="gap:4px;border-top:1px solid var(--line);padding-top:10px">
+      <div class="row"><strong>${esc(EXTRA_KINDS[x.kind].name)}</strong>${x.kind==='flood'?`<span class="chip info">${x.program==='private'?'Private':'FEMA (NFIP)'}</span>`:''}</div>
+      <span class="small">${esc(x.carrier||'Company not entered')}${x.number?' · '+esc(x.number):''}</span>
+      ${x.claimPhone?`<div class="row small"><span class="muted">Claims line</span><span class="num">${esc(x.claimPhone)}</span></div>`:''}
+      ${x.building?`<div class="row small"><span class="muted">Building coverage</span><span class="num">${fmt(x.building)}</span></div>`:''}
+      ${x.contents?`<div class="row small"><span class="muted">Belongings coverage</span><span class="num">${fmt(x.contents)}</span></div>`:''}
+      ${x.dedAmt?`<div class="row small"><span class="muted">Deductible</span><span class="num">${x.dedType==='pct'?`${x.dedAmt}% (${fmt(extraDed(x, c.building))})`:fmt(x.dedAmt)}</span></div>`:''}
+      ${x.renewal?`<div class="row small"><span class="muted">Renews</span><span>${esc(fmtDay(x.renewal+'T12:00:00'))}</span></div>`:''}
+      ${(x.decDocs||[]).length?`<div class="row" style="gap:6px;flex-wrap:wrap">${x.decDocs.map((d,i)=>`<button class="chip ok chipbtn" data-viewfile="${esc(d.id)}" data-cap="${esc(EXTRA_KINDS[x.kind].name+' page '+(i+1))}">Page ${i+1} · View</button>`).join('')}</div>`:''}
+      <div class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-start"><button class="small-btn" data-editextra="${esc(x.id)}">Edit</button><button class="small-btn" data-delextra="${esc(x.id)}">Remove</button></div>
+    </div>`).join('')}
+    <button class="primary" data-addextra="">Add another policy</button>
+    <p class="small muted">Wind and hail, flood, earthquake, a fire-only policy like the FAIR Plan, or any other policy for ${esc(P.name)}.</p>
+    ${S.policies.filter(po=>po.id!==p.id && usersOf(po.id).length).length ? `<label class="field">Use a main policy from another property instead
+      <select id="polSwitch"><option value="${p.id}" selected>${esc(polLabel(p))}</option>${S.policies.filter(po=>po.id!==p.id && usersOf(po.id).length).map(po=>`<option value="${po.id}">${esc(polLabel(po))} (also used by ${esc(usersOf(po.id).map(u=>u.name).join(', '))})</option>`).join('')}<option value="new">Upload a separate policy</option></select></label>` : ''}
   </div>
 
-  <div class="card">
-    <h2>Covered</h2>
+  <details class="card sec" data-sec="cov-amounts" id="sec-cov-amounts" ${(S.open||{})['cov-amounts']?'open':''}>
+    <summary><span class="sec-t"><span class="sec-h">Coverage amounts and deductibles</span><span class="sec-s sec-n">From your main policy</span></span><span class="sec-c" aria-hidden="true"></span></summary>
+    <div class="stack sec-b">
     <div>${p.coverages.map(cv=>`<div class="kv"><div class="k stack" style="gap:2px">
       <strong>${esc(cv.name)}</strong><span class="small muted">${esc(cv.plain)}</span>
       <button class="src" style="align-self:flex-start" data-src="${esc(cv.src)}">${esc(cv.src)}</button></div>
       <span class="v">${fmt(cv.limit)}</span></div>`).join('')}</div>
+    ${whatsLink('hurDed')}
+    <div class="kv"><span class="k">${esc(hurDedLabel(p, cfg))}</span><span class="v">${fmt(hurDedOf(p, c.building))}</span></div>
+    <div class="kv"><span class="k">Other claims deductible</span><span class="v">${fmt((p.deductibles||{}).allPerils||0)}</span></div>
+    ${P.type==='business' && p.waitHours?`<div class="kv"><span class="k">Lost income during the first ${p.waitHours} hours</span><span class="v">${fmt(i.monthlyNeed*12/365*p.waitHours/24)}</span></div>`:''}
+    ${(p.covered.length || p.notCovered.length) ? `<h3>Notes on the main policy</h3>
     ${p.covered.map(x=>`<div class="stack" style="gap:2px"><span class="chip ok" style="align-self:flex-start"><span class="dot"></span>${esc(x.title)}</span>
       <span class="small">${esc(x.plain)}</span><button class="src" style="align-self:flex-start" data-src="${esc(x.src)}">${esc(x.src)}</button></div>`).join('')}
-  </div>
-
-  <div class="card">
-    <h2>Not covered</h2>
     ${p.notCovered.map(x=>`<div class="alert ${x.sev}">
       <div class="row"><strong>${esc(x.title)}</strong>${x.fromPage===false?'<span class="chip info">Check full policy</span>':''}</div>
       <p class="small">${esc(x.plain)}</p>
-      ${x.quote?`<details><summary class="src" style="display:inline">${esc(x.src)}</summary><p class="quote" style="margin-top:6px">\u201C${esc(x.quote)}\u201D</p>${S.lang==='es'?'<p class="small muted">Quoted from your policy, which is in English.</p>':''}</details>`:`<span class="small muted">${esc(x.src)}</span>`}
-    </div>`).join('')}
-  </div>
-
-  <div class="card">
-    <h2>Out of pocket in a hurricane</h2>
-    ${whatsLink('hurDed')}
-    <div class="kv"><span class="k">${esc(hurDedLabel(p, cfg))}</span><span class="v">${fmt(c.hurDed)}</span></div>
-    <div class="kv"><span class="k">Other claims deductible</span><span class="v">${fmt((p.deductibles||{}).allPerils||0)}</span></div>
-    ${P.type==='business' && p.waitHours?`<div class="kv"><span class="k">Lost income during the first ${p.waitHours} hours</span><span class="v">${fmt(i.monthlyNeed*12/365*p.waitHours/24)}</span></div>`:''}
-  </div>
+      ${x.quote?`<details><summary class="src" style="display:inline">${esc(x.src)}</summary><p class="quote" style="margin-top:6px">“${esc(x.quote)}”</p>${S.lang==='es'?'<p class="small muted">Quoted from your policy, which is in English.</p>':''}</details>`:`<span class="small muted">${esc(x.src)}</span>`}
+    </div>`).join('')}` : ''}
+    </div>
+  </details>
 
   ${P.type==='business' ? `
   ${c.noCoins ? `<div class="card"><h2>Coinsurance rule</h2><p class="small">No coinsurance percentage was found on this document. Many business policies require 80\u201390%. Check the full policy or ask the agent.</p></div>` : `<div class="card">
@@ -836,7 +856,7 @@ function viewPolicy(){
   </div>` : ''}
   <div class="card">
     <h2>Inflation check</h2>
-    <p class="small muted">Rechecked automatically 45 days before renewal on ${esc(p.renewal)}.</p>
+    <p class="small muted">${p.renewal ? `Worth rechecking 45 days before the policy renews on ${esc(fmtDay(p.renewal+'T12:00:00'))}.` : 'Worth rechecking every year before the policy renews.'}</p>
     <label class="field">Local construction cost rise per year (%)<input id="infl" type="number" step="0.1" value="${i.localInfl}"></label>
     <div class="tblwrap"><table>
       <tr><td></td><td class="label" style="text-align:right">At renewal</td></tr>
@@ -852,18 +872,6 @@ function viewPolicy(){
     <div class="kv"><span class="k">Logged so far (today’s prices)</span><span class="v">${fmt(c.inv.today)}</span></div>
     <div class="kv"><span class="k">Coverage</span><span class="v">${fmt(c.contents)}</span></div>
     <p class="small muted">${c.inv.count} items logged${P.type==='business'?'. Stock on hand comes from your stock report.':'.'}</p>
-  </div>
-
-  <div class="card">
-    <h2>Flood policy</h2>
-    <label class="field">Status
-      <select id="flood">
-        <option value="none" ${i.flood==='none'?'selected':''}>No flood policy</option>
-        <option value="nfip" ${i.flood==='nfip'?'selected':''}>NFIP flood policy</option>
-        <option value="private" ${i.flood==='private'?'selected':''}>Private flood policy</option>
-        <option value="declined" ${i.flood==='declined'?'selected':''}>Decided not to buy</option>
-      </select></label>
-    ${i.flood==='none'?`<div class="alert bad"><strong>New flood policies take 30 days to start</strong><p class="small">Buying one after a storm forms is too late.${P.type==='business'?' Federal business flood coverage caps at $500,000 building and $500,000 contents, so ask about private excess flood too.':' Ask your agent before hurricane season.'}</p></div>`:''}
   </div>
 
   <div class="card">
@@ -916,7 +924,7 @@ function viewInventory(){
     <div class="row"><span class="label">Logged value today</span><span class="num" style="font-size:20px">${fmt(inv.today)}</span></div>
     <div class="meter"><i style="width:${P.rooms.length?(done/P.rooms.length*100).toFixed(0):0}%;background:var(--accent)"></i></div>
     <span class="small muted">${done} of ${P.rooms.length} ${cfg.area}s complete · ${inv.count} items</span>
-    ${(()=>{ const m = missingReceipts(P); return m.length ? `<div class="alert warn" style="background:var(--bg)"><strong>${m.length} big-ticket item${m.length>1?'s':''} without a receipt</strong><p class="small">${esc(m.join(', '))}. Snap a photo of the receipt, or find it in your email. Adjusters often question high-value items with no proof.</p></div>` : `<span class="chip ok" style="align-self:flex-start">Receipts on file for everything over $1,000</span>`; })()}
+    ${(()=>{ const m = missingReceipts(P); return m.length ? `<div class="alert warn" style="background:var(--bg)"><strong>${m.length} big-ticket item${m.length>1?'s':''} without a receipt</strong><p class="small">${esc(m.join(', '))}. Snap a photo of the receipt, or find it in your email. Adjusters often question high-value items with no proof.</p></div>` : inv.count ? `<span class="chip ok" style="align-self:flex-start">Receipts on file for everything over $1,000</span>` : ''; })()}
   </div>
 
   ${P.type==='business'?`<div class="card">
@@ -984,8 +992,8 @@ function viewInventory(){
     </div>`;}).join('')}
   </div>
   <form class="row" id="addRoom" style="flex-wrap:nowrap">
-    <input id="roomName" placeholder="Add a${cfg.area==='area'?'n area':' room'}" required>
-    <button type="submit">Add</button>
+    <input id="roomName" placeholder="Add a${cfg.area==='area'?'n area':' room'}" aria-label="New ${cfg.area} name" style="flex:1;min-width:0" required>
+    <button type="submit" style="flex:none;padding-left:18px;padding-right:18px;white-space:nowrap">Add</button>
   </form>
 
   <div class="card">
@@ -1177,6 +1185,7 @@ function viewClaim(){
     <p class="small muted">A practice claim uses your own records but sends nothing. End practice and it\u2019s all put back.</p>`}
     ${p&&p.claimPhone?`<p class="small muted">Your insurance company’s claims line: ${telLink(p.claimPhone)}</p>`:''}
   </div>
+  ${whoToCall(P)}
   ${sec('packet', 'Claim packet', '', packetBody(P, cfg, inv))}
   <button class="card linkcard" data-go="resources"><div class="stack" style="gap:2px;min-width:0"><strong>Claim stuck? Get help${stateOf(P)?' in '+esc(STATE_NAME[stateOf(P)]):''}</strong><span class="small muted">Your state insurance department, FEMA, SBA and flood insurance contacts</span></div><span aria-hidden="true">›</span></button>`;
   const nx = claimNextStep(P);
@@ -1196,6 +1205,7 @@ function viewClaim(){
     ${cl.number?`<span class="chip ok" style="align-self:flex-start"><span class="dot"></span>Claim saved</span>`:`<p class="small muted">Call ${p?esc(p.claimPhone):'the insurer'} to open a claim, then enter the number here.</p>`}
     <div class="whatsrow">${whatsLink('lossDate')}${whatsLink('adjuster')}</div>
   </div>
+  ${whoToCall(P)}
 
   ${deadlinesCard(P)}
   ${sec('lock', 'Before-storm record', `<span class="chip ${lockedAt(P)?'ok':'warn'}">${lockedAt(P)?'Locked':'Not locked'}</span>`, `${lockedAt(P) ? (()=>{
@@ -1404,6 +1414,213 @@ function buildManualPolicy(P, a){
   return {id:uid(), manual:true, roofRCYears:a.roofRCYears||null, answers:a, carrier:a.carrier||'Your insurer', form:a.form||cfg.label+' policy', number:a.number||'Not entered', renewal:a.renewal||'',
     agent:a.agent||'Not entered', claimPhone:a.claimPhone||'Not entered', coverages, deductibles:d, inflationGuardPct:0,
     coinsurancePct:a.coins||null, waitHours:a.wait||null, ale:null, covered, notCovered, notes:''};
+}
+
+/* ---------- More than one policy per property ----------
+   Besides the main policy (homeowners, landlord or business), a property can have separate policies: wind and hail
+   (state wind pools on the coast), flood, earthquake, fire only (like the California FAIR Plan) or other. They're kept on
+   the property as P.extras; the main policy stays in S.policies. */
+const EXTRA_KINDS = {
+  wind:{name:'Wind and hail policy', short:'Wind and hail', ded:'pct',
+    why:'When the main policy leaves out wind, as many coastal policies do. Often from a state wind pool, like MWUA in Mississippi, Citizens in Florida or Louisiana, or TWIA in Texas.'},
+  flood:{name:'Flood policy', short:'Flood', ded:'flat',
+    why:'Covers rising water and storm surge, which other policies leave out. From FEMA’s flood program (NFIP) or a private flood company.'},
+  quake:{name:'Earthquake policy', short:'Earthquake', ded:'pct',
+    why:'Other policies leave out earthquakes. In California many people get one from the California Earthquake Authority.'},
+  fire:{name:'Fire policy', short:'Fire', ded:'flat',
+    why:'For homes where regular insurers won’t cover fire, like the California FAIR Plan. It covers fire and smoke, so it’s paired with a second policy for everything else.'},
+  other:{name:'Other policy', short:'Other', ded:'flat',
+    why:'Any other policy for this property, like excess flood, an umbrella policy or a separate building.'}
+};
+const extrasOf = (P, kind) => ((P && P.extras) || []).filter(x=>!kind || x.kind===kind);
+const extraDed = (x, base) => !x ? 0 : x.dedType==='pct' ? Math.round((x.building || base || 0) * (x.dedAmt||0) / 100) : (x.dedAmt||0);
+const extraName = x => x.carrier || EXTRA_KINDS[x.kind].name;
+/* Keep the flood status (used by the checklist and claim deadlines) in step with the flood policies listed. */
+function syncFlood(P){ const f = extrasOf(P, 'flood')[0];
+  if(f) P.info.flood = f.program === 'private' ? 'private' : 'nfip';
+  else if(['nfip','private'].includes(P.info.flood) && !(answersOf(polOf(P)).flood in {nfip:1, private:1})) P.info.flood = 'none'; }
+
+/* Adding or editing one of these: pick the kind, then the details (typed, or filled in from its declarations page). */
+let EXTRA = null; // {id (when editing), kind, d: the fields, files: pages read, read: true when filled in from the page}
+function viewExtraForm(){
+  const P = cur(), x = EXTRA || {}, d = x.d || {}, K = EXTRA_KINDS[x.kind];
+  const head = `<section class="stack"><p class="label">${esc(P.name)} · policies</p><h1 id="exHead" tabindex="-1">${K ? (x.id ? 'Edit ' : 'Add ') + esc(K.name.toLowerCase()) : 'Add another policy'}</h1></section>`;
+  if(!K) return `${head}
+    <p class="small">Which kind of policy is it? Pick one to see what it covers.</p>
+    <div class="stack" style="gap:10px">${Object.entries(EXTRA_KINDS).map(([k,v])=>`<button class="kindpick" data-extrakind="${k}"><strong>${esc(v.name)}</strong><span class="small muted">${esc(v.why)}</span></button>`).join('')}</div>
+    <button class="ghost" data-act="extraCancel">Cancel</button>`;
+  const v = k => esc(d[k] == null ? '' : d[k]);
+  return `${head}
+  <p class="small muted">${esc(K.why)}</p>
+  ${x.read ? `<div class="alert ok" style="background:var(--surface)"><p class="small">StormFile filled in what it found on ${plural((x.files||[]).length || 1, 'page')}. Check each one against the page before you save.</p></div>` : ''}
+  ${!x.read ? `<button class="small-btn" data-act="decOpenExtra" style="align-self:flex-start">Read its declarations page instead</button>` : ''}
+  <form class="stack card" id="extraForm" style="gap:12px">
+    ${x.kind==='flood' ? `<label class="field">Where it’s from<select id="ex-program"><option value="nfip" ${d.program!=='private'?'selected':''}>FEMA flood program (NFIP)</option><option value="private" ${d.program==='private'?'selected':''}>A private flood company</option></select></label>` : ''}
+    <label class="field">Insurance company<input id="ex-carrier" value="${v('carrier')}" placeholder="${x.kind==='wind'?'e.g. Mississippi Windstorm Underwriting Association':x.kind==='quake'?'e.g. California Earthquake Authority':x.kind==='fire'?'e.g. California FAIR Plan':'Name at the top of the page'}"></label>
+    <div class="grid2">
+      <label class="field">Policy number<input id="ex-number" value="${v('number')}"></label>
+      <label class="field">Claims phone<input id="ex-claimPhone" type="tel" value="${v('claimPhone')}"></label>
+    </div>
+    <label class="field">Renews<input id="ex-renewal" type="date" value="${v('renewal')}"></label>
+    <div class="grid2">
+      <label class="field">Building coverage<input id="ex-building" type="number" inputmode="numeric" placeholder="$" value="${v('building')}"></label>
+      <label class="field">Belongings coverage<input id="ex-contents" type="number" inputmode="numeric" placeholder="$" value="${v('contents')}"></label>
+    </div>
+    <div class="grid2">
+      <label class="field">Deductible is<select id="ex-dedType"><option value="pct" ${(d.dedType||K.ded)==='pct'?'selected':''}>A percentage</option><option value="flat" ${(d.dedType||K.ded)==='flat'?'selected':''}>A dollar amount</option></select></label>
+      <label class="field">Deductible<input id="ex-dedAmt" type="number" inputmode="decimal" placeholder="${(d.dedType||K.ded)==='pct'?'5 for 5%':'$'}" value="${v('dedAmt')}"></label>
+    </div>
+    <p class="small muted">Leave anything blank you can’t find. Everything stays on this phone.</p>
+    <button class="primary" type="submit">Save this policy</button>
+  </form>
+  ${x.id ? '' : `<button data-extrakind="">Pick a different kind</button>`}
+  <button class="ghost" data-act="extraCancel">Cancel</button>`;
+}
+function extraSave(){
+  const P = cur(), x = EXTRA; if(!x || !EXTRA_KINDS[x.kind]) return;
+  const val = id => { const el = document.getElementById('ex-' + id); return el ? el.value.trim() : ''; }, num = id => Math.max(0, parseFloat(val(id).replace(/[^0-9.]/g,'')) || 0);
+  const d = {kind:x.kind, carrier:val('carrier').slice(0,90), number:val('number').slice(0,40), claimPhone:val('claimPhone').slice(0,30), renewal:val('renewal'),
+    building:num('building'), contents:num('contents'), dedType:val('dedType')==='pct'?'pct':'flat', dedAmt:num('dedAmt')};
+  if(x.kind==='flood') d.program = val('program')==='private' ? 'private' : 'nfip';
+  if(d.dedType==='pct' && d.dedAmt > 50) return toast('A percentage deductible is usually 1% to 25%. Check the number, or switch to a dollar amount.');
+  P.extras = P.extras || [];
+  let item = x.id && P.extras.find(e=>e.id===x.id);
+  if(item) Object.assign(item, d); else { item = Object.assign({id:uid(), at:nowISO(), decDocs:[]}, d); P.extras.push(item); }
+  logEvt(P, `${x.id?'Updated':'Added'} ${EXTRA_KINDS[x.kind].name.toLowerCase()}${d.carrier?': '+d.carrier:''}${d.number?' #'+d.number:''}`);
+  syncFlood(P); S.sample = false; save();
+  const files = (x.files||[]).slice(); EXTRA = null; go('policy');
+  toast('Policy saved.');
+  if(files.length) Promise.all(files.map(f=>storeDoc(f).catch(()=>null))).then(ds=>{ item.decDocs = (item.decDocs||[]).concat(ds.filter(Boolean).map(z=>({id:z.id, at:nowISO()}))); save(); if(S.tab==='policy') render(); });
+}
+/* After the reader runs for one of these policies: fill in the form with what it found, for the owner to check. */
+function extraFromScan(found, files){
+  const f = k => (found.find(z=>z.k===k) || {}).val, d = Object.assign({}, (EXTRA||{}).d || {});
+  if(f('carrier') && !/national flood insurance program|\bNFIP\b|^FEMA$/i.test(f('carrier'))) d.carrier = f('carrier'); if(f('number')) d.number = f('number'); if(f('claimPhone')) d.claimPhone = f('claimPhone'); if(f('renewal')) d.renewal = f('renewal');
+  const bld = f('limA') || f('limBLD'), cnt = f('limC') || f('limBPP'); if(bld) d.building = bld; if(cnt) d.contents = cnt;
+  const w = f('wind'); if(w && w.windType !== 'excluded' && w.windAmt){ d.dedType = w.windType==='pct' ? 'pct' : 'flat'; d.dedAmt = w.windAmt; }
+  else if(f('dedPct')){ d.dedType = 'pct'; d.dedAmt = f('dedPct'); }
+  else if(f('allPerils')){ d.dedType = 'flat'; d.dedAmt = f('allPerils'); }
+  if(/\bNFIP\b|national flood insurance|standard flood insurance policy|FEMA/i.test(found.map(z=>z.line).join(' '))) d.program = 'nfip';
+  EXTRA = Object.assign({}, EXTRA, {d, files, read:true});
+}
+
+/* With more than one policy, which company to call for which damage. */
+function whoToCall(P){
+  const xs = extrasOf(P), p = polOf(P); if(!xs.length || !p) return '';
+  const line = (what, name, ph, num) => `<li><strong>${esc(what)}:</strong> ${esc(name)}${num?` <span class="muted">(policy ${esc(num)})</span>`:''}${ph && !/^not /i.test(ph)?` · ${telLink(ph)}`:''}</li>`;
+  const forK = {wind:'Wind and hail damage', flood:'Water that rose from the ground or storm surge', quake:'Earthquake damage', fire:'Fire and smoke damage', other:'Covered by your other policy'};
+  return `<div class="card"><h2>Which company to call</h2>
+    <p class="small">You have more than one policy. Report each kind of damage to the company that covers it. After a hurricane that’s often two claims: wind and flood.</p>
+    <ul class="small" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px">
+      ${xs.map(x=>line(forK[x.kind], extraName(x), x.claimPhone, x.number)).join('')}
+      ${line(xs.some(x=>x.kind==='wind') ? 'Everything else' : 'Everything else, including wind', p.carrier, p.claimPhone, /^not /i.test(p.number||'')?'':p.number)}
+    </ul></div>`;
+}
+/* ---------- What's covered, by what could happen ----------
+   Plain answers for each kind of damage: covered or not, which policy pays and what the owner pays first. General
+   rules for common policies, worded as "usually", with the owner told to confirm anything that matters. */
+const QUAKE_ST = ['CA','OR','WA','AK','NV','UT','HI','ID','MT'];
+const COV_STATUS = {yes:['ok','Covered'], usually:['ok','Usually covered'], part:['warn','Partly covered'], no:['bad','Not covered'], check:['info','Check your policy']};
+function coverageEvents(P){
+  const pol = polOf(P); if(!pol) return [];
+  const cfg = TYPES[P.type], a = answersOf(pol), c = calc(P), building = c.building, money = fmt;
+  const nc = re => (pol.notCovered||[]).some(x=>re.test(x.title)), cv = re => (pol.covered||[]).some(x=>re.test(x.title));
+  const windType = a.windType || (nc(/^wind/i) && !cv(/^wind/i) ? 'excluded' : '');
+  const allPer = a.allPerils || (pol.deductibles||{}).allPerils || 0;
+  const main = pol.carrier && !/^your insurer$/i.test(pol.carrier) ? pol.carrier : `Your ${cfg.label.toLowerCase()} policy`;
+  const windPol = extrasOf(P,'wind')[0], floodPol = extrasOf(P,'flood')[0], quakePol = extrasOf(P,'quake')[0], firePol = extrasOf(P,'fire')[0];
+  const ev = [];
+  // hurricane or strong wind
+  { const e = {k:'hurricane', title:'Hurricane or strong wind', what:'Wind damage, like a torn-off roof or broken windows, and rain that comes in through that damage.'};
+    if(windType==='excluded'){
+      if(windPol){ Object.assign(e, {status:'yes', who:extraName(windPol), phone:windPol.claimPhone, pay:extraDed(windPol, building), payNote:windPol.dedType==='pct'?`${windPol.dedAmt}% of the coverage`:''}); }
+      else Object.assign(e, {status:'no', line:'Your main policy leaves out wind, and no wind policy is listed here.', ask:'If you have a separate wind policy, add it below. If not, ask your agent about one before storm season.', addKind:'wind'});
+    } else if(['pct','flat','same'].includes(windType) || hurDedOf(pol, building) > 0){
+      Object.assign(e, {status:'yes', who:main, phone:pol.claimPhone, pay:c.hurDed, payNote:windType==='pct'||(pol.deductibles||{}).hurricanePct?`${a.windAmt||(pol.deductibles||{}).hurricanePct}% of the ${cfg.buildingName.toLowerCase()}`:''});
+      if(windPol) e.more = ['You listed a wind policy too. Usually only one of them covers wind. Ask your agent which one pays.'];
+    } else Object.assign(e, {status:'check', who:main, phone:pol.claimPhone, line:'Most policies cover wind, but StormFile didn’t find a wind or hurricane deductible.', ask:'Look for “Windstorm or Hail” or “Hurricane” near the deductibles, or ask your agent.'});
+    e.more = (e.more||[]).concat(['Hurricane deductibles are often a percentage of the house coverage, so they can be much bigger than the regular deductible.', 'Rain that leaks in without storm damage to the roof or walls usually isn’t covered.']);
+    ev.push(e); }
+  // flooding or storm surge
+  { const e = {k:'flood', title:'Flooding or storm surge', what:'Rising water: storm surge from a hurricane, an overflowing river, or heavy rain that floods the ground and comes inside.'};
+    if(floodPol){ const nfip = floodPol.program !== 'private';
+      Object.assign(e, {status:'yes', who:extraName(floodPol), phone:floodPol.claimPhone, pay:floodPol.dedAmt||0});
+      e.more = [];
+      if(floodPol.building && building && floodPol.building < building){ e.status = 'part'; e.line = `Your flood coverage for the ${cfg.buildingName.toLowerCase().replace(/ coverage$/,'')} (${money(floodPol.building)}) is less than your main policy’s (${money(building)}).`; }
+      if(nfip) e.more.push('FEMA flood policies (NFIP) pay up to $250,000 for a house and $100,000 for belongings. Belongings are paid at used value, and basements have limits.');
+      if(nfip && e.status==='part') e.ask = 'For more than $250,000, ask your agent about an excess flood policy.';
+      e.more.push('Flood policies usually have their own deductibles, sometimes one for the building and one for belongings.');
+    } else if(['nfip','private'].includes(P.info.flood)) Object.assign(e, {status:'yes', who:P.info.flood==='nfip'?'Your FEMA (NFIP) flood policy':'Your private flood policy', line:'You said you have a flood policy. Add it here so its company, phone and deductible are on hand.', addKind:'flood'});
+    else Object.assign(e, {status:'no', line:P.info.flood==='declined' ? 'You decided not to buy flood insurance.' : 'Other policies leave out rising water, even when a hurricane causes it.',
+      ask:'A new flood policy usually takes 30 days to start. Ask your agent what one costs, or add yours here if you have one.', addKind:'flood', floodPick:true});
+    ev.push(e); }
+  // a tree falls on the house
+  ev.push({k:'tree', title:'A tree falls on the house', status: windType==='excluded' && !windPol ? 'part' : 'yes', who:main, phone:pol.claimPhone, pay:windType==='excluded' ? allPer : c.hurDed,
+    payNote: windType==='excluded' ? '' : 'the wind deductible, if wind knocked it over',
+    what:'Damage to the house or other buildings from a falling tree, plus removing the tree from the house.',
+    line: windType==='excluded' && !windPol ? 'If wind knocked the tree over, your main policy may not pay because it leaves out wind.' : '',
+    more:['Tree removal is often capped, like $500 to $1,000 per tree. A tree that falls in the yard without hitting anything usually isn’t covered.']});
+  // hail and tornado: the windstorm part of the policy
+  const hailDed = ['pct','flat'].includes(windType) ? c.hurDed : allPer;
+  for(const [k, title, what] of [['hail','Hail','Dents, cracks and holes from hail in the roof, siding and windows.'], ['tornado','Tornado','Damage from a tornado’s wind and anything it throws into the house.']]){
+    const e = {k, title, what};
+    if(windType==='excluded'){ if(windPol) Object.assign(e, {status:'yes', who:extraName(windPol), phone:windPol.claimPhone, pay:extraDed(windPol, building)});
+      else Object.assign(e, {status:'no', line:'Your main policy leaves out wind and hail, and no wind policy is listed here.', addKind:'wind'}); }
+    else Object.assign(e, {status:'yes', who:main, phone:pol.claimPhone, pay:hailDed, payNote:['pct','flat'].includes(windType) ? 'or the regular deductible, if your wind deductible is only for hurricanes or named storms' : ''});
+    if(k==='hail' && a.roofCosmetic==='yes'){ e.status = 'part'; e.line = 'Hail marks that don’t let water in aren’t paid (cosmetic damage exclusion).'; }
+    if(a.roofPay==='acv' || a.roofPay==='schedule'){ e.more = ['Roof damage is paid at less than the cost of a new roof on this policy, based on the roof’s age.']; if(e.status==='yes') e.status = 'part'; }
+    ev.push(e); }
+  // fire
+  { const e = {k:'fire', title:'Fire, smoke or wildfire', what:'Fire, lightning and smoke damage, including from a wildfire.'};
+    if(firePol){ Object.assign(e, {status:'yes', who:extraName(firePol), phone:firePol.claimPhone, pay:extraDed(firePol, building)}); e.more = ['A fire-only policy like the FAIR Plan covers fire and smoke. Water damage, theft and wind need your other policy.']; }
+    else { Object.assign(e, {status:'yes', who:main, phone:pol.claimPhone, pay:allPer}); e.more = ['In wildfire areas some insurers leave out fire or won’t renew. If yours did, add the fire policy you got instead.']; }
+    ev.push(e); }
+  // snow, ice and frozen pipes
+  ev.push({k:'snow', title:'Snow, ice and frozen pipes', status:'usually', who:main, phone:pol.claimPhone, pay:allPer,
+    what:'Roof damage from the weight of snow and ice, and water damage from pipes that freeze and burst.',
+    more:['Burst pipes are usually covered only if you kept the heat on, or shut off and drained the water while away.', 'With an ice dam, the water damage inside is usually covered, but fixing the ice dam itself may not be.']});
+  // earthquake
+  { const e = {k:'quake', title:'Earthquake', what:'Shaking damage to the house and belongings, and some policies include damage from the ground moving.'};
+    if(quakePol) Object.assign(e, {status:'yes', who:extraName(quakePol), phone:quakePol.claimPhone, pay:extraDed(quakePol, building), more:['Earthquake deductibles are usually 10% to 25% of the coverage.']});
+    else Object.assign(e, {status:'no', line:'Other policies leave out earthquakes and land movement.', ask:'It takes a separate earthquake policy. In California, ask about the California Earthquake Authority.', addKind:'quake'});
+    ev.push(e); }
+  // sewer or drain backup
+  { const wb = a.waterBackup || (nc(/back.?up|sewer/i) ? 'no' : cv(/back.?up|sewer/i) ? 'yes' : '');
+    ev.push(Object.assign({k:'backup', title:'Sewer or drain backup', what:'Water that backs up through drains, toilets or a sump pump.'},
+      wb==='yes' ? {status:'yes', who:main, phone:pol.claimPhone, pay:allPer, more:['Backup add-ons usually have a lower limit, like $5,000 to $25,000.']}
+      : wb==='no' ? {status:'no', line:'Your policy doesn’t include backup coverage.', ask:'An add-on usually costs $50 to $100 a year. Ask your agent.'}
+      : {status:'check', line:'Only covered with an add-on.', ask:'Look for “Water Back-up” in the list of forms on your declarations page, or ask your agent.'})); }
+  // theft
+  ev.push({k:'theft', title:'Break-in or theft', status:'yes', who:main, phone:pol.claimPhone, pay:allPer,
+    what: P.type==='rental' ? 'Theft of your property at the rental. The tenant’s things need their own renter’s insurance.' : 'Stolen belongings and damage from a break-in.',
+    more:['Jewelry, cash, guns and collectibles have low limits unless they’re listed on the policy.']});
+  return ev;
+}
+/* Which kinds of damage matter most where the property is, so those come first. */
+function coverageOrder(P){
+  const st = stateOf(P), haz = st ? STATE_HAZ(st).map(h=>h.key) : [], first = [];
+  if(haz.some(k=>/^hurricane/.test(k))) first.push('hurricane','flood','tree');
+  if(haz.some(k=>/^tornado/.test(k))) first.push('tornado','hail');
+  if(haz.some(k=>/fire/.test(k))) first.push('fire');
+  if(st && QUAKE_ST.includes(st)) first.push('quake');
+  if(haz.includes('winter') && !haz.some(k=>/^hurricane/.test(k))) first.push('snow');
+  if(!first.includes('flood')) first.push('flood');
+  return {first:[...new Set(first)], st};
+}
+function covCard(e){
+  const [tn, tl] = COV_STATUS[e.status];
+  return `<div class="covev ${tn}" data-ev="${e.k}">
+    <div class="row" style="align-items:flex-start;gap:8px"><h3 style="margin:0">${esc(e.title)}</h3><span class="chip ${tn}" style="flex:none">${tl}</span></div>
+    <p class="small muted" style="margin:0">${esc(e.what)}</p>
+    ${e.line?`<p class="small" style="margin:0">${esc(e.line)}</p>`:''}
+    ${e.who && e.status!=='no' ? `<p class="small" style="margin:0"><span class="muted">Who pays:</span> <strong>${esc(e.who)}</strong>${e.phone && !/^not /i.test(e.phone) ? ` · <a href="tel:${esc(String(e.phone).replace(/[^0-9+]/g,''))}">${esc(e.phone)}</a>` : ''}</p>` : ''}
+    ${e.status!=='no' && e.status!=='check' && e.pay != null ? `<div class="kv"><span class="k">You pay first${e.payNote?`<br><span class="small muted">${esc(e.payNote)}</span>`:''}</span><span class="v">${e.pay>0?fmt(e.pay):'Not entered'}</span></div>` : ''}
+    ${e.ask?`<p class="small" style="margin:0"><strong>Next step:</strong> ${esc(e.ask)}</p>`:''}
+    ${e.k==='hurricane' && e.status!=='no' ? whatsLink('hurDed') : ''}
+    ${e.floodPick?`<label class="field">Your flood decision<select id="flood"><option value="none" ${cur().info.flood!=='declined'?'selected':''}>No flood policy yet</option><option value="declined" ${cur().info.flood==='declined'?'selected':''}>Decided not to buy</option></select></label>`:''}
+    ${e.addKind?`<button class="small-btn" data-addextra="${e.addKind}" style="align-self:flex-start">Add my ${esc(EXTRA_KINDS[e.addKind].short.toLowerCase())} policy</button>`:''}
+    ${(e.more||[]).length?`<details><summary class="src" style="display:inline">Good to know</summary><ul class="small" style="padding-left:18px;margin:6px 0 0">${e.more.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:''}
+  </div>`;
 }
 
 /* ---------- Tester feedback ---------- */
@@ -1626,6 +1843,7 @@ async function makeClaimPacket(P, opt){
   kv('Policyholder', me.name); kv('Phone', me.phone); kv('Email', me.email); kv('Mailing address', me.mail);
   gap(6);
   if(pol){ kv('Insurance company', pol.carrier); kv('Policy', `${pol.form} - ${pol.number}`); if(pol.agent && !/^Not /.test(pol.agent)) kv('Agent', pol.agent); }
+  extrasOf(P).forEach(x=>kv(EXTRA_KINDS[x.kind].name, [x.carrier, x.number ? 'policy ' + x.number : ''].filter(Boolean).join(' - ') || 'Listed'));
   kv('Claim number', cl.number || 'Not entered yet'); kv('Date of loss', cl.dateOfLoss); kv('Adjuster', [cl.adjuster, cl.adjPhone].filter(Boolean).join(' - '));
   gap(6);
   const items = P.rooms.flatMap(r=>r.items.map(it=>({...it, room:r.name})));
@@ -1648,9 +1866,15 @@ async function makeClaimPacket(P, opt){
   if(pol && opt.policy){ newPage(); h1('Policy summary');
     kv('Insurance company', pol.carrier); kv('Policy type', pol.form); kv('Policy number', pol.number); if(pol.renewal) kv('Expires', fmtDay(pol.renewal+'T12:00:00'));
     gap(6); table(['Coverage','What it pays for','Limit'], pol.coverages.map(x=>[x.name, x.plain, fmt(x.limit)]), [0.28,0.52,0.2]);
-    kv(hurDedLabel(pol, cfg), fmt(c.hurDed)); kv('Other claims deductible', fmt((pol.deductibles||{}).allPerils||0));
+    kv(hurDedLabel(pol, cfg), fmt(hurDedOf(pol, c.building))); kv('Other claims deductible', fmt((pol.deductibles||{}).allPerils||0));
     if((pol.notCovered||[]).length){ gap(8); text('Limits and exclusions noted', {bold:true}); pol.notCovered.forEach(x=>text(`- ${x.title}: ${x.plain}`, {size:9})); }
-    gap(6); text(pol.manual ? 'Summary built from details the policyholder entered from their declarations page.' : 'Summary of the declarations page.', {size:8, color:mute}); }
+    gap(6); text(pol.manual ? 'Summary built from details the policyholder entered from their declarations page.' : 'Summary of the declarations page.', {size:8, color:mute});
+    if(extrasOf(P).length){ gap(10); text('Other policies for this property', {bold:true});
+      extrasOf(P).forEach(x=>{ gap(4); text(EXTRA_KINDS[x.kind].name + (x.kind==='flood' ? (x.program==='private' ? ' (private)' : ' (NFIP)') : ''), {bold:true, size:10});
+        if(x.carrier) kv('Insurance company', x.carrier); if(x.number) kv('Policy number', x.number); if(x.claimPhone) kv('Claims phone', x.claimPhone);
+        if(x.building) kv('Building coverage', fmt(x.building)); if(x.contents) kv('Contents coverage', fmt(x.contents));
+        if(x.dedAmt) kv('Deductible', x.dedType==='pct' ? `${x.dedAmt}% (${fmt(extraDed(x, c.building))})` : fmt(x.dedAmt));
+        if(x.renewal) kv('Expires', fmtDay(x.renewal+'T12:00:00')); }); } }
 
   // ---- Photos ----
   if(opt.photos && photos.length){ newPage(); h1('Photos');
@@ -2347,7 +2571,7 @@ function viewSettings(){
 }
 
 /* ---------- Render + events ---------- */
-const VIEWS = {decScan:viewDecScan, home:viewHome, policy:viewPolicy, inventory:viewInventory, storm:viewStorm, claim:viewClaim, feedback:viewFeedback, policyForm:viewPolicyForm, settings:viewSettings, resources:viewResources};
+const VIEWS = {extraForm:viewExtraForm, decScan:viewDecScan, home:viewHome, policy:viewPolicy, inventory:viewInventory, storm:viewStorm, claim:viewClaim, feedback:viewFeedback, policyForm:viewPolicyForm, settings:viewSettings, resources:viewResources};
 let LIVE = null;
 /* Age check (phone app only): where the law requires it, Apple or Google confirms the person is 18 or older. */
 let AGE_GATE = null;
@@ -2720,13 +2944,16 @@ async function decReadFiles(files, step){
 }
 async function decStart(newFiles){
   const P = cur();
-  DECSCAN = {files:(DECSCAN && (DECSCAN.stage==='review' || DECSCAN.stage==='pages') ? DECSCAN.files : []).concat(newFiles), stage:'reading', step:'Getting ready…'};
+  DECSCAN = {extra:DECSCAN && DECSCAN.extra, files:(DECSCAN && (DECSCAN.stage==='review' || DECSCAN.stage==='pages') ? DECSCAN.files : []).concat(newFiles), stage:'reading', step:'Getting ready…'};
   render(); window.scrollTo(0,0);
   const step = t => { DECSCAN.step = t; const el = document.getElementById('decStep'); if(el) el.textContent = t; };
   try{
     const lines = await decReadFiles(DECSCAN.files, step);
     step('Finding your coverage amounts…');
-    const rowsP = decRows(lines, true), rows = rowsP.map(r=>r.t), found = parseDec(rows, P.type, String(P.address||'').replace(/,\s*[A-Za-z]{2}\s*$/,'').replace(/^Add your city$/,''));
+    const ex = DECSCAN.extra, rowsP = decRows(lines, true), rows = rowsP.map(r=>r.t), found = parseDec(rows, ex ? (ex.kind==='flood' ? 'business' : 'home') : P.type, String(P.address||'').replace(/,\s*[A-Za-z]{2}\s*$/,'').replace(/^Add your city$/,''));
+    if(ex){ // a percentage deductible on its own line ("Earthquake deductible 15%")
+      const r = rows.find(x=>/deductible/i.test(x) && /\d{1,2}(\.\d)?\s*%/.test(x)); if(r && !found.some(z=>z.k==='wind')){ const m = r.match(/(\d{1,2}(?:\.\d)?)\s*%/); if(+m[1] > 0 && +m[1] <= 25) found.push({k:'dedPct', val:+m[1], line:r}); }
+      if(found.some(z=>/^lim|wind|allPerils|dedPct|carrier|number/.test(z.k))){ extraFromScan(found, DECSCAN.files.slice()); DECSCAN = null; toast('Check what StormFile found, then save.'); return go('extraForm'); } }
     const pageOf = ln => { const r = rowsP.find(x=>x.t.slice(0,140) === ln); return r ? r.page : 1; };
     found.forEach(f=>{ f.page = pageOf(f.line); (f.alt||[]).forEach(x=>{ x.page = pageOf(x.line); }); });
     DECSCAN.rows = rows; DECSCAN.found = found; DECSCAN.pages = rowsP.reduce((m,r)=>Math.max(m, r.page), 1);
@@ -2776,7 +3003,7 @@ function decAddFiles(nf){
   if(DECSCAN && DECSCAN.stage==='review') return decStart(nf); // more pages after a read: read them all again together
   const prev = DECSCAN && DECSCAN.stage==='pages' ? DECSCAN.files : [], all = prev.concat(nf);
   if(all.length > DEC_MAX) toast('StormFile reads up to 20 pages. It kept the first 20.');
-  DECSCAN = {stage:'pages', files:all.slice(0, DEC_MAX)}; render(); window.scrollTo(0,0);
+  DECSCAN = {stage:'pages', extra:DECSCAN && DECSCAN.extra, files:all.slice(0, DEC_MAX)}; render(); window.scrollTo(0,0);
   const h = document.getElementById('decHead'); if(h) h.focus({preventScroll:true});
   if(all.length <= DEC_MAX) toast(nf.length > 1 ? `Added ${plural(nf.length,'page')}. Add the next one, or read them.` : 'Added. Add the next page, or read it.');
 }
@@ -2832,7 +3059,7 @@ function viewDecScan(){
       <li>Lay it flat in good light. Hold the phone straight above it so the whole page fills the screen.</li>
       <li>The PDF from your insurer’s website or email reads best.</li></ul></div>
     <div class="card"><h2>Try again</h2>${pick(false)}</div>
-    <button data-go="policyForm">Enter the numbers by hand</button>
+    <button ${d.extra?'data-act="decCancel"':'data-go="policyForm"'}>Enter the numbers by hand</button>
     <button class="ghost" data-act="decCancel">Cancel</button>`;
   }
   if(d.stage==='review'){
@@ -2890,7 +3117,7 @@ function viewDecScan(){
       ${pick(false)}
       <p class="small muted">The page is read on this phone. Nothing is uploaded. A copy is kept with your policy so you can show it later.</p>
     </div>
-    <button data-go="policyForm">Enter the numbers by hand instead</button>
+    <button ${d.extra?'data-act="decCancel"':'data-go="policyForm"'}>Enter the numbers by hand instead</button>
     <button class="ghost" data-act="decCancel">Cancel</button>`;
 }
 
@@ -3008,7 +3235,16 @@ view.addEventListener('click', e=>{
   const t = e.target.closest('button'); if(!t) return;
   const P = cur();
   if(t.dataset.act==='decOpen'){ DECSCAN = null; return go('decScan'); }
-  if(t.dataset.act==='decCancel'){ DECSCAN = null; return go('policy'); }
+  if(t.dataset.addextra != null){ EXTRA = {kind:t.dataset.addextra || '', d:{}}; return go('extraForm'); }
+  if(t.dataset.extrakind != null){ EXTRA = {kind:t.dataset.extrakind, d:{}}; render(); window.scrollTo(0,0); const h = document.getElementById('exHead'); if(h) h.focus({preventScroll:true}); return; }
+  if(t.dataset.editextra){ const x = extrasOf(P).find(e=>e.id===t.dataset.editextra); if(!x) return; EXTRA = {id:x.id, kind:x.kind, d:Object.assign({}, x)}; return go('extraForm'); }
+  if(t.dataset.delextra){ const x = extrasOf(P).find(e=>e.id===t.dataset.delextra); if(!x) return;
+    if(t.dataset.sure !== '1'){ t.dataset.sure = '1'; t.textContent = T('Tap again to remove it'); return; }
+    P.extras = P.extras.filter(e=>e.id!==x.id); (x.decDocs||[]).forEach(z=>delFile(z.id).catch(()=>{}));
+    logEvt(P, `Removed ${EXTRA_KINDS[x.kind].name.toLowerCase()}${x.carrier?': '+x.carrier:''}`); syncFlood(P); save(); render(); return toast('Policy removed.'); }
+  if(t.dataset.act==='extraCancel'){ EXTRA = null; return go('policy'); }
+  if(t.dataset.act==='decOpenExtra'){ DECSCAN = {stage:'start', extra:{kind:EXTRA && EXTRA.kind}}; return go('decScan'); }
+  if(t.dataset.act==='decCancel'){ const ex = DECSCAN && DECSCAN.extra; DECSCAN = null; return go(ex && EXTRA ? 'extraForm' : 'policy'); }
   if(t.dataset.act==='decApply') return decApply();
   if(t.dataset.act==='decRead') return decStart([]);
   if(t.dataset.decrm && DECSCAN && DECSCAN.stage==='pages'){ DECSCAN.files.splice(+t.dataset.decrm, 1); if(!DECSCAN.files.length) DECSCAN = null; render(); return toast('Removed'); }
@@ -3029,7 +3265,7 @@ view.addEventListener('click', e=>{
     S.ownStarted = true; S.sample = false; S.openAdd = true; S.threat = 'none';
     const np = {upgrades:[], vehicles:[], id:uid(), type:'home', name:'My home', address:'Add your city', inPath:false, policyId:null, info:defaultInfo('home'), exterior:[], manual:{}, claim:blankClaim(), rooms:TYPES.home.rooms.map(n=>room(n))};
     S.properties.push(np); S.current = np.id; S.tab = 'home'; S.renaming = true; save(); render(); window.scrollTo(0,0);
-    toast('Sample data removed. Name your property below.'); return;
+    toast('Start with your home’s name and address.'); return;
   }
   if(t.dataset.act==='saveName'){
     const n = document.getElementById('rnName').value.trim(), a = document.getElementById('rnAddr').value.trim(), ty = document.getElementById('rnType').value, stv = document.getElementById('rnState').value;
@@ -3215,6 +3451,7 @@ view.addEventListener('input', e=>{
   const fm = document.getElementById('fbMail'); if(fm) fm.href = 'mailto:info@coastlinecode.com?subject=' + encodeURIComponent('StormFile feedback') + '&body=' + encodeURIComponent(fbText());
 });
 view.addEventListener('submit', e=>{
+  if(e.target.id==='extraForm'){ e.preventDefault(); return extraSave(); }
   e.preventDefault();
   const f = e.target, P = cur();
   if(f.dataset.additem){

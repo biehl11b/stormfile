@@ -95,6 +95,13 @@ p{margin:0}
 .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+/* What's covered: one card per kind of damage, colored edge by the answer */
+.covev{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.covev.warn{border-left-color:var(--amber)}.covev.bad{border-left-color:var(--red)}.covev.info{border-left-color:var(--accent)}
+.covev h3{font-size:1.05rem}
+.covlines{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:1.05rem}
+.kindpick{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;width:100%}
+.kindpick strong{font-size:1rem}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .stack{display:flex;flex-direction:column;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
