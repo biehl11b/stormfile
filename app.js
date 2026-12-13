@@ -415,6 +415,7 @@ async function addPhotos(P, files, target, label, source){
   logEvt(P, `Added ${n} photo${n>1?'s':''}: ${label}${source==='camera'?' (camera)':' (from library)'}${gps?'':' · no location'}${after}`);
   S.sample = false; save(); render();
   toast(gps ? 'Saved with date, time and location.' : 'Saved with date and time. Location was not available.');
+  return added;
 }
 function photoGrid(P, list, alt){
   if(!list || !list.length) return '';
@@ -564,6 +565,46 @@ function ringSVG(pct){
   </svg>`;
 }
 
+/* First-time setup: three short steps (the home, the insurance, the first room photos), then the dashboard. */
+const SETUP_STEPS = ['Your home', 'Your insurance', 'First photos'];
+function setupStepper(n){ return `<ol class="stepper" aria-label="Setup steps">${SETUP_STEPS.map((t,i)=>`<li${i+1===n?' aria-current="step"':''}><span class="sn" aria-hidden="true">${i+1<n?'\u2713':i+1}</span><span>${esc(t)}</span></li>`).join('')}</ol>`; }
+function viewSetup(){
+  const P = cur(), n = S.setup || 1, head = (t, sub) => `<section class="stack"><p class="label">Set up StormFile · step ${n} of 3</p><h1 id="setupHead" tabindex="-1">${t}</h1>${sub?`<p class="small muted">${sub}</p>`:''}</section>${setupStepper(n)}`;
+  if(n === 1) return `${head('Your home', 'StormFile keeps a dated record for one property at a time. You can add more later.')}
+  <div class="card">
+    <label class="field">Name<input id="rnName" value="${esc(P.name==='My home'?'':P.name)}" placeholder="e.g. Our house"></label>
+    <label class="field">Street address<input id="rnStreet" value="${esc(P.street||'')}" placeholder="123 Beach Blvd" autocomplete="address-line1"></label>
+    <div class="grid2">
+      <label class="field">Type<select id="rnType"><option value="home" ${P.type==='home'?'selected':''}>Home I live in</option><option value="rental" ${P.type==='rental'?'selected':''}>Rental I own</option><option value="business" ${P.type==='business'?'selected':''}>Business</option></select></label>
+      <label class="field">City<input id="rnAddr" value="${esc(String(P.address==='Add your city'?'':P.address).replace(/,\s*[A-Za-z]{2}\s*$/,''))}" placeholder="Pass Christian" autocomplete="address-level2"></label>
+    </div>
+    <div class="grid2">
+      <label class="field">State<select id="rnState">${stateOptions(stateOf(P))}</select></label>
+      <label class="field">ZIP code<input id="rnZip" value="${esc(P.zip||'')}" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="39571"></label>
+    </div>
+    <p class="small muted">The address goes on your claim packet and letters. Your state sets which storm and fire risks StormFile shows first. Everything stays on this phone.</p>
+    <button class="primary" data-act="saveName">Next: your insurance</button>
+  </div>`;
+  if(n === 2) return `${head('Your insurance', 'StormFile explains what your policy covers in plain words, and what you’d pay first.')}
+  <div class="card">
+    <p>Find your <strong>declarations page</strong>. It’s the 1–3 page summary your insurance company sends at every renewal, with your coverage amounts and deductibles. It’s often in your email or your insurer’s app.</p>
+    <button class="primary" data-act="decOpen">Read my declarations page</button>
+    <p class="small muted" style="margin-top:-4px">Take a photo of it or choose the PDF. You check every number before it’s saved.</p>
+    <button data-go="policyForm">Type in the numbers instead</button>
+    <p class="small muted">Have a separate wind, flood or earthquake policy? You can add those next, on the policy screen.</p>
+  </div>
+  <button class="ghost" data-act="setupNext">Skip for now</button>`;
+  const r = P.rooms.find(x=>x.id===S.setupRoom) || P.rooms[0], got = r ? (r.photoData||[]).length : 0;
+  return `${head('Your first photos', 'Photos taken before a storm are your proof of what the home looked like. Start with one room; it takes a minute.')}
+  <div class="card">
+    <label class="field">Room<select id="setupRoom">${P.rooms.map(x=>`<option value="${x.id}" ${x===r?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+    <p class="small">Stand in the doorway and take a wide photo of each wall, then close-ups of anything worth more than a few hundred dollars.</p>
+    ${r ? photoGrid(P, r.photoData, r.name + ' photo') + photoButtons('data-roomphoto="' + r.id + '"', 'photos') : ''}
+    ${got ? `<p class="small"><strong>${plural(got, 'photo')} saved</strong> with the date and time.</p>` : ''}
+  </div>
+  <button class="primary" data-act="setupDone">${got ? 'Done: go to my home' : 'Skip for now'}</button>`;
+}
+
 function viewHome(){
   const P = cur(), cfg = TYPES[P.type], sc = score(P), lv = lvOf(P), c = calc(P), ts = tasks(P);
   const next = ts.filter(t=>!t.done);
@@ -586,7 +627,7 @@ function viewHome(){
       <label class="field">ZIP code<input id="rnZip" value="${esc(P.zip||'')}" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="39571"></label>
     </div>
     <p class="small muted">The street address goes on your claim packet and letters, so the insurance company knows exactly which property. It stays on this phone. Your state sets which storm and fire seasons StormFile reminds you about.</p>
-    <button class="primary" data-act="saveName">Save and add the policy</button>
+    <button class="primary" data-act="saveName">${P.policyId?'Save':'Save and add the policy'}</button>
   </div>` : ''}
   ${INSTALLED ? '' : `<div class="card" style="border-color:var(--accent)">
     <h2>Install StormFile on your phone</h2>
@@ -912,7 +953,7 @@ function roofCard(P){
     <button class="ghost" data-act="calRoof">Remind me every year before storm season</button>
     ${mail?`<a class="btn-like ghost" href="${esc(mail)}">Email this year\u2019s photo fingerprints to myself</a>
     <p class="small muted">Sends a list of photo fingerprints, not the photos. The email\u2019s date is outside proof that the photos existed by then.</p>`:''}`;
-  return sec('roof', `Roof check-up ${YEAR}`, status, body, {open: n < ROOF_SHOTS.length});
+  return sec('roof', `Roof check-up ${YEAR}`, status, body);
 }
 function viewInventory(){
   const P = cur(), cfg = TYPES[P.type], inv = invTotals(P);
@@ -923,7 +964,7 @@ function viewInventory(){
   <div class="card">
     <div class="row"><span class="label">Logged value today</span><span class="num" style="font-size:20px">${fmt(inv.today)}</span></div>
     <div class="meter"><i style="width:${P.rooms.length?(done/P.rooms.length*100).toFixed(0):0}%;background:var(--accent)"></i></div>
-    <span class="small muted">${done} of ${P.rooms.length} ${cfg.area}s complete · ${inv.count} items</span>
+    <span class="small muted">${done} of ${P.rooms.length} ${cfg.area}s complete · ${plural(inv.count,'item')}</span>
     ${(()=>{ const m = missingReceipts(P); return m.length ? `<div class="alert warn" style="background:var(--bg)"><strong>${m.length} big-ticket item${m.length>1?'s':''} without a receipt</strong><p class="small">${esc(m.join(', '))}. Snap a photo of the receipt, or find it in your email. Adjusters often question high-value items with no proof.</p></div>` : inv.count ? `<span class="chip ok" style="align-self:flex-start">Receipts on file for everything over $1,000</span>` : ''; })()}
   </div>
 
@@ -936,32 +977,6 @@ function viewInventory(){
 
   ${P.type==='rental'?`<div class="alert warn" style="background:var(--surface)"><p class="small">Only log what <strong>you</strong> own at the rental. The tenant’s furniture and belongings are on their renter’s insurance.</p></div>`:''}
 
-  ${roofCard(P)}
-
-  <div class="card">
-    <div class="row"><h2>Outside of the building</h2><span class="chip ${P.exterior.length>=4?'ok':'warn'}">${P.exterior.length} of 4</span></div>
-    <p class="small muted">Roof, front, back, both sides. Each photo is saved with the date, time and location to prove the condition before a storm.</p>
-    ${photoGrid(P, P.exterior, 'Exterior photo')}
-    ${photoButtons('data-extphoto="1"', 'exterior photos')}
-  </div>
-
-  ${(()=>{ const ups = P.upgrades||[], po = polOf(P);
-    const roof = ups.find(u=>/roof/i.test(u.n)), age = roof ? YEAR-roof.y : null, rc = po && po.roofRCYears;
-    return `<div class="card">
-    <div class="row"><h2>${P.type==='business'?'Building upgrades':'Home upgrades & big repairs'}</h2><span class="chip ${ups.some(u=>!u.r)?'warn':'ok'}">${ups.filter(u=>u.r).length} of ${ups.length} receipts</span></div>
-    <p class="small muted">A new roof, AC, windows or remodel raises what it costs to rebuild. Adjusters usually ask how old the roof is first.</p>
-    ${roof && rc ? `<div class="alert ${age<rc?'ok':'warn'}" style="background:var(--bg)"><p class="small">Roof is ${age} years old. ${age<rc?`This policy pays full replacement for roofs under ${rc} years old.`:`Roofs over ${rc} years old are paid at used value on this policy.`}</p></div>` : ''}
-    ${ups.length?`<div class="tblwrap"><table>${ups.map((u,i)=>`<tr><td>${esc(u.n)}<br><span class="small muted">${u.y}</span> ${u.r?(u.rid?`<button class="chip ok chipbtn" data-viewfile="${esc(u.rid)}" data-cap="${esc('Receipt: '+u.n)}">Receipt \u2713 View</button>`:`<span class="chip ok">Receipt \u2713</span>`):`<label class="src" style="cursor:pointer;position:relative;color:var(--amber);font-weight:600">Add receipt<input type="file" data-upreceipt="${i}" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>`}</td><td>${fmt(u.v)}<br><button class="src" data-delup="${i}">Remove</button></td></tr>`).join('')}</table></div>`:'<p class="small muted">Nothing added yet.</p>'}
-    <form class="stack" id="addUpgrade">
-      <label class="field">Upgrade or repair<input id="upN" placeholder="e.g. Roof replacement" required></label>
-      <div class="grid2">
-        <label class="field">Cost<input id="upV" type="number" inputmode="numeric" placeholder="14000" required></label>
-        <label class="field">Year done<input id="upY" type="number" inputmode="numeric" value="${YEAR}"></label>
-      </div>
-      <button type="submit">Add upgrade</button>
-    </form>
-  </div>`; })()}
-
   <div class="stack">
   ${P.rooms.map(r=>{
     const tot = r.items.reduce((s,it)=>s+itemToday(it),0);
@@ -969,16 +984,20 @@ function viewInventory(){
     return `<div class="room">
       <button class="room-head" data-room="${r.id}" aria-expanded="${!!r.open}">
         <div class="stack" style="gap:2px;min-width:0"><strong>${esc(r.name)}</strong>
-          <span class="small muted">${roomPhotos(r)} photos · ${r.items.length} items · <span class="num">${fmt(tot)}</span></span></div>
+          <span class="small muted">${plural(roomPhotos(r),'photo')} · ${plural(r.items.length,'item')} · <span class="num">${fmt(tot)}</span></span></div>
         <span class="chip ${ok?'ok':'warn'}">${ok?'Done':'To do'}</span>
       </button>
       ${r.open?`<div class="room-body">
         ${photoGrid(P, r.photoData, r.name + ' photo')}
         ${r.photos?`<span class="small muted">${Number(r.photos)||0} sample photo${r.photos>1?'s':''} on file</span>`:''}
         ${photoButtons('data-roomphoto="' + r.id + '"', 'photos')}
-        ${r.items.length?`<div class="tblwrap"><table>${r.items.map((it,i)=>`<tr><td>${esc(it.n)}<br><span class="small muted">${it.v>0?`Bought ${it.y} for ${fmt(it.v)}`:`Bought ${it.y}`}${it.addedAt?' \u00B7 logged '+fmtDay(it.addedAt):''}</span>${it.t>0?`<br><span class="small muted">${it.tSrc==='guide'?`New price ${fmt(it.t)} from the rough guide, chosen ${fmtDay(it.tAt)}`:`New price ${fmt(it.t)}, checked ${fmtDay(it.tAt)}`}</span>${it.tu?` <a class="src" href="${esc(it.tu)}" target="_blank" rel="noopener noreferrer">Price link</a>`:''}`:''}${isAfterLock(P,it)?' <span class="chip warn">Added after claim</span>':''}<br>${it.r?(it.rid?`<button class="chip ok chipbtn" data-viewfile="${esc(it.rid)}" data-cap="${esc('Receipt: '+it.n)}">Receipt \u2713 View</button>`:`<span class="chip ok">Receipt \u2713</span>`):`<label class="src" style="cursor:pointer;position:relative${it.v>=BIG?';color:var(--amber);font-weight:600':''}">${it.v>=BIG?'Big-ticket: add receipt':'Add receipt'}<input type="file" data-itemreceipt="${r.id}:${i}" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>`}</td><td>${fmt(itemToday(it))}<br><button class="src" data-priceedit="${r.id}:${i}">${it.t>0?'Change price':'Check price'}</button><br><button class="src" data-delitem="${r.id}:${i}">Remove</button></td></tr>${S.priceEdit===r.id+':'+i?`<tr><td colspan="2"><form class="stack" data-setprice="${r.id}:${i}">${priceHint(r.id+':'+i, it.n)}<label class="field">Price new today<input name="t" id="t-${r.id}-${i}" type="number" inputmode="numeric" value="${it.t>0?Math.round(it.t):''}" placeholder="1200"></label><label class="field">Link to the price you found (optional)<input name="tu" id="tu-${r.id}-${i}" type="url" inputmode="url" value="${esc(it.tu||'')}" placeholder="Paste the product page link"></label><div class="row" style="gap:8px"><button class="primary" type="submit">Save price</button><button type="button" data-act="priceCancel">Cancel</button></div></form></td></tr>`:''}`).join('')}</table></div>`:'<p class="small muted">No items yet. Start with the most expensive things.</p>'}
-        <form class="stack" data-additem="${r.id}">
-          <label class="field">Item<input name="n" id="n-${r.id}" data-priceitem="${r.id}" placeholder="${esc(cfg.itemHint)}" autocomplete="off" required></label>
+        ${r.items.length?`<div class="tblwrap"><table>${r.items.map((it,i)=>`<tr><td>${it.ph && safeImg(it.ph.src) ? `<button class="phbtn itemph" data-viewphoto="${esc(it.ph.id)}" data-fp="${esc(it.ph.fp||'')}" data-thumb="${esc(safeImg(it.ph.src))}" data-cap="${esc(it.n)}" aria-label="${esc('Photo of '+it.n)}"><img src="${esc(safeImg(it.ph.src))}" alt=""></button>` : ''}${esc(it.n)}<br><span class="small muted">${it.v>0?`Bought ${it.y} for ${fmt(it.v)}`:`Bought ${it.y}`}${it.addedAt?' \u00B7 logged '+fmtDay(it.addedAt):''}</span>${it.t>0?`<br><span class="small muted">${it.tSrc==='guide'?`New price ${fmt(it.t)} from the rough guide, chosen ${fmtDay(it.tAt)}`:`New price ${fmt(it.t)}, checked ${fmtDay(it.tAt)}`}</span>${it.tu?` <a class="src" href="${esc(it.tu)}" target="_blank" rel="noopener noreferrer">Price link</a>`:''}`:''}${isAfterLock(P,it)?' <span class="chip warn">Added after claim</span>':''}<br>${it.r?(it.rid?`<button class="chip ok chipbtn" data-viewfile="${esc(it.rid)}" data-cap="${esc('Receipt: '+it.n)}">Receipt \u2713 View</button>`:`<span class="chip ok">Receipt \u2713</span>`):`<label class="src" style="cursor:pointer;position:relative${it.v>=BIG?';color:var(--amber);font-weight:600':''}">${it.v>=BIG?'Big-ticket: add receipt':'Add receipt'}<input type="file" data-itemreceipt="${r.id}:${i}" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>`}</td><td>${fmt(itemToday(it))}<br><button class="src" data-priceedit="${r.id}:${i}">${it.t>0?'Change price':'Check price'}</button><br><button class="src" data-delitem="${r.id}:${i}">Remove</button></td></tr>${S.priceEdit===r.id+':'+i?`<tr><td colspan="2"><form class="stack" data-setprice="${r.id}:${i}">${priceHint(r.id+':'+i, it.n)}<label class="field">Price new today<input name="t" id="t-${r.id}-${i}" type="number" inputmode="numeric" value="${it.t>0?Math.round(it.t):''}" placeholder="1200"></label><label class="field">Link to the price you found (optional)<input name="tu" id="tu-${r.id}-${i}" type="url" inputmode="url" value="${esc(it.tu||'')}" placeholder="Paste the product page link"></label><div class="row" style="gap:8px"><button class="primary" type="submit">Save price</button><button type="button" data-act="priceCancel">Cancel</button></div></form></td></tr>`:''}`).join('')}</table></div>`:'<p class="small muted">No items yet. Start with the most expensive things.</p>'}
+        <form class="stack additem" data-additem="${r.id}">
+          <h3 style="margin:4px 0 0">Add an item</h3>
+          ${S.itemPhoto && S.itemPhoto.rid===r.id ? `<div class="row" style="gap:10px;justify-content:flex-start;align-items:center"><img class="itemthumb" src="${esc(safeImg(S.itemPhoto.src))}" alt="Photo of the new item"><span class="small">Photo saved. Now say what it is.</span><button type="button" class="src" data-act="itemPhotoDrop">Remove photo</button></div>`
+            : `<label class="upload primary-upload">Take a photo of it<input type="file" data-itemphoto="${r.id}" accept="image/*" capture="environment"></label>
+          <p class="small muted" style="margin-top:-4px">Optional. The photo is saved with the date and linked to the item.</p>`}
+          <label class="field">What is it?<input name="n" id="n-${r.id}" data-priceitem="${r.id}" placeholder="${esc(cfg.itemHint)}" autocomplete="off" required></label>
           <div id="ph-${r.id}"></div>
           <div class="grid2">
             <label class="field">Price paid<input name="v" id="v-${r.id}" type="number" inputmode="numeric" placeholder="If you know it"></label>
@@ -996,8 +1015,30 @@ function viewInventory(){
     <button type="submit" style="flex:none;padding-left:18px;padding-right:18px;white-space:nowrap">Add</button>
   </form>
 
-  <div class="card">
-    <h2>Vehicles, campers & boats</h2>
+  <h2 style="margin:14px 0 0">Also photograph and log</h2>
+  ${roofCard(P)}
+  ${sec('outside', 'Outside of the building', `<span class="chip ${P.exterior.length>=4?'ok':'warn'}">${P.exterior.length} of 4</span>`, `
+    <p class="small muted">Roof, front, back, both sides. Each photo is saved with the date, time and location to prove the condition before a storm.</p>
+    ${photoGrid(P, P.exterior, 'Exterior photo')}
+    ${photoButtons('data-extphoto="1"', 'exterior photos')}`)}
+
+  ${(()=>{ const ups = P.upgrades||[], po = polOf(P);
+    const roof = ups.find(u=>/roof/i.test(u.n)), age = roof ? YEAR-roof.y : null, rc = po && po.roofRCYears;
+    return sec('upgrades', P.type==='business'?'Building upgrades':'Home upgrades & big repairs', `<span class="chip ${ups.some(u=>!u.r)?'warn':'ok'}">${ups.filter(u=>u.r).length} of ${ups.length} receipts</span>`, `
+    <p class="small muted">A new roof, AC, windows or remodel raises what it costs to rebuild. Adjusters usually ask how old the roof is first.</p>
+    ${roof && rc ? `<div class="alert ${age<rc?'ok':'warn'}" style="background:var(--bg)"><p class="small">Roof is ${age} years old. ${age<rc?`This policy pays full replacement for roofs under ${rc} years old.`:`Roofs over ${rc} years old are paid at used value on this policy.`}</p></div>` : ''}
+    ${ups.length?`<div class="tblwrap"><table>${ups.map((u,i)=>`<tr><td>${esc(u.n)}<br><span class="small muted">${u.y}</span> ${u.r?(u.rid?`<button class="chip ok chipbtn" data-viewfile="${esc(u.rid)}" data-cap="${esc('Receipt: '+u.n)}">Receipt \u2713 View</button>`:`<span class="chip ok">Receipt \u2713</span>`):`<label class="src" style="cursor:pointer;position:relative;color:var(--amber);font-weight:600">Add receipt<input type="file" data-upreceipt="${i}" accept="image/*,application/pdf" style="position:absolute;width:1px;height:1px;opacity:0"></label>`}</td><td>${fmt(u.v)}<br><button class="src" data-delup="${i}">Remove</button></td></tr>`).join('')}</table></div>`:'<p class="small muted">Nothing added yet.</p>'}
+    <form class="stack" id="addUpgrade">
+      <label class="field">Upgrade or repair<input id="upN" placeholder="e.g. Roof replacement" required></label>
+      <div class="grid2">
+        <label class="field">Cost<input id="upV" type="number" inputmode="numeric" placeholder="14000" required></label>
+        <label class="field">Year done<input id="upY" type="number" inputmode="numeric" value="${YEAR}"></label>
+      </div>
+      <button type="submit">Add upgrade</button>
+    </form>
+  `); })()}
+
+  ${sec('vehicles', 'Vehicles, campers & boats', (P.vehicles||[]).length ? `<span class="chip ${(P.vehicles||[]).every(v=>VCOV[v.cov].tone==='ok')?'ok':'warn'}">${plural(P.vehicles.length,'vehicle')}</span>` : '', `
     <p class="small muted">Homeowners and business property policies don\u2019t cover these. Each needs its own policy with comprehensive coverage to pay for flood or wind damage.</p>
     ${(P.vehicles||[]).length?`<div class="stack">${P.vehicles.map((v,i)=>{ const c=VCOV[v.cov]; return `<div class="stack" style="gap:4px;padding-block:8px;border-bottom:1px solid var(--line)">
       <div class="row"><div class="stack" style="gap:0;min-width:0"><strong>${esc(v.n)}</strong><span class="small muted">${esc(v.kind)}</span></div><span class="chip ${c.tone}">${esc(c.t)}</span></div>
@@ -1012,8 +1053,7 @@ function viewInventory(){
       </div>
       <button type="submit">Add vehicle</button>
     </form>
-    <p class="small muted">Before a storm, photograph each one with the VIN and odometer, then move it to higher ground. It\u2019s the one thing you can usually save.</p>
-  </div>`;
+    <p class="small muted">Before a storm, photograph each one with the VIN and odometer, then move it to higher ground. It\u2019s the one thing you can usually save.</p>`)}`;
 }
 
 function checklist(P, level){
@@ -1378,6 +1418,7 @@ function savePolicyAnswers(P, a, logLine){
   P.policyId = pol.id;
   if(a.flood==='nfip'||a.flood==='private') P.info.flood = a.flood; else if(a.flood==='no') P.info.flood = 'none';
   if(a.roofYear){ P.upgrades = (P.upgrades||[]).filter(u=>!/^Roof \(from policy\)/.test(u.n)); }
+  setTimeout(maybeAskReview, 0);
   return pol;
 }
 function buildManualPolicy(P, a){
@@ -1414,6 +1455,21 @@ function buildManualPolicy(P, a){
   return {id:uid(), manual:true, roofRCYears:a.roofRCYears||null, answers:a, carrier:a.carrier||'Your insurer', form:a.form||cfg.label+' policy', number:a.number||'Not entered', renewal:a.renewal||'',
     agent:a.agent||'Not entered', claimPhone:a.claimPhone||'Not entered', coverages, deductibles:d, inflationGuardPct:0,
     coinsurancePct:a.coins||null, waitHours:a.wait||null, ale:null, covered, notCovered, notes:''};
+}
+
+/* Asking for a rating: once, with the phone's own App Store / Google Play box, only after StormFile has been useful
+   (a policy saved, or 5 things logged), at least 3 days after setup, and never during a claim or practice. */
+const STORE_LIVE = false; // turn on when StormFile is live in the stores, so the "Rate StormFile" link in Settings has a page to open
+const STORE_URL = () => PLAT==='ios' ? 'https://apps.apple.com/app/id6840209207?action=write-review' : PLAT==='android' ? 'https://play.google.com/store/apps/details?id=com.coastlinecode.stormfile' : '';
+function maybeAskReview(){
+  try{
+    if(!NAT || !NAT.askReview || S.reviewAskedAt || S.practice || S.sample) return;
+    const P = cur(), items = S.properties.reduce((n,p)=>n + p.rooms.reduce((m,r)=>m + r.items.length, 0), 0);
+    if(!(polOf(P) || items >= 5) || claimStarted(P)) return;
+    if(!S.agreedAt || Date.now() - new Date(S.agreedAt).getTime() < 3*24*3600*1000) return;
+    S.reviewAskedAt = nowISO(); save();
+    setTimeout(()=>{ NAT.askReview().catch(()=>{}); }, 1500);
+  }catch(e){}
 }
 
 /* ---------- More than one policy per property ----------
@@ -2516,6 +2572,9 @@ function viewSettings(){
     <p class="small muted">${S.lang==='es'?'StormFile en inglés o en español. Las cartas y el paquete del reclamo se quedan en inglés porque van a su compañía de seguros.':'StormFile in English or Spanish. Letters and the claim packet stay in English because they go to your insurance company.'}</p>
   </div>
 
+  <div class="row" style="gap:10px;padding:0 4px"><span class="small">Something confusing, missing or broken? Tell us.</span><button class="small-btn" data-go="feedback" style="flex:none">Send feedback</button></div>
+  ${STORE_LIVE && STORE_URL() ? `<a class="src" style="padding:0 4px" href="${esc(STORE_URL())}" target="_blank" rel="noopener noreferrer">Rate StormFile on the ${PLAT==='ios'?'App Store':'Google Play Store'}</a>` : ''}
+
   ${sec('set-lock', 'Lock', `<span class="chip ${on?'ok':'warn'}">${on?(bio?'PIN + '+BIONAME():'PIN on'):'Off'}</span>`, `<div class="stack" id="lockCard">
     <p class="small">${on ? (bio ? `StormFile opens with ${BIONAME()}. If that doesn’t work, it asks for your PIN.` : 'StormFile asks for your PIN each time it opens, and after a minute away.') : 'Set a PIN so nobody else can open your policy, photos and claim on this phone. Then you can add ' + BIOS() + '.'}</p>
     <div class="grid2">
@@ -2571,7 +2630,7 @@ function viewSettings(){
 }
 
 /* ---------- Render + events ---------- */
-const VIEWS = {extraForm:viewExtraForm, decScan:viewDecScan, home:viewHome, policy:viewPolicy, inventory:viewInventory, storm:viewStorm, claim:viewClaim, feedback:viewFeedback, policyForm:viewPolicyForm, settings:viewSettings, resources:viewResources};
+const VIEWS = {setup:viewSetup, extraForm:viewExtraForm, decScan:viewDecScan, home:viewHome, policy:viewPolicy, inventory:viewInventory, storm:viewStorm, claim:viewClaim, feedback:viewFeedback, policyForm:viewPolicyForm, settings:viewSettings, resources:viewResources};
 let LIVE = null;
 /* Age check (phone app only): where the law requires it, Apple or Google confirms the person is 18 or older. */
 let AGE_GATE = null;
@@ -2611,7 +2670,11 @@ function render(){
   document.querySelector('nav.tabs').hidden = first; menuBtn.hidden = first; document.getElementById('fbBtn').parentElement.hidden = first;
   if(AGE_GATE){ document.querySelector('nav.tabs').hidden = true; menuBtn.hidden = true; document.getElementById('fbBtn').parentElement.hidden = true; view.innerHTML = viewAgeGate(); return; }
   if(first){ view.innerHTML = viewWelcome(); return; }
+  if(S.tab==='setup' && !S.setup) S.tab = 'home';
+  if(!VIEWS[S.tab]) S.tab = 'home';
   view.innerHTML = VIEWS[S.tab]();
+  // during setup, the policy screens show where the owner is and the way on to step 3
+  if(S.setup === 2 && ['policy','policyForm','decScan','extraForm'].includes(S.tab)) view.insertAdjacentHTML('afterbegin', `<div class="setupbar" role="status"><div class="stack" style="gap:2px;min-width:0"><strong>Setting up · step 2 of 3</strong><span class="small">${polOf(P)?'Policy saved. Add any other policies, or go on.':'Add your policy, or skip it for now.'}</span></div><button class="small-btn${polOf(P)?' primary':''}" data-act="setupNext">${polOf(P)?'Next: first photos':'Skip'}</button></div>`);
   if(S.practice) view.insertAdjacentHTML('afterbegin', `<div class="practicebar" role="status"><div class="stack" style="gap:2px;min-width:0"><strong>Practice mode</strong><span class="small">No real storm. Nothing is sent.</span></div><button class="small-btn" data-act="endPractice">End practice</button></div>`);
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current', b.dataset.tab===S.tab?'page':'false'));
   document.getElementById('tabRooms').textContent = TYPES[P.type].tab;
@@ -3243,6 +3306,7 @@ view.addEventListener('click', e=>{
     P.extras = P.extras.filter(e=>e.id!==x.id); (x.decDocs||[]).forEach(z=>delFile(z.id).catch(()=>{}));
     logEvt(P, `Removed ${EXTRA_KINDS[x.kind].name.toLowerCase()}${x.carrier?': '+x.carrier:''}`); syncFlood(P); save(); render(); return toast('Policy removed.'); }
   if(t.dataset.act==='extraCancel'){ EXTRA = null; return go('policy'); }
+  if(t.dataset.act==='itemPhotoDrop'){ delete S.itemPhoto; save(); render(); return toast('The photo stays in the room photos.'); }
   if(t.dataset.act==='decOpenExtra'){ DECSCAN = {stage:'start', extra:{kind:EXTRA && EXTRA.kind}}; return go('decScan'); }
   if(t.dataset.act==='decCancel'){ const ex = DECSCAN && DECSCAN.extra; DECSCAN = null; return go(ex && EXTRA ? 'extraForm' : 'policy'); }
   if(t.dataset.act==='decApply') return decApply();
@@ -3264,8 +3328,7 @@ view.addEventListener('click', e=>{
     const keepIds = new Set(); S.properties = []; S.policies = S.policies.filter(po=>keepIds.has(po.id));
     S.ownStarted = true; S.sample = false; S.openAdd = true; S.threat = 'none';
     const np = {upgrades:[], vehicles:[], id:uid(), type:'home', name:'My home', address:'Add your city', inPath:false, policyId:null, info:defaultInfo('home'), exterior:[], manual:{}, claim:blankClaim(), rooms:TYPES.home.rooms.map(n=>room(n))};
-    S.properties.push(np); S.current = np.id; S.tab = 'home'; S.renaming = true; save(); render(); window.scrollTo(0,0);
-    toast('Start with your home’s name and address.'); return;
+    S.properties.push(np); S.current = np.id; S.tab = 'setup'; S.setup = 1; S.renaming = false; save(); render(); window.scrollTo(0,0); return;
   }
   if(t.dataset.act==='saveName'){
     const n = document.getElementById('rnName').value.trim(), a = document.getElementById('rnAddr').value.trim(), ty = document.getElementById('rnType').value, stv = document.getElementById('rnState').value;
@@ -3276,9 +3339,12 @@ view.addEventListener('click', e=>{
     P.street = st; P.zip = z;
     if(n) P.name = n; P.state = stv; P.address = (a ? a.replace(/,\s*[A-Za-z]{2}\s*$/,'') + ', ' : '') + stv;
     if(ty !== P.type){ P.type = ty; P.info = defaultInfo(ty); P.rooms = TYPES[ty].rooms.map(x=>room(x)); P.policyId = null; }
+    if(S.setup === 1){ S.setup = 2; S.tab = 'setup'; save(); render(); window.scrollTo(0,0); const h = document.getElementById('setupHead'); if(h) h.focus({preventScroll:true}); return; }
     S.renaming = false; S.tab = P.policyId ? 'home' : 'policy'; save(); render(); window.scrollTo(0,0); return;
   }
   if(t.dataset.act==='rename'){ S.renaming = true; save(); return render(); }
+  if(t.dataset.act==='setupNext'){ S.setup = 3; S.tab = 'setup'; save(); render(); window.scrollTo(0,0); const h = document.getElementById('setupHead'); if(h) h.focus({preventScroll:true}); return; }
+  if(t.dataset.act==='setupDone'){ delete S.setup; delete S.setupRoom; S.tab = 'home'; save(); render(); window.scrollTo(0,0); return toast('You’re set up. Your next steps are below.'); }
   if(t.dataset.act==='install' && INSTALL_EVT){ const ev = INSTALL_EVT; INSTALL_EVT = null; ev.prompt(); ev.userChoice.finally(()=>render()); return; }
   if(t.dataset.act==='pinSave'){ const a = document.getElementById('pin1').value.trim(), b = document.getElementById('pin2').value.trim();
     if(!/^\d{4,8}$/.test(a)) return toast('Use 4 to 8 digits.'); if(a!==b) return toast('The two PINs don’t match.');
@@ -3406,6 +3472,12 @@ view.addEventListener('change', e=>{
   if(el.dataset.roofphoto){ const k = el.dataset.roofphoto, shot = ROOF_SHOTS.find(x=>x[0]===k); if(!shot) return;
     P.roofBase = P.roofBase || {}; const r = P.roofBase[YEAR] || (P.roofBase[YEAR] = {at: nowISO(), shots:{}}); r.shots[k] = r.shots[k] || [];
     addPhotos(P, el.files, r.shots[k], `roof check-up ${YEAR}: ${shot[1].toLowerCase()}`, el.dataset.source); return; }
+  if(el.id==='setupRoom'){ S.setupRoom = el.value; save(); return render(); }
+  if(el.dataset.itemphoto){ const r = P.rooms.find(x=>x.id===el.dataset.itemphoto); if(!r || !el.files.length) return;
+    r.photoData = (r.photoData||[]).map(photoObj);
+    addPhotos(P, [el.files[0]], r.photoData, r.name + ' (item photo)', 'camera').then(added=>{ const o = added && added[0]; if(!o) return;
+      S.itemPhoto = {rid:r.id, id:o.id, src:o.src, fp:o.fp}; r.open = true; save(); render();
+      const n = document.getElementById('n-' + r.id); if(n){ n.scrollIntoView({block:'center'}); n.focus(); } }); return; }
   if(el.dataset.roomphoto){
     const r=P.rooms.find(x=>x.id===el.dataset.roomphoto);
     r.photoData = (r.photoData||[]).map(photoObj);
@@ -3460,8 +3532,9 @@ view.addEventListener('submit', e=>{
     if(!n) return toast('Enter what the item is.');
     if(!(v>0) && !(tv>0)) return toast('Enter what you paid, or what a new one costs today.');
     const it = {n, v: v>0 ? v : 0, y:Math.min(YEAR,Math.max(1950,y)), r:'', addedAt:nowISO()};
+    if(S.itemPhoto && S.itemPhoto.rid===r.id){ it.ph = {id:S.itemPhoto.id||'', src:S.itemPhoto.src, fp:S.itemPhoto.fp||''}; delete S.itemPhoto; }
     if(tv>0) Object.assign(it, {t:tv, tAt:nowISO(), tSrc: f.dataset.tsrc==='guide' && !tu ? 'guide' : 'owner'}, tu ? {tu} : {});
-    r.items.push(it); logEvt(P, `Added ${n} (${v>0?fmt(v)+', ':''}bought ${it.y}${tv>0?', new price '+fmt(tv):''}) to ${r.name}`); S.sample=false; save(); render(); toast('Added '+n);
+    r.items.push(it); logEvt(P, `Added ${n} (${v>0?fmt(v)+', ':''}bought ${it.y}${tv>0?', new price '+fmt(tv):''}) to ${r.name}`); S.sample=false; save(); render(); toast('Added '+n); maybeAskReview();
   } else if(f.dataset.setprice){
     const [rid, i] = f.dataset.setprice.split(':'), r = P.rooms.find(x=>x.id===rid), it = r && r.items[+i]; if(!it) return;
     const tv = parseFloat(f.t.value), tu = okLink(f.tu.value);

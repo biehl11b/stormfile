@@ -25,6 +25,8 @@ def start_own(pg, name='Test house', state='MS'):
     pg.wait_for_timeout(300)
     if pg.is_visible('#rnName'):
         pg.fill('#rnName', name); pg.select_option('#rnState', state); pg.click('[data-act=saveName]'); pg.wait_for_timeout(300)
+        # the first-time setup steps: skip the rest, straight to the home screen
+        pg.evaluate("()=>{ const x=document.createElement('button'); x.dataset.act='setupDone'; document.getElementById('view').appendChild(x); x.click(); }"); pg.wait_for_timeout(200)
 
 _FX = None
 def fixtures():

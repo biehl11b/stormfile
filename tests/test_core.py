@@ -21,7 +21,7 @@ with sync_playwright() as p:
     out['state_required'] = pg.is_visible('#rnName')
     pg.select_option('#rnState', 'MS'); pg.click('[data-act=saveName]'); pg.wait_for_timeout(300)
     # policy by hand, real-looking numbers
-    pg.click('text=Enter it by hand'); pg.evaluate("()=>document.querySelectorAll('#policyForm details').forEach(d=>d.open=true)")
+    pg.click('text=Type in the numbers instead'); pg.evaluate("()=>document.querySelectorAll('#policyForm details').forEach(d=>d.open=true)")
     for k, v in {'#pf-carrier': 'Orchid', '#pf-number': 'X1', '#pf-renewal': '2027-07-30', '#pf-lim-A': '635000', '#pf-lim-C': '127000', '#pf-lim-D': '63500', '#pf-allPerils': '5000', '#pf-windAmt': '5'}.items():
         pg.fill(k, v)
     pg.select_option('#pf-flood', 'no'); pg.click('#policyForm button[type=submit]'); pg.wait_for_timeout(300)

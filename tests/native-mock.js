@@ -19,6 +19,7 @@ window.__calls = [];
         return Promise.resolve(g.status === 'SHARED' ? {status:'SHARED', ageRange:{lowerBound:g.lower, upperBound:g.upper}} : {status:g.status}); }
     },
     /* Declarations page reader: tests set window.__ocr = function(args){ return {text, lines} } */
+    InAppReview: {requestReview: function(){ window.__calls.push(['InAppReview','requestReview']); return Promise.resolve(); }},
     TextReader: {read: function(a){ window.__calls.push(['TextReader','read',{bytes:(a && a.data || '').length}]); return window.__ocr ? Promise.resolve(window.__ocr(a)) : Promise.reject(new Error('not available')); }},
     TextZoom: {getPreferred: rec('TextZoom','getPreferred', {value:1.6}), set: rec('TextZoom','set', {})}
   };

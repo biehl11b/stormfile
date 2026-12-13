@@ -60,8 +60,8 @@ jobs:
           ext = False
           for g in groups:
               name, internal = g['attributes']['name'], g['attributes'].get('isInternalGroup')
-              r = call('POST', f'/betaGroups/{g["id"]}/relationships/builds', json={'data': [{'type': 'builds', 'id': bid}]})
-              print(('internal' if internal else 'external'), 'group', repr(name), '->', 'added' if r.status_code in (200, 204) else 'not added (' + str(r.status_code) + ')')
+              r = requests.post(API + f'/betaGroups/{g["id"]}/relationships/builds', headers={'Authorization': 'Bearer ' + tok(), 'Content-Type': 'application/json'}, json={'data': [{'type': 'builds', 'id': bid}]}, timeout=60)
+              print(('internal' if internal else 'external'), 'group', repr(name), '->', 'added' if r.status_code in (200, 204) else 'gets every build automatically' if (internal and r.status_code == 422) else 'not added (' + str(r.status_code) + ')')
               if not internal: ext = True
           if ext:
               r = call('POST', '/betaAppReviewSubmissions', json={'data': {'type': 'betaAppReviewSubmissions', 'relationships': {'build': {'data': {'type': 'builds', 'id': bid}}}}})

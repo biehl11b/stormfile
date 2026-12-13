@@ -28,6 +28,7 @@ with sync_playwright() as p:
     st = lambda: pg.evaluate("()=>JSON.parse(localStorage.getItem('stormfile_v4'))")
     pg.click('nav.tabs button[data-tab=inventory]'); pg.wait_for_timeout(300)
     v = pg.text_content('#view')
+    pg.evaluate("()=>{ const d=document.getElementById('sec-roof'); if(d && !d.open) d.querySelector('summary').click(); }"); pg.wait_for_timeout(200)
     out['roof_card'] = pg.is_visible('#sec-roof') and 'Roof check-up 2026' in v and 'Not started' in v and 'Stay off the roof' in v and v.count('To do') >= 8
 
     # 1. a roof photo: saved with a fingerprint of the full-size photo

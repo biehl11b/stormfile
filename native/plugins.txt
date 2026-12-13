@@ -12,3 +12,4 @@
 @ebarooni/capacitor-calendar@8.10.0
 @capacitor/assets@4.0.0
 @capawesome/capacitor-age-signals@0.5.1
+@capacitor-community/in-app-review@8.0.0

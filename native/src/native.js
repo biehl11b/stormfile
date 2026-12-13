@@ -25,6 +25,9 @@
     /* Declarations page reader: the phone reads the words on a photo (Apple Vision / Google ML Kit, offline, nothing uploaded).
        Returns {text, lines:[{text, x, y, w, h}]} with places on the page from 0 to 1. */
     readText: function(b64){ var TR = P('TextReader'); return TR.read({data:b64}); },
+    /* The App Store / Google Play "rate this app" box. The phone decides whether it actually shows (Apple shows it at
+       most 3 times a year and never in TestFlight). */
+    askReview: function(){ var R = P('InAppReview'); return R ? R.requestReview() : Promise.resolve(); },
     bioSupported: async function(){ try{ var r = await BIO.isAvailable(); return !!(r && r.isAvailable); }catch(e){ return false; } },
     bioVerify: function(reason){ return BIO.verifyIdentity({reason:reason, title:'StormFile'}); },
     /* Calendar: one reminder opens the phone's own "new event" screen. Several (renewal, storm seasons) are added together
