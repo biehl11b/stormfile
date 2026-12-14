@@ -1,6 +1,6 @@
 """Makes the App Store and Google Play screenshots from the store version of StormFile with its sample data:
 a headline on the StormFile blue, and the real app screen in a phone frame below it.
-iPhone: 1290x2796 (6.7-inch). Android: 1080x1920. Run from the repo: python3 native/scripts/store-screenshots.py
+iPhone: 1290x2796 (6.7-inch) and 1206x2622 (6.3-inch, the size App Store Connect asks for in 2026). Android: 1080x1920. Run from the repo: python3 native/scripts/store-screenshots.py
 Copyright (c) 2026 Coastline Code LLC."""
 import os, sys, shutil, subprocess, threading, http.server, functools, base64
 from playwright.sync_api import sync_playwright
@@ -17,7 +17,10 @@ SHOTS = [  # file, tab, headline (white), headline (gold), what to do before the
     ('6-help', 'resources', 'Help in your state,', 'one tap away', None),
 ]
 SIZES = {'ios': dict(W=1290, H=2796, cssW=390, dsf=2.4, top=530, head=96, frame=965),
+         'ios63': dict(W=1206, H=2622, cssW=390, dsf=2.3, top=496, head=90, frame=902),
          'android': dict(W=1080, H=1920, cssW=360, dsf=2.2, top=420, head=72, frame=812)}
+
+DIRS = {'ios': 'iphone', 'ios63': 'iphone-6.3', 'android': 'android'}
 
 # the store version of the app, with a stand-in for the phone's features
 stub = os.path.join(NATIVE, 'node_modules/@capacitor/core/dist'); made = not os.path.exists(stub); os.makedirs(stub, exist_ok=True)
@@ -45,12 +48,12 @@ with sync_playwright() as p:
     for plat, z in SIZES.items():
         inner = z['frame'] - 20; dsf = inner / z['cssW']; cssH = int((z['H'] - z['top'] - 10) / dsf) + 2
         ctx = b.new_context(viewport={'width': z['cssW'], 'height': cssH}, device_scale_factor=dsf, is_mobile=True, has_touch=True, locale='en-US')
-        ctx.add_init_script(f"window.__plat='{plat}'")
+        ctx.add_init_script(f"window.__plat='{'ios' if plat.startswith('ios') else plat}'")
         pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.goto(BASE, wait_until='networkidle'); pg.wait_for_timeout(600)
         pg.click('[data-act=agree]'); pg.wait_for_timeout(500)
         pg.evaluate("()=>{ const b=document.querySelector('[data-act=hideWelcome]'); if(b) b.click(); }"); pg.wait_for_timeout(200)
-        os.makedirs(os.path.join(OUT, 'iphone' if plat == 'ios' else 'android'), exist_ok=True)
+        os.makedirs(os.path.join(OUT, DIRS[plat]), exist_ok=True)
         for name, tab, a, bline, prep in SHOTS:
             pg.evaluate("t=>{ const n=document.querySelector('nav.tabs button[data-tab='+t+']'); if(n) n.click(); else { const x=document.createElement('button'); x.dataset.go=t; document.getElementById('view').appendChild(x); x.click(); } window.scrollTo(0,0); }", tab)
             pg.wait_for_timeout(700)
@@ -61,7 +64,7 @@ with sync_playwright() as p:
             open(os.path.join(WWW, '_compose.html'), 'w').write(html)
             c2 = b.new_context(viewport={'width': z['W'], 'height': z['H']}, device_scale_factor=1); q = c2.new_page()
             q.goto(BASE + '_compose.html', wait_until='networkidle'); q.wait_for_timeout(300)
-            dest = os.path.join(OUT, 'iphone' if plat == 'ios' else 'android', name + '.png')
+            dest = os.path.join(OUT, DIRS[plat], name + '.png')
             q.screenshot(path=dest); c2.close(); print('saved', os.path.relpath(dest, ROOT))
         if errs: print('page errors:', errs)
         ctx.close()
