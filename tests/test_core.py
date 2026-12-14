@@ -28,7 +28,7 @@ with sync_playwright() as p:
     v = pg.text_content('#view')
     out['wind_deductible'] = '31,750' in v
     out['flood_gap'] = 'Flood or storm surge' in v
-    out['agent_banner'] = 'Confirm anything important with your agent' in v
+    out['agent_banner'] = 'confirm it with your agent or insurance company' in v
     with pg.expect_download() as dl:
         pg.click('[data-act=calRenewal]')
     ics = open(dl.value.path()).read()

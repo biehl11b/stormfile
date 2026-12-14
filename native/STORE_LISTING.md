@@ -37,62 +37,59 @@ hurricane,insurance,home inventory,claim,flood,deductible,storm,homeowners,adjus
 
 Mentions only iPhone features. Apple rejects listings that mention other phones or stores (guideline 2.3.10).
 
-StormFile gets your home, rental or business ready for an insurance claim before the storm, and keeps the claim organized after it.
+StormFile gets your homes, rentals and businesses ready for an insurance claim before the storm, and keeps the claim organized after it.
 
 Everything stays on your iPhone. No account, no sign-up, no ads and no tracking.
 
-KNOW WHAT YOU'RE COVERED FOR
-• Enter your declarations page once and see each coverage explained in plain English
-• Your hurricane or wind deductible worked out in dollars, not just a percentage
+UNDERSTAND YOUR COVERAGE
+• Take a photo of your declarations page or choose the PDF. StormFile reads it on your phone, and you check every number before it's saved
+• See what your policies likely cover if a hurricane, flood, falling tree, hail, tornado, fire, ice storm, earthquake, sewer backup or break-in hits, what your deductible would be, and which company to call
+• Add a separate wind and hail, flood, earthquake or fire policy next to your main policy
 • A building-cost check that adds recent inflation, so you can spot a gap before a storm does
-• Flood and storm surge gaps called out (most homeowners policies don't cover flood)
 • Roof terms checked: used-value roofs, payment schedules by roof age and cosmetic damage exclusions
 • Renewal reminders in your calendar 45 days ahead, so there's time to shop or adjust
 
 DOCUMENT EVERYTHING BEFORE THE STORM
 • Room-by-room photos with the date taken, and where taken if you allow location
-• Items with what you paid and the year you bought them
-• Receipts and home upgrades (roof, windows, HVAC) attached to each item
+• Items with what you paid and the year you bought them, starting with a photo if you like, plus a rough new-price guide and a price search on the site you choose
+• Receipts and home upgrades (roof, windows, HVAC)
 • Vehicles, campers and outbuildings
-• A yearly roof check-up: the same 8 roof views every year before storm season, with a calendar reminder, to help show storm damage is new
-• A fingerprint for every photo (a SHA-256 code), so you can show a photo wasn't changed after it was saved
+• A yearly roof check-up: the same 8 roof views each year, to help show storm damage is new
+• A fingerprint for every photo, to show it wasn't changed after it was saved
 • Lock your before-storm record when you file, so anything added later is clearly marked
 
 STORM AND FIRE SEASONS FOR YOUR STATE
-• Hurricane, wildfire, grass fire, tornado and winter storm seasons for all 50 states and DC
+• Hurricane, wildfire, tornado and winter storm seasons for all 50 states and DC
 • A get-ready checklist for each season
-• Yearly reminders added to your iPhone's Calendar 3 weeks before each season starts
+• Yearly calendar reminders 3 weeks before each season
 
 ORGANIZE THE CLAIM
 • Claim number, adjuster, and a dated log of every call and email
-• Claim deadlines worked out for you: the time limits Texas, Florida, Louisiana and Alabama set for insurers, plus the flood insurance proof-of-loss deadline, added to your calendar
+• Claim deadlines for Texas, Florida, Louisiana and Alabama insurers, plus the flood proof-of-loss deadline, in your calendar
 • Evacuation and living-expense receipts (ALE) with running totals
-• Ready-to-send letters: follow-up, request for the estimate, status, living expenses, supplement, policy request, and a complaint to your state insurance department built from your call log
-• One claim packet PDF with your policy summary, photos, contents list, receipts and call log, made on your phone and ready to send to your adjuster with a note already written
+• Ready-to-send letters, from a follow-up to a complaint to your state insurance department
+• One claim packet PDF with your policies, photos, contents list, receipts and call log, ready to send to your adjuster
 
 HELP IN YOUR STATE
 • Your state insurance department with tap-to-call and its complaint page, for when a claim stalls
 • Your state emergency management agency, FEMA, SBA disaster loans and flood insurance (NFIP) contacts
 • Gulf Coast wind pools and fortified-roof grant programs where they exist
 
-MORE THAN ONE PLACE
-• Homes, rentals and businesses in one app, each with its own policy or sharing one
-
 SHARE WITH YOUR HOUSEHOLD
 • Give a spouse or co-owner their own copy, phone to phone, unlocked with a QR code. No account and nothing uploaded
 
 PRIVATE BY DESIGN
 • Lock with a PIN and Face ID or Touch ID
-• Locked backups you control (encrypted with your passphrase): save one to iCloud Drive, or use it to move to a new iPhone
+• Encrypted backups you control, to iCloud Drive or a new iPhone
 
 EN ESPAÑOL Y ACCESIBLE
 • The whole app in English or Spanish (letters and the claim packet stay in English for your insurer)
-• Works with VoiceOver, follows your iPhone's text size (Larger Text), and respects Reduce Motion
+• Works with VoiceOver, Larger Text and Reduce Motion
 
 NOT A GOVERNMENT APP
-StormFile isn't made by, connected to or approved by any government agency. Government contacts and rules in the app come from official sources, each linked in the app: state insurance departments and emergency management agencies (their official .gov websites), FEMA (fema.gov, disasterassistance.gov, ready.gov), SBA disaster loans (sba.gov), the National Flood Insurance Program (floodsmart.gov), the National Hurricane Center (hurricanes.gov), and state laws on claim deadlines (official state legislature websites).
+StormFile isn't made by, connected to or approved by any government agency or insurance company. Government contacts and rules in the app come from official sources (state insurance departments and emergency agencies, FEMA, SBA, the National Flood Insurance Program, the National Hurricane Center and state laws), each linked in the app.
 
-StormFile organizes your records and explains your policy in plain English. It doesn't sell insurance, give insurance or legal advice, or decide what your policy covers. Confirm coverage with your agent or insurance company. Always follow official weather alerts and evacuation orders.
+StormFile organizes your records and explains your policies in plain English. Its coverage answers are general information based on what you enter and how policies usually work. It doesn't sell insurance, give insurance or legal advice, or decide what your policy covers: your full policy and your insurance company do. Confirm coverage with your agent or insurance company. Always follow official weather alerts and evacuation orders.
 
 Made in Pass Christian, Mississippi, by Coastline Code LLC, a veteran-owned company.
 
@@ -100,62 +97,59 @@ Made in Pass Christian, Mississippi, by Coastline Code LLC, a veteran-owned comp
 
 Mentions only Android features.
 
-StormFile gets your home, rental or business ready for an insurance claim before the storm, and keeps the claim organized after it.
+StormFile gets your homes, rentals and businesses ready for an insurance claim before the storm, and keeps the claim organized after it.
 
 Everything stays on your phone. No account, no sign-up, no ads and no tracking.
 
-KNOW WHAT YOU'RE COVERED FOR
-• Enter your declarations page once and see each coverage explained in plain English
-• Your hurricane or wind deductible worked out in dollars, not just a percentage
+UNDERSTAND YOUR COVERAGE
+• Take a photo of your declarations page or choose the PDF. StormFile reads it on your phone, and you check every number before it's saved
+• See what your policies likely cover if a hurricane, flood, falling tree, hail, tornado, fire, ice storm, earthquake, sewer backup or break-in hits, what your deductible would be, and which company to call
+• Add a separate wind and hail, flood, earthquake or fire policy next to your main policy
 • A building-cost check that adds recent inflation, so you can spot a gap before a storm does
-• Flood and storm surge gaps called out (most homeowners policies don't cover flood)
 • Roof terms checked: used-value roofs, payment schedules by roof age and cosmetic damage exclusions
 • Renewal reminders in your calendar 45 days ahead, so there's time to shop or adjust
 
 DOCUMENT EVERYTHING BEFORE THE STORM
 • Room-by-room photos with the date taken, and where taken if you allow location
-• Items with what you paid and the year you bought them
-• Receipts and home upgrades (roof, windows, HVAC) attached to each item
+• Items with what you paid and the year you bought them, starting with a photo if you like, plus a rough new-price guide and a price search on the site you choose
+• Receipts and home upgrades (roof, windows, HVAC)
 • Vehicles, campers and outbuildings
-• A yearly roof check-up: the same 8 roof views every year before storm season, with a calendar reminder, to help show storm damage is new
-• A fingerprint for every photo (a SHA-256 code), so you can show a photo wasn't changed after it was saved
+• A yearly roof check-up: the same 8 roof views each year, to help show storm damage is new
+• A fingerprint for every photo, to show it wasn't changed after it was saved
 • Lock your before-storm record when you file, so anything added later is clearly marked
 
 STORM AND FIRE SEASONS FOR YOUR STATE
-• Hurricane, wildfire, grass fire, tornado and winter storm seasons for all 50 states and DC
+• Hurricane, wildfire, tornado and winter storm seasons for all 50 states and DC
 • A get-ready checklist for each season
 • Yearly reminders added to your phone's calendar 3 weeks before each season starts
 
 ORGANIZE THE CLAIM
 • Claim number, adjuster, and a dated log of every call and email
-• Claim deadlines worked out for you: the time limits Texas, Florida, Louisiana and Alabama set for insurers, plus the flood insurance proof-of-loss deadline, added to your calendar
+• Claim deadlines for Texas, Florida, Louisiana and Alabama insurers, plus the flood proof-of-loss deadline, in your calendar
 • Evacuation and living-expense receipts (ALE) with running totals
-• Ready-to-send letters: follow-up, request for the estimate, status, living expenses, supplement, policy request, and a complaint to your state insurance department built from your call log
-• One claim packet PDF with your policy summary, photos, contents list, receipts and call log, made on your phone and ready to send to your adjuster with a note already written
+• Ready-to-send letters, from a follow-up to a complaint to your state insurance department
+• One claim packet PDF with your policies, photos, contents list, receipts and call log, ready to send to your adjuster
 
 HELP IN YOUR STATE
 • Your state insurance department with tap-to-call and its complaint page, for when a claim stalls
 • Your state emergency management agency, FEMA, SBA disaster loans and flood insurance (NFIP) contacts
 • Gulf Coast wind pools and fortified-roof grant programs where they exist
 
-MORE THAN ONE PLACE
-• Homes, rentals and businesses in one app, each with its own policy or sharing one
-
 SHARE WITH YOUR HOUSEHOLD
 • Give a spouse or co-owner their own copy, phone to phone, unlocked with a QR code. No account and nothing uploaded
 
 PRIVATE BY DESIGN
 • Lock with a PIN and your fingerprint or face unlock
-• Locked backups you control (encrypted with your passphrase): save one to Google Drive, or use it to move to a new phone
+• Encrypted backups you control, to Google Drive or a new phone
 
 EN ESPAÑOL Y ACCESIBLE
 • The whole app in English or Spanish (letters and the claim packet stay in English for your insurer)
-• Works with TalkBack, follows your phone's font size, and respects Remove animations
+• Works with TalkBack, your font size and Remove animations
 
 NOT A GOVERNMENT APP
-StormFile isn't made by, connected to or approved by any government agency. Government contacts and rules in the app come from official sources, each linked in the app: state insurance departments and emergency management agencies (their official .gov websites), FEMA (fema.gov, disasterassistance.gov, ready.gov), SBA disaster loans (sba.gov), the National Flood Insurance Program (floodsmart.gov), the National Hurricane Center (hurricanes.gov), and state laws on claim deadlines (official state legislature websites).
+StormFile isn't made by, connected to or approved by any government agency or insurance company. Government contacts and rules in the app come from official sources (state insurance departments and emergency agencies, FEMA, SBA, the National Flood Insurance Program, the National Hurricane Center and state laws), each linked in the app.
 
-StormFile organizes your records and explains your policy in plain English. It doesn't sell insurance, give insurance or legal advice, or decide what your policy covers. Confirm coverage with your agent or insurance company. Always follow official weather alerts and evacuation orders.
+StormFile organizes your records and explains your policies in plain English. Its coverage answers are general information based on what you enter and how policies usually work. It doesn't sell insurance, give insurance or legal advice, or decide what your policy covers: your full policy and your insurance company do. Confirm coverage with your agent or insurance company. Always follow official weather alerts and evacuation orders.
 
 Made in Pass Christian, Mississippi, by Coastline Code LLC, a veteran-owned company.
 

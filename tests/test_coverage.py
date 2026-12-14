@@ -38,12 +38,13 @@ with sync_playwright() as p:
     start_own(pg, 'Coast house', 'MS')
     # 1. Mississippi, wind left out of the main policy
     enter_policy(pg, 'excluded')
+    out['notice'] = 'General information, not a coverage decision' in pg.text_content('#view') and 'File the claim with' in pg.text_content('#view') and 'Your deductible' in pg.text_content('#view') and 'Who pays' not in pg.text_content('#view')
     order = pg.evaluate("()=>[...document.querySelectorAll('#view > .stack .covev')].map(e=>e.dataset.ev)")
     out['ms_order'] = order[:3] == ['hurricane', 'flood', 'tree'] and 'tornado' in order
     h = card(pg, 'hurricane')
-    out['wind_not_covered'] = 'Not covered' in h and 'leaves out wind' in h and pg.locator('.covev[data-ev=hurricane] [data-addextra=wind]').count() == 1
-    out['summary_says_no_wind'] = 'Hurricane wind isn’t covered' in pg.text_content('.covsum')
-    out['flood_not_covered'] = 'Not covered' in card(pg, 'flood') and '30 days' in card(pg, 'flood')
+    out['wind_not_covered'] = 'Likely not covered' in h and 'leaves out wind' in h and pg.locator('.covev[data-ev=hurricane] [data-addextra=wind]').count() == 1
+    out['summary_says_no_wind'] = 'No wind coverage found' in pg.text_content('.covsum')
+    out['flood_not_covered'] = 'Likely not covered' in card(pg, 'flood') and '30 days' in card(pg, 'flood')
     # add the wind policy from the hurricane card: 2% of $380,000
     pg.click('.covev[data-ev=hurricane] [data-addextra=wind]'); pg.wait_for_timeout(200)
     out['form_kind_from_card'] = 'Add wind and hail policy' in pg.text_content('#exHead')
@@ -51,7 +52,7 @@ with sync_playwright() as p:
     pg.fill('#ex-building', '380000'); pg.select_option('#ex-dedType', 'pct'); pg.fill('#ex-dedAmt', '2')
     pg.click('#extraForm button[type=submit]'); pg.wait_for_timeout(400)
     h = card(pg, 'hurricane')
-    out['wind_covered_by_pool'] = 'Covered' in h and 'Mississippi Windstorm Underwriting Association' in h and '$7,600' in h and '800-555-0102' in h
+    out['wind_covered_by_pool'] = 'Likely covered' in h and 'Mississippi Windstorm Underwriting Association' in h and '$7,600' in h and '800-555-0102' in h
     out['summary_hurricane_ded'] = '$7,600' in pg.text_content('.covsum')
     out['hail_by_pool'] = 'Mississippi Windstorm' in card(pg, 'hail') and 'Mississippi Windstorm' in card(pg, 'tornado')
     out['pool_listed'] = 'Wind and hail policy' in pg.text_content('#polList') and 'W-77' in pg.text_content('#polList')
@@ -74,7 +75,7 @@ with sync_playwright() as p:
     still = len(st(pg)['properties'][0]['extras']) == 2 and 'Tap again' in pg.text_content(f'[data-delextra="{flood_id}"]')
     pg.click(f'[data-delextra="{flood_id}"]'); pg.wait_for_timeout(300)
     s = st(pg)
-    out['remove_two_taps'] = still and len(s['properties'][0]['extras']) == 1 and s['properties'][0]['info']['flood'] == 'none' and 'Not covered' in card(pg, 'flood')
+    out['remove_two_taps'] = still and len(s['properties'][0]['extras']) == 1 and s['properties'][0]['info']['flood'] == 'none' and 'Likely not covered' in card(pg, 'flood')
     # edit the wind policy: change the deductible to 3%
     wid = s['properties'][0]['extras'][0]['id']
     pg.click(f'[data-editextra="{wid}"]'); pg.wait_for_timeout(200)
@@ -96,10 +97,10 @@ with sync_playwright() as p:
     enter_policy(pg, 1)
     order = pg.evaluate("()=>[...document.querySelectorAll('#view > .stack .covev')].map(e=>e.dataset.ev)")
     out['ca_order'] = 'fire' in order[:2] and 'quake' in order and 'hurricane' not in order and 'Most likely in California' in pg.text_content('#view')
-    out['quake_not_covered'] = 'Not covered' in card(pg, 'quake')
+    out['quake_not_covered'] = 'Likely not covered' in card(pg, 'quake')
     add_extra(pg, 'quake', carrier='California Earthquake Authority', building=400000, dedAmt=15)
     q = card(pg, 'quake')
-    out['quake_covered'] = 'Covered' in q and 'California Earthquake Authority' in q and '$60,000' in q
+    out['quake_covered'] = 'Likely covered' in q and 'California Earthquake Authority' in q and '$60,000' in q
     add_extra(pg, 'fire', carrier='California FAIR Plan', dedType='flat', dedAmt=1000)
     out['fire_by_fair_plan'] = 'California FAIR Plan' in card(pg, 'fire') and '$1,000' in card(pg, 'fire')
     out['errors_ca'] = errs2

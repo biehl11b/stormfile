@@ -763,20 +763,23 @@ function viewPolicy(){
   const top = ord.first.map(k=>byK[k]).filter(Boolean), rest = ev.filter(e=>!ord.first.includes(e.k));
   const hurr = ord.first.includes('hurricane'), w = byK.hurricane;
   const sumLines = [
-    c.building ? `Up to <strong class="num">${fmt(c.building)}</strong> to rebuild the ${P.type==='business'?'building':P.type==='rental'?'rental':'house'}` : '',
-    c.contents ? `Up to <strong class="num">${fmt(c.contents)}</strong> for ${P.type==='business'?'equipment and stock':'your belongings'}` : '',
-    hurr && w && w.status!=='no' && w.pay > 0 ? `In a hurricane, you pay the first <strong class="num">${fmt(w.pay)}</strong>`
-      : hurr && w && w.status==='no' ? `<span style="color:var(--red)">Hurricane wind isn’t covered by the policies listed</span>`
-      : (byK.theft && byK.theft.pay > 0 ? `For most other damage, you pay the first <strong class="num">${fmt(byK.theft.pay)}</strong>` : '')].filter(Boolean);
+    c.building ? `Coverage for the ${P.type==='business'?'building':P.type==='rental'?'rental':'house'}: up to <strong class="num">${fmt(c.building)}</strong>` : '',
+    c.contents ? `Coverage for ${P.type==='business'?'equipment and stock':'your belongings'}: up to <strong class="num">${fmt(c.contents)}</strong>` : '',
+    hurr && w && w.status!=='no' && w.pay > 0 ? `Hurricane deductible: <strong class="num">${fmt(w.pay)}</strong>`
+      : hurr && w && w.status==='no' ? `<span style="color:var(--red)">No wind coverage found in the policies listed</span>`
+      : (byK.theft && byK.theft.pay > 0 ? `Regular deductible: <strong class="num">${fmt(byK.theft.pay)}</strong>` : '')].filter(Boolean);
   const pols = [{main:true}].concat(extrasOf(P));
   return `
   <section class="stack">
     <p class="label">${esc(P.name)} · ${esc(p.carrier)}</p>
     <h1>What’s covered</h1>
-    <p class="small muted">StormFile explains your policies. It doesn’t decide coverage. Confirm anything important with your agent or insurance company.</p>
   </section>
+  <div class="alert info covnotice" style="background:var(--surface)">
+    <strong>General information, not a coverage decision</strong>
+    <p class="small">These answers come from the numbers you entered or StormFile read from your page, plus how policies like yours usually work. Your full policy (its forms, endorsements and exclusions), your state’s rules and your insurance company decide what’s actually covered. Before you count on an answer, confirm it with your agent or insurance company.</p>
+  </div>
   ${sumLines.length?`<div class="card covsum"><h2>In short</h2><ul class="covlines">${sumLines.map(x=>`<li>${x}</li>`).join('')}</ul>
-    ${p.manual?`<p class="small muted">Built from what you entered or what StormFile read from your page.</p>`:''}</div>`:''}
+</div>`:''}
 
   <div class="stack" style="gap:10px">
     <h2 style="margin:6px 0 0">${ord.st ? `Most likely in ${esc((STATES.find(x=>x[0]===ord.st)||[])[1]||ord.st)}` : 'If this happens'}</h2>
@@ -1566,7 +1569,7 @@ function whoToCall(P){
   const line = (what, name, ph, num) => `<li><strong>${esc(what)}:</strong> ${esc(name)}${num?` <span class="muted">(policy ${esc(num)})</span>`:''}${ph && !/^not /i.test(ph)?` · ${telLink(ph)}`:''}</li>`;
   const forK = {wind:'Wind and hail damage', flood:'Water that rose from the ground or storm surge', quake:'Earthquake damage', fire:'Fire and smoke damage', other:'Covered by your other policy'};
   return `<div class="card"><h2>Which company to call</h2>
-    <p class="small">You have more than one policy. Report each kind of damage to the company that covers it. After a hurricane that’s often two claims: wind and flood.</p>
+    <p class="small">You have more than one policy. Report each kind of damage to the company that covers it. After a hurricane that’s often two claims: wind and flood. If you’re not sure which policy covers some damage, report it to each company and let them decide.</p>
     <ul class="small" style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:6px">
       ${xs.map(x=>line(forK[x.kind], extraName(x), x.claimPhone, x.number)).join('')}
       ${line(xs.some(x=>x.kind==='wind') ? 'Everything else' : 'Everything else, including wind', p.carrier, p.claimPhone, /^not /i.test(p.number||'')?'':p.number)}
@@ -1576,7 +1579,8 @@ function whoToCall(P){
    Plain answers for each kind of damage: covered or not, which policy pays and what the owner pays first. General
    rules for common policies, worded as "usually", with the owner told to confirm anything that matters. */
 const QUAKE_ST = ['CA','OR','WA','AK','NV','UT','HI','ID','MT'];
-const COV_STATUS = {yes:['ok','Covered'], usually:['ok','Usually covered'], part:['warn','Partly covered'], no:['bad','Not covered'], check:['info','Check your policy']};
+/* Labels say what's likely, not a decision: the full policy and the insurance company decide. */
+const COV_STATUS = {yes:['ok','Likely covered'], usually:['ok','Usually covered'], part:['warn','Partly covered'], no:['bad','Likely not covered'], check:['info','Check your policy']};
 function coverageEvents(P){
   const pol = polOf(P); if(!pol) return [];
   const cfg = TYPES[P.type], a = answersOf(pol), c = calc(P), building = c.building, money = fmt;
@@ -1669,8 +1673,8 @@ function covCard(e){
     <div class="row" style="align-items:flex-start;gap:8px"><h3 style="margin:0">${esc(e.title)}</h3><span class="chip ${tn}" style="flex:none">${tl}</span></div>
     <p class="small muted" style="margin:0">${esc(e.what)}</p>
     ${e.line?`<p class="small" style="margin:0">${esc(e.line)}</p>`:''}
-    ${e.who && e.status!=='no' ? `<p class="small" style="margin:0"><span class="muted">Who pays:</span> <strong>${esc(e.who)}</strong>${e.phone && !/^not /i.test(e.phone) ? ` · <a href="tel:${esc(String(e.phone).replace(/[^0-9+]/g,''))}">${esc(e.phone)}</a>` : ''}</p>` : ''}
-    ${e.status!=='no' && e.status!=='check' && e.pay != null ? `<div class="kv"><span class="k">You pay first${e.payNote?`<br><span class="small muted">${esc(e.payNote)}</span>`:''}</span><span class="v">${e.pay>0?fmt(e.pay):'Not entered'}</span></div>` : ''}
+    ${e.who && e.status!=='no' ? `<p class="small" style="margin:0"><span class="muted">File the claim with:</span> <strong>${esc(e.who)}</strong>${e.phone && !/^not /i.test(e.phone) ? ` · <a href="tel:${esc(String(e.phone).replace(/[^0-9+]/g,''))}">${esc(e.phone)}</a>` : ''}</p>` : ''}
+    ${e.status!=='no' && e.status!=='check' && e.pay != null ? `<div class="kv"><span class="k">Your deductible${e.payNote?`<br><span class="small muted">${esc(e.payNote)}</span>`:''}</span><span class="v">${e.pay>0?fmt(e.pay):'Not entered'}</span></div>` : ''}
     ${e.ask?`<p class="small" style="margin:0"><strong>Next step:</strong> ${esc(e.ask)}</p>`:''}
     ${e.k==='hurricane' && e.status!=='no' ? whatsLink('hurDed') : ''}
     ${e.floodPick?`<label class="field">Your flood decision<select id="flood"><option value="none" ${cur().info.flood!=='declined'?'selected':''}>No flood policy yet</option><option value="declined" ${cur().info.flood==='declined'?'selected':''}>Decided not to buy</option></select></label>`:''}

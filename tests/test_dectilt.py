@@ -3,14 +3,14 @@ the right; deductible amounts printed half a line above their labels). The phone
 StormFile must straighten the page and match every amount to its own label at any tilt, never taking a number from the
 details column (like square footage) or a street number. Names and numbers are made up."""
 import json, os, sys, math, subprocess, shutil, threading, http.server, functools
-sys.path.insert(0, '/home/claude/stormfile/tests')
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from playwright.sync_api import sync_playwright
-NATIVE = '/home/claude/stormfile/native'
+NATIVE = os.path.join(HERE, '..', 'native')
 stub = os.path.join(NATIVE, 'node_modules/@capacitor/core/dist'); made = not os.path.exists(stub); os.makedirs(stub, exist_ok=True)
 if made: open(os.path.join(stub, 'capacitor.js'), 'w').write('/* stub */')
 subprocess.run(['node', 'scripts/prepare-www.mjs'], cwd=NATIVE, check=True, stdout=subprocess.DEVNULL)
 if made: shutil.rmtree(os.path.join(NATIVE, 'node_modules'))
-WWW = os.path.join(NATIVE, 'www'); shutil.copy('/home/claude/stormfile/tests/native-mock.js', os.path.join(WWW, 'vendor/capacitor.js'))
+WWW = os.path.join(NATIVE, 'www'); shutil.copy(os.path.join(HERE, 'native-mock.js'), os.path.join(WWW, 'vendor/capacitor.js'))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Q, directory=WWW)); threading.Thread(target=srv.serve_forever, daemon=True).start()
