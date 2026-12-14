@@ -231,3 +231,133 @@ iPhone 6.9" (1290 × 2796) and Android phone (1080 × 1920) screenshots are in `
 6. Help in your state, one tap away (Help and resources)
 
 Screenshots use the built-in sample data (a fictional insurer marked "sample").
+
+## Search-tuned text (December 13, 2026)
+
+Google Play: live listing (sent for review Dec 13). Apple: subtitle, keywords and description can only change with the next app version; promotional text can change any time after approval.
+
+- **Google app name (30):** StormFile: Hurricane Claim Kit
+- **Google short description (80):** Home inventory, policy check and hurricane insurance claim help on your phone
+- **Apple subtitle (30):** Home inventory & storm claims
+- **Apple keywords (100):** hurricane,insurance,flood,deductible,homeowners,adjuster,policy,damage,roof,wind,disaster,huracán
+- **Apple promotional text (170):** Hurricane season is here. Photograph every room, see your deductible in dollars and keep your insurance claim organized, all private on your iPhone.
+
+### Google Play full description (new)
+
+StormFile is a hurricane and home insurance claim app. Build a home inventory with photos, see your homeowners policy and deductible in plain English, and keep your storm damage claim organized, all on your phone.
+
+No account, no sign-up, no ads and no tracking. Everything stays on your phone.
+
+WHAT STORMFILE HELPS YOU DO
+• Make a home inventory for insurance before the storm: room-by-room photos, items, receipts and what you paid
+• Understand your homeowners insurance: take a photo of your declarations page and StormFile reads the numbers on your phone, then you check them
+• See your hurricane or wind deductible in dollars, not just a percentage
+• Add a separate wind and hail, flood, earthquake or fire policy next to your main policy
+• See what your policies likely cover for a hurricane, flood, falling tree, hail, tornado, fire, ice storm, earthquake, sewer backup or break-in, and which company to call
+• Track an insurance claim after the storm: claim number, adjuster, every call and email, and your deadlines
+
+HOME INVENTORY FOR INSURANCE
+• Photos with the date taken, and where taken if you allow location
+• Items with the price you paid and the year you bought them, starting from a photo if you like
+• A price search on the website or AI helper you choose
+• Receipts and home upgrades: roof, windows, HVAC
+• Vehicles, campers and outbuildings
+• A yearly roof check-up with the same 8 roof photos, to help show storm damage is new
+• A fingerprint for every photo, to show it wasn't changed after it was saved
+
+YOUR POLICY IN PLAIN ENGLISH
+• Coverage for the house, other structures, your belongings and living expenses (ALE), explained simply
+• A building-cost check that adds recent inflation, so you can spot being underinsured
+• Roof terms checked: used-value (ACV) roofs, roof payment schedules and cosmetic damage exclusions
+• Flood gaps called out: most homeowners policies don't cover flood or storm surge
+• Renewal reminders 45 days ahead, so there's time to shop or ask your agent
+
+HURRICANE SEASON AND STORM PREP
+• Hurricane, wildfire, tornado and winter storm seasons for all 50 states and DC
+• A get-ready checklist and yearly calendar reminders for each season
+
+FILE AND TRACK YOUR CLAIM
+• A dated log of every call, email and adjuster visit
+• Claim deadlines for Texas, Florida, Louisiana and Alabama, plus the flood (NFIP) proof-of-loss deadline
+• Evacuation and living-expense receipts with running totals
+• Ready-to-send letters, from a follow-up to a complaint to your state insurance department
+• One claim packet PDF with your policies, photos, contents list, receipts and call log for your adjuster
+
+HELP IN YOUR STATE
+• State insurance department, emergency agency, FEMA, SBA disaster loan and flood insurance contacts, linked to official sources
+
+PRIVATE AND SHAREABLE
+• Lock with a PIN and your fingerprint or face unlock
+• Encrypted backups you control
+• Give a spouse or co-owner their own copy, phone to phone, with a QR code
+
+EN ESPAÑOL
+• Toda la app en inglés o español: inventario de la casa, póliza de seguro y reclamo después del huracán
+
+WHO IS STORMFILE FOR?
+Homeowners, landlords with rentals, and small business owners in hurricane, flood, tornado, hail and wildfire areas, especially along the Gulf Coast and Atlantic coast: Mississippi, Louisiana, Texas, Alabama, Florida, Georgia and the Carolinas.
+
+IMPORTANT
+StormFile is not an insurance company, agent, adjuster or government app, and isn't connected to FEMA or any insurer. Its coverage answers are general information based on what you enter and how policies usually work. It doesn't give insurance or legal advice or decide what your policy covers: your full policy and your insurance company do. Confirm coverage with your agent or insurer. Always follow official weather alerts and evacuation orders.
+
+Made by Coastline Code LLC, a veteran-owned company in Pass Christian, Mississippi.
+
+### Apple full description (new, for the next version)
+
+StormFile is a hurricane and home insurance claim app. Build a home inventory with photos, see your homeowners policy and deductible in plain English, and keep your storm damage claim organized, all on your iPhone.
+
+No account, no sign-up, no ads and no tracking. Everything stays on your iPhone.
+
+WHAT STORMFILE HELPS YOU DO
+• Make a home inventory for insurance before the storm: room-by-room photos, items, receipts and what you paid
+• Understand your homeowners insurance: take a photo of your declarations page or choose the PDF, and StormFile reads the numbers on your iPhone, then you check them
+• See your hurricane or wind deductible in dollars, not just a percentage
+• Add a separate wind and hail, flood, earthquake or fire policy next to your main policy
+• See what your policies likely cover for a hurricane, flood, falling tree, hail, tornado, fire, ice storm, earthquake, sewer backup or break-in, and which company to call
+• Track an insurance claim after the storm: claim number, adjuster, every call and email, and your deadlines
+
+HOME INVENTORY FOR INSURANCE
+• Photos with the date taken, and where taken if you allow location
+• Items with the price you paid and the year you bought them, starting from a photo if you like
+• A price search on the website or AI helper you choose
+• Receipts and home upgrades: roof, windows, HVAC
+• Vehicles, campers and outbuildings
+• A yearly roof check-up with the same 8 roof photos, to help show storm damage is new
+• A fingerprint for every photo, to show it wasn't changed after it was saved
+
+YOUR POLICY IN PLAIN ENGLISH
+• Coverage for the house, other structures, your belongings and living expenses (ALE), explained simply
+• A building-cost check that adds recent inflation, so you can spot being underinsured
+• Roof terms checked: used-value (ACV) roofs, roof payment schedules and cosmetic damage exclusions
+• Flood gaps called out: most homeowners policies don't cover flood or storm surge
+• Renewal reminders 45 days ahead, so there's time to shop or ask your agent
+
+HURRICANE SEASON AND STORM PREP
+• Hurricane, wildfire, tornado and winter storm seasons for all 50 states and DC
+• A get-ready checklist and yearly calendar reminders for each season
+
+FILE AND TRACK YOUR CLAIM
+• A dated log of every call, email and adjuster visit
+• Claim deadlines for Texas, Florida, Louisiana and Alabama, plus the flood (NFIP) proof-of-loss deadline
+• Evacuation and living-expense receipts with running totals
+• Ready-to-send letters, from a follow-up to a complaint to your state insurance department
+• One claim packet PDF with your policies, photos, contents list, receipts and call log for your adjuster
+
+HELP IN YOUR STATE
+• State insurance department, emergency agency, FEMA, SBA disaster loan and flood insurance contacts, linked to official sources
+
+PRIVATE AND SHAREABLE
+• Lock with a PIN and Face ID or Touch ID
+• Encrypted backups you control, to iCloud Drive or a new iPhone
+• Give a spouse or co-owner their own copy, iPhone to iPhone, with a QR code
+
+EN ESPAÑOL
+• Toda la app en inglés o español: inventario de la casa, póliza de seguro y reclamo después del huracán
+
+WHO IS STORMFILE FOR?
+Homeowners, landlords with rentals, and small business owners in hurricane, flood, tornado, hail and wildfire areas, especially along the Gulf Coast and Atlantic coast: Mississippi, Louisiana, Texas, Alabama, Florida, Georgia and the Carolinas.
+
+IMPORTANT
+StormFile is not an insurance company, agent, adjuster or government app, and isn't connected to FEMA or any insurer. Its coverage answers are general information based on what you enter and how policies usually work. It doesn't give insurance or legal advice or decide what your policy covers: your full policy and your insurance company do. Confirm coverage with your agent or insurer. Always follow official weather alerts and evacuation orders.
+
+A one-time $1.99 purchase from Coastline Code LLC, a veteran-owned company in Pass Christian, Mississippi.
