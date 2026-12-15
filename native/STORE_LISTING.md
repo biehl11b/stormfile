@@ -348,7 +348,7 @@ HELP IN YOUR STATE
 
 PRIVATE AND SHAREABLE
 • Lock with a PIN and Face ID or Touch ID
-• Encrypted backups you control, to iCloud Drive or a new iPhone
+• Encrypted backups to iCloud Drive or a new iPhone
 • Give a spouse or co-owner their own copy, iPhone to iPhone, with a QR code
 
 EN ESPAÑOL
