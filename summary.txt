@@ -1,0 +1,17 @@
+Store version on Android API 34 (2560x1600): 11 passed, 0 failed
+info phone  → Android API 34, x86_64, screen 2560x1600, WebView 113.0.5672.136
+info first frame on screen (Android's launch time)  → 1964 ms
+info app in front  → topResumedActivity=ActivityRecord{165c11f u0 com.coastlinecode.stormfile/.MainActivity t8}
+ok   start screen shows (I agree button on screen)  → after 10.2 s from tapping the icon (test phones are slower than real ones)
+ok   loads in a reasonable time  → 10.2 s
+info screen start-ups during first open  → web viewer ready before the first screen / onCreate restored=false / screen started
+ok   I agree opens the first setup screen  → StormFile | STORMFILE | Settings | ← Home | PROPERTY My home · Home | SET UP STORMFILE · STEP 1 OF 3 | YOUR HOME | StormFile keeps a dated record for one property at a time. You can add more later. | 
+ok   Policy tab opens  → StormFile | STORMFILE | Settings | ← Home | PROPERTY My home · Home | MY HOME | ADD THE POLICY | Grab your declarations page. It’s the 1–3 page summary your ins
+ok   Claim tab opens  → StormFile | STORMFILE | Settings | ← Home | PROPERTY My home · Home | MY HOME · CLAIM MODE | THE CLAIM | HAD STORM DAMAGE? | Start here. StormFile walks you thr
+ok   app still running  → pid 4442
+ok   first open after a fresh install, 3 more times  → 4.1s, 3.9s, 3.9s
+ok   opens every time (5 more cold starts)  → 5.9s, 6.2s, 4.2s, 6.4s, 11.1s
+info cold start, slowest / typical  → 11.1 s / 6.2 s
+ok   no crashes
+ok   no script errors
+ok   every plugin loads (optimized code)
