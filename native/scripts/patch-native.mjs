@@ -89,6 +89,21 @@ function patchAndroid() {
     if (!g.includes("com.google.mlkit:text-recognition")) throw new Error("Couldn't add ML Kit to build.gradle");
     fs.writeFileSync(gr, g);
   }
+  // Google Play asks for optimized (shrunk and obfuscated) code in the store version (R8). Capacitor's own rules keep
+  // every plugin; StormFile's own classes are kept too, and line numbers stay so crash reports still read clearly.
+  // The bundle carries the mapping file, so Play can turn crash reports back into readable names.
+  g = fs.readFileSync(gr, "utf8");
+  if (!/release\s*\{[^}]*minifyEnabled true/.test(g)) {
+    g = g.replace(/(release\s*\{[^}]*?)minifyEnabled false/, "$1minifyEnabled true")
+         .replace("getDefaultProguardFile('proguard-android.txt')", "getDefaultProguardFile('proguard-android-optimize.txt')");
+    if (!/release\s*\{[^}]*minifyEnabled true/.test(g) || !g.includes("proguard-android-optimize.txt")) throw new Error("Couldn't turn on code optimization in build.gradle:\n" + g);
+    fs.writeFileSync(gr, g);
+  }
+  const pr = path.join(root, "android/app/proguard-rules.pro");
+  const rules = "\n# StormFile\n-keep class com.coastlinecode.stormfile.** { *; }\n-keepattributes SourceFile,LineNumberTable,*Annotation*,Signature,InnerClasses,EnclosingMethod\n-renamesourcefileattribute SourceFile\n-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }\n";
+  const cur = fs.existsSync(pr) ? fs.readFileSync(pr, "utf8") : "";
+  if (!cur.includes("# StormFile")) fs.writeFileSync(pr, cur + rules);
+  console.log("Android store version: code optimization (R8) on");
   // SF_LIFE lines show in the phone log even in the store version, so a start-up problem can be traced.
   const ma = path.join(javaDir, "MainActivity.java"); let m = fs.readFileSync(ma, "utf8");
   if (!m.includes("SF_LIFE")) {

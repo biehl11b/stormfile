@@ -229,6 +229,9 @@ crash = [L[i] for i, l in enumerate(L) if ("FATAL EXCEPTION" in l and any("Proce
 log("ok" if not crash else "FAIL", "no crashes", "; ".join(crash)[:300])
 jserr = [l for l in app if re.search(r"Console|chromium", l) and re.search(r"Uncaught|TypeError|ReferenceError|SyntaxError", l) and "injecting safe area CSS" not in l]
 log("ok" if not jserr else "FAIL", "no script errors", "; ".join(jserr)[:300])
+# The store version's code is optimized (R8): every plugin must still load and answer
+plug = [l for l in app if re.search(r"failed to load|doesn't have the @CapacitorPlugin|unable to find plugin|Unable to load plugin|Unable to execute plugin method|Serious error executing plugin|Unable to export Capacitor JS|ClassNotFoundException|NoSuchMethodException|NoSuchFieldException", l)]
+log("ok" if not plug else "FAIL", "every plugin loads (optimized code)", "; ".join(plug)[:300])
 
 head = f"Store version on Android API {sdk} ({size}): {sum(1 for l in lines if l.startswith('ok'))} passed, {fails} failed"
 open(f"{OUT}/summary.txt", "w").write(head + "\n" + "\n".join(lines) + "\n")

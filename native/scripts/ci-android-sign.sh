@@ -11,6 +11,7 @@ if [ -z "${ANDROID_KEYSTORE_B64:-}" ]; then
   keytool -genkeypair -keystore "$TK" -storepass testkey -alias test -keypass testkey -keyalg RSA -keysize 2048 -validity 30 -dname "CN=StormFile test only" >/dev/null 2>&1
   ./gradlew bundleRelease --no-daemon --stacktrace -Pandroid.injected.signing.store.file="$TK" -Pandroid.injected.signing.store.password=testkey \
     -Pandroid.injected.signing.key.alias=test -Pandroid.injected.signing.key.password=testkey
+  python3 ../scripts/check-r8.py "$PWD"
   cp app/build/outputs/bundle/release/app-release.aab ../out/StormFile-store-TESTKEY.aab
   ls -la ../out; exit 0
 fi
@@ -22,5 +23,6 @@ echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$KS"
   -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
   -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
   -Pandroid.injected.signing.key.password="$ANDROID_KEYSTORE_PASSWORD"
+python3 ../scripts/check-r8.py "$PWD"
 cp app/build/outputs/bundle/release/app-release.aab ../out/StormFile-store.aab
 ls -la ../out
