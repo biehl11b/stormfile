@@ -1,0 +1,679 @@
+++ ls -d /Applications/Xcode_27.0.0.app /Applications/Xcode_27.0.app /Applications/Xcode_27.1.0.app /Applications/Xcode_27.1.app /Applications/Xcode_27.2.0.app /Applications/Xcode_27.2.app /Applications/Xcode_27.app
+++ grep -vi beta
+++ sort -V
+++ tail -1
++ XC=/Applications/Xcode_27.2.0.app
++ '[' -n /Applications/Xcode_27.2.0.app ']'
++ sudo xcode-select -s /Applications/Xcode_27.2.0.app
++ node -v
+v22.23.5
++ xcodebuild -version
+Xcode 27.2
+Build version 27B52
+++ xcodebuild -version
+++ awk 'NR==1{print $2}'
+++ cut -d. -f1
++ XV=27
++ '[' 27 -lt 26 ']'
+++ cat plugins.txt
++ npm install --no-audit --no-fund --legacy-peer-deps @capacitor/core@8.6.0 @capacitor/cli@8.6.0 @capacitor/ios@8.6.0 @capacitor/android@8.6.0 @capacitor/app@8.1.2 @capacitor/filesystem@8.1.5 @capacitor/share@8.0.3 @capacitor/splash-screen@8.0.2 @capacitor/status-bar@8.0.4 @capacitor/text-zoom@8 @capgo/capacitor-native-biometric@8.9.1 @ebarooni/capacitor-calendar@8.10.0 @capacitor/assets@4.0.0 @capawesome/capacitor-age-signals@0.5.1 @capacitor-community/in-app-review@8.0.0
+
+added 162 packages in 6s
++ npm ls --depth=0
+stormfile-native@1.0.1 /Users/runner/work/stormfile/stormfile/native
+├── @capacitor-community/in-app-review@8.0.0
+├── @capacitor/android@8.6.0
+├── @capacitor/app@8.1.2
+├── @capacitor/assets@4.0.0
+├── @capacitor/cli@8.6.0
+├── @capacitor/core@8.6.0
+├── @capacitor/filesystem@8.1.5
+├── @capacitor/ios@8.6.0
+├── @capacitor/share@8.0.3
+├── @capacitor/splash-screen@8.0.2
+├── @capacitor/status-bar@8.0.4
+├── @capacitor/text-zoom@8.0.1
+├── @capawesome/capacitor-age-signals@0.5.1
+├── @capgo/capacitor-native-biometric@8.9.1
+├── @ebarooni/capacitor-calendar@8.10.0
+├── @emnapi/runtime@1.11.3 extraneous
+└── @img/sharp-wasm32@0.35.6 extraneous
+
++ A=/Users/runner/work/_temp/syntax-check
++ npm install --prefix /Users/runner/work/_temp/syntax-check --no-audit --no-fund acorn@8.14.0
++ node scripts/check-old-syntax.cjs /Users/runner/work/_temp/syntax-check/node_modules/acorn
+StormFile's scripts work on older phones (Android WebView 69+, iOS 15+)
++ node scripts/prepare-www.mjs
+older-phone CSS fallbacks added: 8
+www ready: [
+  'app.js',
+  'apple-touch-icon.png',
+  'compat.js',
+  'es.js',
+  'icon-192.png',
+  'icon-512.png',
+  'index.html',
+  'native.js',
+  'privacy.html',
+  'support.html',
+  'terms.html',
+  'vendor',
+  'webview-update.html'
+] [
+  'capacitor.js',
+  'fonts',
+  'jsQR-LICENSE.txt',
+  'jsQR.js',
+  'pdf-lib-LICENSE.md',
+  'pdf-lib.min.js',
+  'pdf.min.js',
+  'pdf.worker.min.js',
+  'pdfjs-LICENSE.txt',
+  'qrcode-LICENSE.txt',
+  'qrcode.js'
+]
++ '[' -d ios ']'
++ npx cap add ios
+✔ Adding native Xcode project in ios in 13.04ms
+✔ add in 13.44ms
+✔ Copying web assets from www to ios/App/App/public in 6.92ms
+✔ Creating capacitor.config.json in ios/App/App in 322.79μs
+✔ copy ios in 23.13ms
+✔ Updating iOS plugins in 740.58μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor/app@8.1.2
+       @capacitor/filesystem@8.1.5
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+       @capacitor/text-zoom@8.0.1
+       @capawesome/capacitor-age-signals@0.5.1
+       @capgo/capacitor-native-biometric@8.9.1
+       @ebarooni/capacitor-calendar@8.10.0
+✔ update ios in 14.62ms
+[success] ios platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
++ node scripts/patch-native.mjs ios
+iOS Info.plist patched
++ gem install --user-install xcodeproj --no-document
+++ ruby -e 'print Gem.user_dir'
++ export PATH=/Users/runner/.local/share/gem/ruby/3.4.0/bin:/Users/runner/hostedtoolcache/node/22.23.5/arm64/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
++ PATH=/Users/runner/.local/share/gem/ruby/3.4.0/bin:/Users/runner/hostedtoolcache/node/22.23.5/arm64/bin:/opt/homebrew/opt/rustup/bin:/opt/homebrew/lib/ruby/gems/3.4.0/bin:/opt/homebrew/opt/ruby@3.4/bin:/Users/runner/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/Users/runner/.cargo/bin:/usr/local/opt/curl/bin:/usr/local/bin:/usr/local/sbin:/Users/runner/bin:/Users/runner/.yarn/bin:/Users/runner/Library/Android/sdk/tools:/Users/runner/Library/Android/sdk/platform-tools:/Library/Frameworks/Python.framework/Versions/Current/bin:/Library/Frameworks/Mono.framework/Versions/Current/Commands:/usr/bin:/bin:/usr/sbin:/sbin:/Users/runner/.dotnet/tools
++ ruby -e '
+  require "xcodeproj"
+  p = Xcodeproj::Project.open("ios/App/App.xcodeproj")
+  t = p.targets.find { |x| x.name == "App" }
+  g = p.main_group["App"]
+  unless g.files.any? { |f| f.path == "PrivacyInfo.xcprivacy" }
+    ref = g.new_reference("PrivacyInfo.xcprivacy")
+    t.resources_build_phase.add_file_reference(ref)
+    p.save
+    puts "Privacy manifest added to the app"
+  end
+  ["TextReaderPlugin.swift", "MainViewController.swift"].each do |n|
+    unless g.files.any? { |f| f.path == n }
+      t.source_build_phase.add_file_reference(g.new_reference(n)); puts "Added #{n} to the app"
+    end
+  end
+  t.build_configurations.each { |c| c.build_settings["CODE_SIGN_ENTITLEMENTS"] = "App/App.entitlements" }
+  p.save
+  puts "Entitlements file set (age check)"'
+Privacy manifest added to the app
+Added TextReaderPlugin.swift to the app
+Added MainViewController.swift to the app
+Entitlements file set (age check)
++ npx capacitor-assets generate --ios --iconBackgroundColor '#0d2350' --splashBackgroundColor '#0d2350' --splashBackgroundColorDark '#091630'
+Generating assets for ios
+CREATE ios icon /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png (416.95 KB)
+CREATE ios splash /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/Splash.imageset/Default@1x~universal~anyany.png (291.49 KB)
+CREATE ios splash /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/Splash.imageset/Default@2x~universal~anyany.png (291.49 KB)
+CREATE ios splash /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/Splash.imageset/Default@3x~universal~anyany.png (291.49 KB)
+CREATE ios splash-dark /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/Splash.imageset/Default@1x~universal~anyany-dark.png (279.59 KB)
+CREATE ios splash-dark /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/Splash.imageset/Default@2x~universal~anyany-dark.png (279.59 KB)
+CREATE ios splash-dark /Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets/Splash.imageset/Default@3x~universal~anyany-dark.png (279.59 KB)
+
+
+Totals:
+ios: 7 generated, 2.08 MB total
++ npx cap sync ios
+✔ Copying web assets from www to ios/App/App/public in 21.62ms
+✔ Creating capacitor.config.json in ios/App/App in 811.92μs
+✔ copy ios in 48.89ms
+✔ Updating iOS plugins in 1.96ms
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor-community/in-app-review@8.0.0
+       @capacitor/app@8.1.2
+       @capacitor/filesystem@8.1.5
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+       @capacitor/text-zoom@8.0.1
+       @capawesome/capacitor-age-signals@0.5.1
+       @capgo/capacitor-native-biometric@8.9.1
+       @ebarooni/capacitor-calendar@8.10.0
+✔ update ios in 75.40ms
+[info] Sync finished in 0.155s
++ python3 -
+Plugin list: InAppReviewPlugin, AppPlugin, FilesystemPlugin, SharePlugin, SplashScreenPlugin, StatusBarPlugin, TextZoomPlugin, AgeSignalsPlugin, NativeBiometricPlugin, CapacitorCalendarPlugin, TextReaderPlugin
++ cd ios/App
++ '[' -d App.xcworkspace ']'
++ T=(-project App.xcodeproj)
++ echo -project App.xcodeproj
++ xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet build
+2026-12-17 03:56:42.380 xcodebuild[3711:14194] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-17 03:56:42.424 xcodebuild[3711:14194] [MT] IDESchemeActionsInvocationRecord: Device <DVTiOSDeviceSimulatorPlaceholder: 0x77022a1040 (Any iOS Simulator Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+2026-12-17 03:57:10.065 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7400>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.065 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7400>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.066 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7600>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.066 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7600>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.086 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7400>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.086 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K: SimDeviceType : Apple TV 4K (3rd generation) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-4K) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7400>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.086 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7600>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-17 03:57:10.086 xcodebuild[3711:14194] [MT] DVTAssertions: Warning in DVTiOSFrameworks/IDEiOSSupportCore/DVTiPhoneSimulator.m:661
+Details:  SimDevice native architecture is nil. Device: SimDevice : Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) : state={ Shutdown } deviceType={ com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p: SimDeviceType : Apple TV 4K (3rd generation) (at 1080p) (com.apple.CoreSimulator.SimDeviceType.Apple-TV-4K-3rd-generation-1080p) } runtime={ com.apple.CoreSimulator.SimRuntime.tvOS-27-0: (null) }, supportedArches: (
+)
+Object:   <DVTiPhoneSimulator: 0x7703ba7600>
+Method:   -nativeArchitecture
+Thread:   <_NSMainThread: 0x10119cde0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift (in target 'CapacitorCalendarPlugin' from project 'EbarooniCapacitorCalendar')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:40:38: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 38 |         self.isCompleted = call.getBool("isCompleted")
+ 39 | 
+ 40 |         self.startDatePresent = call.hasOption("startDate")
+    |                                      `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 41 |         self.startDate = call.getDouble("startDate")
+ 42 |         self.dueDatePresent = call.hasOption("dueDate")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:42:36: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 40 |         self.startDatePresent = call.hasOption("startDate")
+ 41 |         self.startDate = call.getDouble("startDate")
+ 42 |         self.dueDatePresent = call.hasOption("dueDate")
+    |                                    `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 43 |         self.dueDate = call.getDouble("dueDate")
+ 44 |         self.completionDatePresent = call.hasOption("completionDate")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:44:43: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 42 |         self.dueDatePresent = call.hasOption("dueDate")
+ 43 |         self.dueDate = call.getDouble("dueDate")
+ 44 |         self.completionDatePresent = call.hasOption("completionDate")
+    |                                           `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 45 |         self.completionDate = call.getDouble("completionDate")
+ 46 |         self.notesPresent = call.hasOption("notes")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:46:34: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 44 |         self.completionDatePresent = call.hasOption("completionDate")
+ 45 |         self.completionDate = call.getDouble("completionDate")
+ 46 |         self.notesPresent = call.hasOption("notes")
+    |                                  `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 47 |         self.notes = call.getString("notes")
+ 48 |         self.urlPresent = call.hasOption("url")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:48:32: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 46 |         self.notesPresent = call.hasOption("notes")
+ 47 |         self.notes = call.getString("notes")
+ 48 |         self.urlPresent = call.hasOption("url")
+    |                                `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 49 |         self.url = call.getString("url")
+ 50 |         self.locationPresent = call.hasOption("location")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:50:37: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 48 |         self.urlPresent = call.hasOption("url")
+ 49 |         self.url = call.getString("url")
+ 50 |         self.locationPresent = call.hasOption("location")
+    |                                     `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 51 |         self.location = call.getString("location")
+ 52 | 
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:53:39: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 51 |         self.location = call.getString("location")
+ 52 | 
+ 53 |         self.recurrencePresent = call.hasOption("recurrence")
+    |                                       `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 54 |         if let recurrence = call.getObject("recurrence") {
+ 55 |             guard recurrence["frequency"] != nil else {
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:70:35: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 68 |         }
+ 69 | 
+ 70 |         self.alertsPresent = call.hasOption("alerts")
+    |                                   `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 71 |         self.alerts = call.getArray("alerts") as? [Double]
+ 72 |         self.commit = call.getBool("commit", true)
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:40:38: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 38 |         self.isCompleted = call.getBool("isCompleted")
+ 39 | 
+ 40 |         self.startDatePresent = call.hasOption("startDate")
+    |                                      `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 41 |         self.startDate = call.getDouble("startDate")
+ 42 |         self.dueDatePresent = call.hasOption("dueDate")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:42:36: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 40 |         self.startDatePresent = call.hasOption("startDate")
+ 41 |         self.startDate = call.getDouble("startDate")
+ 42 |         self.dueDatePresent = call.hasOption("dueDate")
+    |                                    `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 43 |         self.dueDate = call.getDouble("dueDate")
+ 44 |         self.completionDatePresent = call.hasOption("completionDate")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:44:43: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 42 |         self.dueDatePresent = call.hasOption("dueDate")
+ 43 |         self.dueDate = call.getDouble("dueDate")
+ 44 |         self.completionDatePresent = call.hasOption("completionDate")
+    |                                           `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 45 |         self.completionDate = call.getDouble("completionDate")
+ 46 |         self.notesPresent = call.hasOption("notes")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:46:34: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 44 |         self.completionDatePresent = call.hasOption("completionDate")
+ 45 |         self.completionDate = call.getDouble("completionDate")
+ 46 |         self.notesPresent = call.hasOption("notes")
+    |                                  `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 47 |         self.notes = call.getString("notes")
+ 48 |         self.urlPresent = call.hasOption("url")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:48:32: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 46 |         self.notesPresent = call.hasOption("notes")
+ 47 |         self.notes = call.getString("notes")
+ 48 |         self.urlPresent = call.hasOption("url")
+    |                                `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 49 |         self.url = call.getString("url")
+ 50 |         self.locationPresent = call.hasOption("location")
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:50:37: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 48 |         self.urlPresent = call.hasOption("url")
+ 49 |         self.url = call.getString("url")
+ 50 |         self.locationPresent = call.hasOption("location")
+    |                                     `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 51 |         self.location = call.getString("location")
+ 52 | 
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:53:39: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 51 |         self.location = call.getString("location")
+ 52 | 
+ 53 |         self.recurrencePresent = call.hasOption("recurrence")
+    |                                       `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 54 |         if let recurrence = call.getObject("recurrence") {
+ 55 |             guard recurrence["frequency"] != nil else {
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Models/Inputs/ModifyReminderInput.swift:70:35: warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 68 |         }
+ 69 | 
+ 70 |         self.alertsPresent = call.hasOption("alerts")
+    |                                   `- warning: 'hasOption' is deprecated: Presence of a key should not be considered significant. Use typed accessors to check the value instead. [#DeprecatedDeclaration]
+ 71 |         self.alerts = call.getArray("alerts") as? [Double]
+ 72 |         self.commit = call.getBool("commit", true)
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift (in target 'CapacitorCalendarPlugin' from project 'EbarooniCapacitorCalendar')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:64:71: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 62 | 
+ 63 |             if #available(iOS 17.0, *) {
+ 64 |                 eventStore.requestWriteOnlyAccessToEvents(completion: requestAccessHandler)
+    |                                                                       `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 65 |             } else {
+ 66 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:66:66: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 64 |                 eventStore.requestWriteOnlyAccessToEvents(completion: requestAccessHandler)
+ 65 |             } else {
+ 66 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+    |                                                                  `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 67 |             }
+ 68 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:85:66: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 83 | 
+ 84 |             if #available(iOS 17.0, *) {
+ 85 |                 eventStore.requestFullAccessToEvents(completion: requestAccessHandler)
+    |                                                                  `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 86 |             } else {
+ 87 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:87:66: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 85 |                 eventStore.requestFullAccessToEvents(completion: requestAccessHandler)
+ 86 |             } else {
+ 87 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+    |                                                                  `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 88 |             }
+ 89 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:106:69: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+104 | 
+105 |             if #available(iOS 17.0, *) {
+106 |                 eventStore.requestFullAccessToReminders(completion: requestAccessHandler)
+    |                                                                     `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+107 |             } else {
+108 |                 eventStore.requestAccess(to: .reminder, completion: requestAccessHandler)
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:108:69: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+106 |                 eventStore.requestFullAccessToReminders(completion: requestAccessHandler)
+107 |             } else {
+108 |                 eventStore.requestAccess(to: .reminder, completion: requestAccessHandler)
+    |                                                                     `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+109 |             }
+110 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:260:13: warning: variable 'reminderObject' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+258 | 
+259 |     static func reminderToJSObject(_ reminder: EKReminder) -> JSObject {
+260 |         var reminderObject: JSObject = [
+    |             `- warning: variable 'reminderObject' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+261 |             "id": reminder.calendarItemIdentifier,
+262 |             "title": reminder.title ?? NSNull(),
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:417:13: warning: variable 'obj' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+415 | 
+416 |     static func eventAttendeeToJSObject(_ attendee: EKParticipant) -> JSObject {
+417 |         var obj: JSObject = [
+    |             `- warning: variable 'obj' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+418 |             "email": NSNull(),
+419 |             "name": attendee.name ?? NSNull(),
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:64:71: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 62 | 
+ 63 |             if #available(iOS 17.0, *) {
+ 64 |                 eventStore.requestWriteOnlyAccessToEvents(completion: requestAccessHandler)
+    |                                                                       `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 65 |             } else {
+ 66 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:66:66: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 64 |                 eventStore.requestWriteOnlyAccessToEvents(completion: requestAccessHandler)
+ 65 |             } else {
+ 66 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+    |                                                                  `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 67 |             }
+ 68 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:85:66: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 83 | 
+ 84 |             if #available(iOS 17.0, *) {
+ 85 |                 eventStore.requestFullAccessToEvents(completion: requestAccessHandler)
+    |                                                                  `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 86 |             } else {
+ 87 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:87:66: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 85 |                 eventStore.requestFullAccessToEvents(completion: requestAccessHandler)
+ 86 |             } else {
+ 87 |                 eventStore.requestAccess(to: .event, completion: requestAccessHandler)
+    |                                                                  `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+ 88 |             }
+ 89 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:106:69: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+104 | 
+105 |             if #available(iOS 17.0, *) {
+106 |                 eventStore.requestFullAccessToReminders(completion: requestAccessHandler)
+    |                                                                     `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+107 |             } else {
+108 |                 eventStore.requestAccess(to: .reminder, completion: requestAccessHandler)
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:108:69: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+106 |                 eventStore.requestFullAccessToReminders(completion: requestAccessHandler)
+107 |             } else {
+108 |                 eventStore.requestAccess(to: .reminder, completion: requestAccessHandler)
+    |                                                                     `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+109 |             }
+110 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:260:13: warning: variable 'reminderObject' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+258 | 
+259 |     static func reminderToJSObject(_ reminder: EKReminder) -> JSObject {
+260 |         var reminderObject: JSObject = [
+    |             `- warning: variable 'reminderObject' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+261 |             "id": reminder.calendarItemIdentifier,
+262 |             "title": reminder.title ?? NSNull(),
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:417:13: warning: variable 'obj' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+415 | 
+416 |     static func eventAttendeeToJSObject(_ attendee: EKParticipant) -> JSObject {
+417 |         var obj: JSObject = [
+    |             `- warning: variable 'obj' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+418 |             "email": NSNull(),
+419 |             "name": attendee.name ?? NSNull(),
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal x86_64 (in target 'FilesystemPlugin' from project 'CapacitorFilesystem')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift:77:13: warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 75 |         let headers = (call.getObject("headers") ?? [:]) as [String: Any]
+ 76 |         let params = (call.getObject("params") ?? [:]) as [String: Any]
+ 77 |         let responseType = call.getString("responseType", "text")
+    |             `- warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 78 |         let connectTimeout = call.getDouble("connectTimeout")
+ 79 |         let readTimeout = call.getDouble("readTimeout")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal x86_64 /Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift (in target 'FilesystemPlugin' from project 'CapacitorFilesystem')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift:77:13: warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 75 |         let headers = (call.getObject("headers") ?? [:]) as [String: Any]
+ 76 |         let params = (call.getObject("params") ?? [:]) as [String: Any]
+ 77 |         let responseType = call.getString("responseType", "text")
+    |             `- warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 78 |         let connectTimeout = call.getDouble("connectTimeout")
+ 79 |         let readTimeout = call.getDouble("readTimeout")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift:77:13: warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 75 |         let headers = (call.getObject("headers") ?? [:]) as [String: Any]
+ 76 |         let params = (call.getObject("params") ?? [:]) as [String: Any]
+ 77 |         let responseType = call.getString("responseType", "text")
+    |             `- warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 78 |         let connectTimeout = call.getDouble("connectTimeout")
+ 79 |         let readTimeout = call.getDouble("readTimeout")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 /Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift (in target 'FilesystemPlugin' from project 'CapacitorFilesystem')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift:77:13: warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 75 |         let headers = (call.getObject("headers") ?? [:]) as [String: Any]
+ 76 |         let params = (call.getObject("params") ?? [:]) as [String: Any]
+ 77 |         let responseType = call.getString("responseType", "text")
+    |             `- warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 78 |         let connectTimeout = call.getDouble("connectTimeout")
+ 79 |         let readTimeout = call.getDouble("readTimeout")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+/* com.apple.actool.document.warnings */
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/DerivedSources/GeneratedAssetSymbols.swift
+
+/* com.apple.actool.document.warnings */
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/App.build/Debug-iphonesimulator/App.build/assetcatalog_output/thinned/Assets.car
+
++ echo 'IOS SIMULATOR BUILD OK'
+IOS SIMULATOR BUILD OK
++ bash ../../scripts/ci-ios-selftest.sh
+Virtual iPhone:     iPhone Duo (6258D2C3-165A-44AB-BB24-00C7C434F5C8) (Shutdown) 
+straight.jpg (1700, 2200) orientation None 273453 bytes
+tilted.jpg (1900, 2400) orientation None 303783 bytes
+camera.jpg (4032, 3024) orientation 6 587805 bytes
+SFTEST RESULT {"app":{"native":true,"reader":true,"registerPlugin":"function","plugins":"AgeSignals,App,CapacitorCalendar,CapacitorCookies,CapacitorHttp,Console,Filesystem,InAppReview,NativeBiometric,Share,SplashScreen,StatusBar,SystemBars,TextReader,TextZoom,WebView"},"straight.jpg":{"bytes":273453,"lines":45,"found":{"carrier":"Example Specialty Insurance Company","number":"4XKTM118Q2209356-00","renewal":"2027-07-30","limA":635000,"limB":63500,"limC":127000,"limD":63500,"limE":500000,"limF":5000,"wind":{"windType":"pct","windAmt":5},"allPerils":5000}},"tilted.jpg":{"bytes":303783,"lines":45,"found":{"carrier":"Example Specialty Insurance Company","number":"4XKTM118Q2209356-00","renewal":"2027-07-30","limA":635000,"limB":63500,"limC":127000,"limD":63500,"limE":500000,"limF":5000,"wind":{"windType":"pct","windAmt":5},"allPerils":5000}},"camera.jpg":{"bytes":587805,"lines":45,"found":{"carrier":"Example Specialty Insurance Company","number":"4XKTM118Q2209356-00","renewal":"2027-07-30","limA":635000,"limB":63500,"limC":127000,"limD":63500,"limE":500000,"limF":5000,"wind":{"windType":"pct","windAmt":5},"allPerils":5000}}}
+--- app start-up ---
+SF TextReader ready
+⚡️  Loading app at capacitor://localhost...
+⚡️  [log] - SF_NATIVE_OK {"platform":"ios","plugins":["AgeSignals","App","CapacitorCalendar","CapacitorCookies","CapacitorHttp","Console","Filesystem","InAppReview","NativeBiometric","Share","SplashScreen","StatusBar","SystemBars","TextReader","TextZoom","WebView"]}
+⚡️  WebView loaded
+⚡️  [error] - {"code":"OS-PLUG-FILE-0008","message":"'rmdir' failed because file at 'file:///Users/runner/Library/Developer/CoreSimulator/Devices/6258D2C3-165A-44AB-BB24-00C7C434F5C8/data/Containers/Data/Application/C836A381-BDDE-4C35-B4EC-3718A7B5EA85/Library/Caches/stormfile-out/'  does not exist.
+IOS READER OK the virtual iPhone read every sample page correctly
+key check: 203 characters pasted, BEGIN line MISSING, END line MISSING, 200 key characters, decodes to 150 bytes (Apple keys are about 138-150)
+2026-12-17 04:04:43.369 xcodebuild[9132:34918] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-17 04:04:43.514 xcodebuild[9132:34918] [MT] IDESchemeActionsInvocationRecord: Device <DVTiPhonePlaceholder: 0x79ce2a5680 (Any iOS Device | undefined_arch)> is missing operatingSystemVersion, operatingSystemVersionWithBuildNumber.
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'FilesystemPlugin' from project 'CapacitorFilesystem')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@capacitor/filesystem/ios/Sources/FilesystemPlugin/LegacyFilesystemImplementation.swift:77:13: warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 75 |         let headers = (call.getObject("headers") ?? [:]) as [String: Any]
+ 76 |         let params = (call.getObject("params") ?? [:]) as [String: Any]
+ 77 |         let responseType = call.getString("responseType", "text")
+    |             `- warning: initialization of immutable value 'responseType' was never used; consider replacing with assignment to '_' or removing it [#NoUsage]
+ 78 |         let connectTimeout = call.getDouble("connectTimeout")
+ 79 |         let readTimeout = call.getDouble("readTimeout")
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+error: the following command failed with exit code 0 but produced no further output
+SwiftCompile normal arm64 (in target 'CapacitorCalendarPlugin' from project 'EbarooniCapacitorCalendar')
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:108:69: warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+106 |                 eventStore.requestFullAccessToReminders(completion: requestAccessHandler)
+107 |             } else {
+108 |                 eventStore.requestAccess(to: .reminder, completion: requestAccessHandler)
+    |                                                                     `- warning: converting non-Sendable function value to '@Sendable (Bool, (any Error)?) -> Void' may introduce data races
+109 |             }
+110 |         }
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:260:13: warning: variable 'reminderObject' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+258 | 
+259 |     static func reminderToJSObject(_ reminder: EKReminder) -> JSObject {
+260 |         var reminderObject: JSObject = [
+    |             `- warning: variable 'reminderObject' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+261 |             "id": reminder.calendarItemIdentifier,
+262 |             "title": reminder.title ?? NSNull(),
+
+/Users/runner/work/stormfile/stormfile/native/node_modules/@ebarooni/capacitor-calendar/ios/Plugin/Utils/ImplementationHelper.swift:417:13: warning: variable 'obj' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+415 | 
+416 |     static func eventAttendeeToJSObject(_ attendee: EKParticipant) -> JSObject {
+417 |         var obj: JSObject = [
+    |             `- warning: variable 'obj' was never mutated; consider changing to 'let' constant [#VariableNeverMutated]
+418 |             "email": NSNull(),
+419 |             "name": attendee.name ?? NSNull(),
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+/* com.apple.actool.document.warnings */
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/DerivedSources/GeneratedAssetSymbols.swift
+
+/* com.apple.actool.document.warnings */
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/Users/runner/work/stormfile/stormfile/native/ios/App/App/Assets.xcassets:./Splash.imageset/(null)[2d][splash-2732x2732-1.png]: warning: The image set "Splash" has 3 unassigned children.
+/* com.apple.actool.compilation-results */
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/Library/Developer/Xcode/DerivedData/App-aruzcybipbludjcdwzevcshtjemy/Build/Intermediates.noindex/ArchiveIntermediates/App/IntermediateBuildFilesPath/App.build/Release-iphoneos/App.build/assetcatalog_output/thinned/Assets.car
+
+note: Using codesigning identity override: 
+2026-12-17 04:09:53.507 xcodebuild[15054:53350] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/App_2026-12-17_04-09-53.503.xcdistributionlogs".
+2026-12-17 04:11:45.425 xcodebuild[15054:53350] Starting upload
+2026-12-17 04:11:47.612 xcodebuild[15054:53598] Progress 0%: Making copy of ‘App.ipa’…
+2026-12-17 04:11:47.618 xcodebuild[15054:53598] Progress 0%: Making copy of ‘App.ipa’…
+2026-12-17 04:11:47.623 xcodebuild[15054:53598] Progress 0%: Preparing to upload ‘App.ipa’…
+2026-12-17 04:12:21.833 xcodebuild[15054:65075] Progress 0%: Analyzing package…
+2026-12-17 04:12:22.421 xcodebuild[15054:65075] Progress 0%: Sending analysis to App Store Connect…
+2026-12-17 04:12:22.736 xcodebuild[15054:65075] Progress 0%: Sending analysis to App Store Connect…
+2026-12-17 04:12:23.505 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:23.970 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:25.258 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:25.571 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:30.717 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:30.899 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:35.990 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:36.152 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:41.216 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect analysis response…
+2026-12-17 04:12:42.013 xcodebuild[15054:65075] Progress 0%: Sending SPI analysis to App Store Connect…
+2026-12-17 04:12:42.239 xcodebuild[15054:65075] Progress 0%: Sending SPI analysis to App Store Connect…
+2026-12-17 04:12:42.893 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:43.265 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:44.728 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:44.866 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:49.927 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:50.096 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:55.225 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:12:55.429 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:13:00.584 xcodebuild[15054:65075] Progress 0%: Waiting for App Store Connect SPI analysis response…
+2026-12-17 04:13:00.777 xcodebuild[15054:65075] Progress 0%: Requesting upload instructions from App Store Connect…
+2026-12-17 04:13:01.663 xcodebuild[15054:65075] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-17 04:13:01.675 xcodebuild[15054:65075] Progress 0%: Preparing file for upload to App Store Connect…
+2026-12-17 04:13:02.045 xcodebuild[15054:65075] Progress 0%: Uploading to App Store Connect…
+2026-12-17 04:13:02.046 xcodebuild[15054:65075] Progress 0%: Uploading to App Store Connect…
+2026-12-17 04:13:02.046 xcodebuild[15054:65075] Progress 0%: Uploading to App Store Connect…
+2026-12-17 04:13:02.047 xcodebuild[15054:65075] Progress 0%: Uploading to App Store Connect…
+2026-12-17 04:13:02.379 xcodebuild[15054:65075] Progress 54%: Uploading to App Store Connect…
+2026-12-17 04:13:02.379 xcodebuild[15054:65075] Progress 54%: Uploading to App Store Connect…
+2026-12-17 04:13:02.852 xcodebuild[15054:65075] Progress 100%: Uploading to App Store Connect…
+2026-12-17 04:13:02.853 xcodebuild[15054:65075] Progress 100%: Uploading to App Store Connect…
+2026-12-17 04:13:03.206 xcodebuild[15054:65075] Progress 0%: Uploading to App Store Connect…
+2026-12-17 04:13:03.206 xcodebuild[15054:65075] Progress 0%: Getting upload status…
+2026-12-17 04:13:03.612 xcodebuild[15054:65075] Progress 0%: Completing upload…
+2026-12-17 04:13:04.724 xcodebuild[15054:65075] Progress 0%: Uploading “App.ipa” is complete.
+2026-12-17 04:13:04.724 xcodebuild[15054:65075] Progress 0%: Uploading “App.ipa” is complete.
+2026-12-17 04:13:04.725 xcodebuild[15054:65075] Progress 100%: Uploading “App.ipa” is complete.
+2026-12-17 04:13:04.725 xcodebuild[15054:65075] Progress 100%: Uploading “App.ipa” is complete.
+2026-12-17 04:13:04.728 xcodebuild[15054:65075] Progress 100%: Waiting for package to begin processing…
+2026-12-17 04:13:04.914 xcodebuild[15054:65075] Progress 100%: Uploaded package is processing.
+2026-12-17 04:13:04.942 xcodebuild[15054:65075] Progress 100%: Upload succeeded.
+Uploaded App
+** EXPORT SUCCEEDED **
+
+UPLOADED StormFile 1.0.1 (160) to App Store Connect. It appears in TestFlight after Apple finishes processing (usually 10-30 minutes).
