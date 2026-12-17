@@ -144,7 +144,7 @@ if n is not None:
     adb("shell", "input", "tap", *map(str, center(n2))); time.sleep(3)
     end2 = time.time() + 40; nxt = None
     while time.time() < end2:
-        root = clear_anr(dump()); nxt = find(root, r"About this property|Edit name and city")
+        root = clear_anr(dump()); nxt = find(root, r"About this property|Edit name and city|SET UP STORMFILE|Set up StormFile|STEP 1 OF 3|Step 1 of 3")
         if nxt is not None: break
         time.sleep(2)
     dump("after-agree")
@@ -174,7 +174,7 @@ for i in range(COLD):
     shown = None; resent = False
     while time.time() < t1 + 45:
         r = dump()
-        if find(r, r"About this property|Edit name and city|I agree|StormFile is locked|Policy") is not None: shown = time.time() - t1; break
+        if find(r, r"About this property|Edit name and city|SET UP STORMFILE|Set up StormFile|STEP 1 OF 3|Step 1 of 3|I agree|StormFile is locked|Policy") is not None: shown = time.time() - t1; break
         if find(r, r"isn't responding") is not None:
             w = find(r, r"^\s*Wait\s*$") or find(r, r"Wait")
             if w is not None: adb("shell", "input", "tap", *map(str, center(w)))
