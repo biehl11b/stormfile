@@ -1,0 +1,57 @@
+12-17 04:32:28.701  1577  3309 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+12-17 04:32:28.725  1577  3434 I ActivityManager: Start proc 6453:com.coastlinecode.stormfile/u0a80 for activity com.coastlinecode.stormfile/.MainActivity
+12-17 04:32:28.749  6453  6453 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-17 04:32:28.761  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-17 04:32:28.761  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-17 04:32:28.761  6453  6453 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-17 04:32:28.761  6453  6453 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-17 04:32:28.761  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-17 04:32:28.761  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-17 04:32:28.762  6453  6453 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-17 04:32:28.762  6453  6453 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-17 04:32:28.762  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-17 04:32:28.762  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-17 04:32:28.762  6453  6453 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-17 04:32:28.762  6453  6453 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-17 04:32:28.762  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-17 04:32:28.762  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-17 04:32:28.762  6453  6453 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-17 04:32:28.763  6453  6453 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-17 04:32:28.763  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-17 04:32:28.763  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-17 04:32:28.763  6453  6453 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-17 04:32:28.763  6453  6453 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-17 04:32:28.763  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-17 04:32:28.763  6453  6453 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-17 04:32:28.763  6453  6453 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-17 04:32:28.763  6453  6453 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-17 04:32:28.801  6453  6453 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-17 04:32:28.802  6453  6476 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-17 04:32:28.802  6453  6476 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-17 04:32:28.812  6453  6453 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-17 04:32:28.823  1577  2033 I ActivityManager: Start proc 6480:com.android.chrome:sandboxed_process0/u0i8 for webview_service com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0
+12-17 04:32:28.830  1819  1835 W asset   : Asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk is neither a directory nor file (type=1).
+12-17 04:32:28.830  1819  1835 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk
+12-17 04:32:28.830  1819  1835 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-17 04:32:28.830  1819  1835 W asset   : Asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk is neither a directory nor file (type=1).
+12-17 04:32:28.830  1819  1835 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk
+12-17 04:32:28.830  1819  1835 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-17 04:32:28.830  1819  1835 W asset   : Asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk is neither a directory nor file (type=1).
+12-17 04:32:28.830  1819  1835 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk
+12-17 04:32:28.830  1819  1835 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-17 04:32:28.831  1819  1835 W asset   : Asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk is neither a directory nor file (type=1).
+12-17 04:32:28.831  1819  1835 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk
+12-17 04:32:28.831  1819  1835 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-17 04:32:28.831  1819  1835 W asset   : Asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk is neither a directory nor file (type=1).
+12-17 04:32:28.831  1819  1835 E ResourcesManager: failed to add asset path /data/app/com.coastlinecode.stormfile-ajfDff8FFFLlqQZ5rB4IBA==/base.apk
+12-17 04:32:28.831  1819  1835 W PackageManager: Failure retrieving resources for com.coastlinecode.stormfile
+12-17 04:32:28.936  6453  6453 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-17 04:32:28.938  6453  6453 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-17 04:32:28.941  6453  6453 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-17 04:32:28.947  6453  6453 D Capacitor: Starting BridgeActivity
+12-17 04:32:28.959  6466  6466 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 04:32:29.031  6480  6513 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-17 04:32:29.093  6466  6466 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 04:32:29.255  1577  1670 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +535ms
+12-17 04:32:29.362  6453  6473 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-17 04:32:31.351  6466  6466 D AndroidRuntime: Shutting down VM
