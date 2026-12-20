@@ -3,6 +3,13 @@
    {S} = a state name, {M} = a month name, {X} = a property or item name. Within each kind they keep the same order.
    Letters and the claim packet stay in English on purpose: they go to the insurance company. */
 window.SF_ES = {
+// ---- Agency version
+"Provided by": "Ofrecido por",
+"Your agent:": "Su agente:",
+"Call your agent too.": "Llame también a su agente.",
+"Your agent can help you report the claim and explain what your policy covers.": "Su agente puede ayudarle a reportar el reclamo y explicarle qué cubre su póliza.",
+"Questions about your coverage? Ask your agent. Your full policy and your insurance company decide what’s covered.": "¿Preguntas sobre su cobertura? Pregúntele a su agente. Su póliza completa y su compañía de seguros deciden qué está cubierto.",
+"Call your agent": "Llamar a su agente",
 // ---- Start screen
 "StormFile by Coastline Code": "StormFile de Coastline Code",
 "Be claim-ready before the storm": "Esté listo para su reclamo antes de la tormenta",
@@ -1082,7 +1089,7 @@ window.SF_ES = {
 "Your next step": "Su siguiente paso",
 "Report the damage to your insurance company. Write the claim number they give you below.": "Reporte los daños a su compañía de seguros. Escriba abajo el número de reclamo que le den.",
 "Report the damage to your insurance company at {X}. Write the claim number they give you below.": "Reporte los daños a su compañía de seguros al {X}. Escriba abajo el número de reclamo que le den.",
-"Call {X}": "Llamar al {X}",
+"Call your agent": "Llamar a su agente",
 "Enter the date of loss (the day the storm hit).": "Escriba la fecha de la pérdida (el día que llegó la tormenta).",
 "Lock your before-storm record, so the adjuster can see your list was made before the damage.": "Bloquee su registro de antes de la tormenta, para que el ajustador vea que su lista se hizo antes del daño.",
 "When an adjuster is assigned, add their name, phone and email below.": "Cuando le asignen un ajustador, agregue abajo su nombre, teléfono y correo.",

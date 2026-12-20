@@ -614,6 +614,7 @@ function viewHome(){
     <h1>${esc(P.name)}</h1>
     ${S.renaming?'':`<button class="src" data-act="rename" style="align-self:flex-start">${P.street?'Edit name and address':'Edit name and address (add the street address)'}</button>`}
   </section>
+  ${partnerCard('home')}
   ${S.renaming ? `<div class="card" style="border-color:var(--accent)">
     <h2>About this property</h2>
     <label class="field">Name<input id="rnName" value="${esc(P.name)}" placeholder="e.g. Our house"></label>
@@ -1219,6 +1220,7 @@ function viewClaim(){
   const inv = invTotals(P);
   if(!claimStarted(P)) return `
   <section class="stack"><p class="label">${esc(P.name)} · claim mode</p><h1>The claim</h1></section>
+  ${partnerCard('claim')}
   <div class="card" style="border-color:var(--accent)">
     <h2>Had storm damage?</h2>
     <p class="small">Start here. StormFile walks you through it one step at a time:</p>
@@ -2404,6 +2406,34 @@ const RES_NATIONAL = [
 const telHref = ph => 'tel:+1' + String(ph).replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
 const extLink = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text || url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`;
 const telLink = ph => `<a class="tel" href="${esc(telHref(ph))}">${esc(ph)}</a>`;
+/* ---------- Agency version: "Provided by" an insurance agency ----------
+   An agency that offers StormFile to its clients gets its name and its agent's phone on Home and the Claim tab.
+   Loaded once from partners/<code>.json on this site (a link like ?agency=smith), then kept on the phone. */
+const partnerOf = () => (S.partner && S.partner.name) ? S.partner : null;
+function partnerCard(where){
+  const pa = partnerOf(); if(!pa) return '';
+  const who = pa.agent ? `${pa.agent}, ${pa.name}` : pa.name;
+  if(where === 'claim') return `<div class="card partner"><p class="small"><strong>Call your agent too.</strong> ${esc(who)}${pa.phone?` · ${telLink(pa.phone)}`:''}</p><p class="small muted">Your agent can help you report the claim and explain what your policy covers.</p></div>`;
+  return `<div class="card partner">
+    <p class="label">Provided by</p>
+    <h2 style="margin:0" data-notr>${esc(pa.name)}</h2>
+    ${pa.agent||pa.phone?`<p class="small">${pa.agent?`Your agent: <strong data-notr>${esc(pa.agent)}</strong>`:''}${pa.agent&&pa.phone?' · ':''}${pa.phone?`<span data-notr>${esc(pa.phone)}</span>`:''}</p>`:''}
+    <div class="row">${pa.phone?`<a class="btn-like" href="${esc(telHref(pa.phone))}">Call your agent</a>`:''}${pa.email && /^[^@\s]+@[^@\s]+$/.test(pa.email)?`<a class="btn-like" href="mailto:${esc(pa.email)}">Email</a>`:''}</div>
+    <p class="small muted">Questions about your coverage? Ask your agent. Your full policy and your insurance company decide what\u2019s covered.</p>
+  </div>`;
+}
+async function loadPartner(){
+  let code = '';
+  try{ code = (new URLSearchParams(location.search).get('agency') || '').toLowerCase(); }catch(e){}
+  if(!/^[a-z0-9-]{2,40}$/.test(code)) return;
+  try{
+    const r = await fetch('partners/' + code + '.json', {cache:'no-store'}); if(!r.ok) return;
+    const j = await r.json(), str = v => (typeof v === 'string' ? v.trim().slice(0, 80) : '');
+    const pa = {code, name:str(j.name), agent:str(j.agent), phone:str(j.phone), email:str(j.email)};
+    if(!pa.name) return;
+    S.partner = pa; save(); render();
+  }catch(e){}
+}
 function resItem(name, what, url, phone){
   return `<div class="res"><strong>${esc(name)}</strong>${what?`<span class="small">${esc(what)}</span>`:''}
     <div class="res-links small">${phone?telLink(phone):''}${url?extLink(url):''}</div></div>`;
@@ -3597,7 +3627,7 @@ view.addEventListener('submit', e=>{
 
 load(); if(!VIEWS[S.tab]) S.tab='home';
 if(!S.lang) S.lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en'; // Spanish phones start in Spanish
-render(); if(S.lang === 'es') I18N.set('es'); showLock(); runAgeCheck(); setTimeout(()=>backfillFingerprints().catch(()=>{}), 1500);
+render(); if(S.lang === 'es') I18N.set('es'); showLock(); loadPartner(); runAgeCheck(); setTimeout(()=>backfillFingerprints().catch(()=>{}), 1500);
 bioSupported().then(ok=>{ BIO_OK = ok; if(S.tab==='settings') render(); });
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 if(!NAT && 'serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
