@@ -1,0 +1,51 @@
+12-30 02:45:41.795  1906  1944 I ActivityManager: Force stopping com.coastlinecode.stormfile appid=10148 user=0: pkg removed
+12-30 02:45:41.826  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-30 02:45:41.826  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-30 02:45:41.826  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-30 02:45:41.826  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-30 02:45:41.903  1906  1923 E PackageManager: failed to find package com.coastlinecode.stormfile
+12-30 02:45:41.903  1906  1923 E OverlayManager: Failed to change enabled overlays for com.coastlinecode.stormfile user 0
+12-30 02:45:42.039  2038  2038 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.coastlinecode.stormfile]
+12-30 02:45:42.238  1906  2001 D WifiConfigManager: Remove all networks for app ApplicationInfo{61fdf0d com.coastlinecode.stormfile}
+12-30 02:45:42.262  1906  1906 I ConditionProviders: Disallowing condition provider com.coastlinecode.stormfile
+12-30 02:45:42.265  7641  8215 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.coastlinecode.stormfile flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+12-30 02:45:42.265  7641  8215 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:com.coastlinecode.stormfile flg=0x5000010 cmp=com.android.providers.media/.MediaService (has extras) }
+12-30 02:45:42.296  1906  2001 E PasspointManager: No app ops listener found for com.coastlinecode.stormfile
+12-30 02:45:42.337  2480  8228 I Icing   : doRemovePackageData com.coastlinecode.stormfile
+12-30 02:45:43.209  1906  1944 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/com.coastlinecode.stormfile-xBbC4sIEdOhs9jWxtN0SmA==/base.apk pkg=com.coastlinecode.stormfile isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.coastlinecode.stormfile-xBbC4sIEdOhs9jWxtN0SmA==/oat classLoaderContext=PCL[]
+12-30 02:45:43.209  1783  1958 V installd: DexInv: --- BEGIN '/data/app/com.coastlinecode.stormfile-xBbC4sIEdOhs9jWxtN0SmA==/base.apk' ---
+12-30 02:45:43.216  8270  8270 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/com.coastlinecode.stormfile-xBbC4sIEdOhs9jWxtN0SmA== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-30 02:45:43.527  1783  1958 V installd: DexInv: --- END '/data/app/com.coastlinecode.stormfile-xBbC4sIEdOhs9jWxtN0SmA==/base.apk' (success) ---
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-30 02:45:43.547  1906  1932 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-30 02:45:43.569  2038  8207 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 02:45:43.569  2038  7886 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 02:45:43.575  2480  8218 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-30 02:45:43.606  2480  8218 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://GI3S209qLDr0wLgk1PxXFchGBdstqdyOJEoyJP0LyLKGtfqzIL7G8ZsC7akDn35L8dxQ4mJZ_mi3FOMfaQx85A==@com.coastlinecode.stormfile/ was not found. Marking affiliation data as stale...
+12-30 02:45:45.593  1906  2821 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+12-30 02:45:45.640  1906  2849 I ActivityManager: Start proc 8282:com.coastlinecode.stormfile/u0a149 for activity {com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity}
+12-30 02:45:45.653  8282  8282 I chatty  : uid=10149(com.coastlinecode.stormfile) identical 1 line
+12-30 02:45:45.663  8282  8282 I WebViewFactory: Loading com.google.android.webview version 74.0.3729.185 (code 373018568)
+12-30 02:45:45.680  8282  8282 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:45:45.747  8282  8282 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-30 02:45:45.756  1906  1933 I ActivityManager: Start proc 8312:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0/u0i8 for  {com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0}
+12-30 02:45:45.757  8282  8282 E chromium: [ERROR:filesystem_posix.cc(89)] stat /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crashpad: No such file or directory (2)
+12-30 02:45:45.757  8282  8282 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crashpad: No such file or directory (2)
+12-30 02:45:45.880  8307  8307 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:45.887  8307  8307 I AndroidRuntime: Using default boot image
+12-30 02:45:45.893  8307  8307 I AndroidRuntime: Leaving lock profiling enabled
+12-30 02:45:45.921  8282  8282 D Capacitor: Starting BridgeActivity
+12-30 02:45:46.001  8307  8307 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 02:45:46.026  8312  8329 I chromium: [INFO:library_loader_hooks.cc(50)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:45:45.905  8282  8282 W RenderThread: type=1400 audit(0.0:233): avc: denied { write } for name="property_service" dev="tmpfs" ino=7323 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.coastlinecode.stormfile
+12-30 02:45:46.231  1906  1931 I ActivityTaskManager: Displayed com.coastlinecode.stormfile/.MainActivity: +637ms
+12-30 02:45:46.416  8282  8361 I chatty  : uid=10149(com.coastlinecode.stormfile) Chrome_InProcGp identical 2 lines
+12-30 02:45:46.883  8282  8348 W BillingClient: 	at com.coastlinecode.stormfile.PurchasePlugin.ready(SourceFile:41)
+12-30 02:45:46.883  8282  8348 W BillingClient: 	at com.coastlinecode.stormfile.PurchasePlugin.check(SourceFile:22)
+12-30 02:45:46.883  8282  8348 W BillingClient: 	at com.coastlinecode.stormfile.f.run(SourceFile:282)
+12-30 02:45:47.327  8307  8307 D AndroidRuntime: Shutting down VM
