@@ -1,0 +1,736 @@
+--------- beginning of main
+12-30 02:45:36.260  5563  5563 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:36.261  5563  5563 D AndroidRuntime: CheckJNI is OFF
+12-30 02:45:36.272  5563  5563 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:36.274  5563  5563 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-30 02:45:36.282  5563  5563 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-30 02:45:36.282  5563  5563 E android.os.Debug: failed to load memtrack module: -2
+12-30 02:45:36.283  5563  5563 I Radio-JNI: register_android_hardware_Radio DONE
+12-30 02:45:36.286  5563  5563 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+--------- beginning of system
+12-30 02:45:36.288  1627  2133 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000 on display 0
+12-30 02:45:36.289  1627  2133 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-30 02:45:36.289  1627  2133 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-30 02:45:36.289  1627  2133 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-30 02:45:36.289  1627  2133 W ResourceType: For resource 0x7f130277, entry index(631) is beyond type entryCount(220)
+12-30 02:45:36.289  1627  2133 W ResourceType: For resource 0x7f130278, entry index(632) is beyond type entryCount(220)
+12-30 02:45:36.289  1627  2133 W ResourceType: For resource 0x7f130123, entry index(291) is beyond type entryCount(220)
+12-30 02:45:36.290  1627  1648 W ResourceType: For resource 0x7f1200d1, entry index(209) is beyond type entryCount(208)
+12-30 02:45:36.292  5563  5563 D AndroidRuntime: Shutting down VM
+12-30 02:45:36.298  5573  5573 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:36.302  1627  3465 I ActivityManager: Start proc 5573:com.coastlinecode.stormfile/u0a80 for activity com.coastlinecode.stormfile/.MainActivity
+12-30 02:45:36.317  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-30 02:45:36.318  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-30 02:45:36.318  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-30 02:45:36.357  5573  5573 W System  : ClassLoader referenced unknown path: /system/app/Chrome/lib/x86_64
+12-30 02:45:36.359  5573  5573 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-30 02:45:36.377  1309  2077 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8294400
+12-30 02:45:36.383  5573  5573 I art     : Rejecting re-init on previously-failed class java.lang.Class<uJ>: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/webkit/TracingController;
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class java.lang.Class.classForName!(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:400)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-30 02:45:36.383  5573  5573 I art     :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1246)
+12-30 02:45:36.383  5573  5573 I art     :   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1024)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5361)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread.-wrap2(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1528)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.os.Looper.loop() (Looper.java:154)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-30 02:45:36.383  5573  5573 I art     :   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:866)
+12-30 02:45:36.383  5573  5573 I art     :   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:756)
+12-30 02:45:36.383  5573  5573 I art     : Caused by: java.lang.ClassNotFoundException: Didn't find class "android.webkit.TracingController" on path: DexPathList[[zip file "/system/app/Chrome/Chrome.apk"],nativeLibraryDirectories=[/system/app/Chrome/lib/x86_64, /system/app/Chrome/Chrome.apk!/lib/x86_64, /system/lib64, /vendor/lib64, /system/lib64, /vendor/lib64]]
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class dalvik.system.BaseDexClassLoader.findClass(java.lang.String) (BaseDexClassLoader.java:56)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String, boolean) (ClassLoader.java:380)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class java.lang.ClassLoader.loadClass(java.lang.String) (ClassLoader.java:312)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class java.lang.Class.classForName!(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:-2)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class java.lang.Class.forName(java.lang.String, boolean, java.lang.ClassLoader) (Class.java:400)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:349)
+12-30 02:45:36.383  5573  5573 I art     :   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:194)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.String android.webkit.WebSettings.getDefaultUserAgent(android.content.Context) (WebSettings.java:1246)
+12-30 02:45:36.383  5573  5573 I art     :   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.Instrumentation.callApplicationOnCreate(android.app.Application) (Instrumentation.java:1024)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) (ActivityThread.java:5361)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread.-wrap2(android.app.ActivityThread, android.app.ActivityThread$AppBindData) (ActivityThread.java:-1)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread$H.handleMessage(android.os.Message) (ActivityThread.java:1528)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.os.Handler.dispatchMessage(android.os.Message) (Handler.java:102)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.os.Looper.loop() (Looper.java:154)
+12-30 02:45:36.383  5573  5573 I art     :   at void android.app.ActivityThread.main(java.lang.String[]) (ActivityThread.java:6077)
+12-30 02:45:36.383  5573  5573 I art     :   at java.lang.Object java.lang.reflect.Method.invoke!(java.lang.Object, java.lang.Object[]) (Method.java:-2)
+12-30 02:45:36.383  5573  5573 I art     :   at void com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run() (ZygoteInit.java:866)
+12-30 02:45:36.383  5573  5573 I art     :   at void com.android.internal.os.ZygoteInit.main(java.lang.String[]) (ZygoteInit.java:756)
+12-30 02:45:36.383  5573  5573 I art     : 
+12-30 02:45:36.392  5573  5573 I cr_LibraryLoader: Time to load native libraries: 1 ms (timestamps 4564-4565)
+12-30 02:45:36.394  5573  5573 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:45:36.394  5573  5573 I cr_LibraryLoader: Expected native library version number "69.0.3497.100", actual native library version number "69.0.3497.100"
+12-30 02:45:36.395  5573  5594 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-30 02:45:36.395  5573  5594 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-30 02:45:36.397  5573  5594 W System  : ClassLoader referenced unknown path: 
+12-30 02:45:36.404  5573  5594 W System  : ClassLoader referenced unknown path: /system/app/Chrome/lib/x86_64
+12-30 02:45:36.405  1798  1798 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-30 02:45:36.405  1798  1798 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-30 02:45:36.405  1798  1798 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-30 02:45:36.405  1798  1798 W ResourceType: For resource 0x7f1200d1, entry index(209) is beyond type entryCount(208)
+12-30 02:45:36.406  5573  5573 I cr_BrowserStartup: Initializing chromium process, singleProcess=true
+12-30 02:45:36.410  5573  5573 W ResourceType: For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(210)
+12-30 02:45:36.410  5573  5573 W ResourceType: For resource 0x7f1204b0, entry index(1200) is beyond type entryCount(208)
+12-30 02:45:36.410  5573  5573 W ResourceType: Failure getting entry for 0x7f1204b0 (t=17 e=1200) (error -75)
+12-30 02:45:36.438  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-30 02:45:36.438  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-30 02:45:36.438  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-30 02:45:36.483  2354  2441 D EGL_emulation: eglMakeCurrent: 0x7ce2864493c0: ver 3 0 (tinfo 0x7ce28640cb60)
+12-30 02:45:36.489  5573  5573 I SF_LIFE : web viewer ready before the first screen
+12-30 02:45:36.498  5573  5573 W ResourceType: For resource 0x7f1200d1, entry index(209) is beyond type entryCount(208)
+12-30 02:45:36.499  5573  5573 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-30 02:45:36.499  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-30 02:45:36.499  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-30 02:45:36.499  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-30 02:45:36.500  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 208, previously 210
+12-30 02:45:36.500  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 254, previously 257
+12-30 02:45:36.500  5573  5573 W ResourceType: ResTable_typeSpec entry count inconsistent: given 220, previously 1122
+12-30 02:45:36.500  5573  5573 W ResourceType: For resource 0x7f13021c, entry index(540) is beyond type entryCount(220)
+12-30 02:45:36.500  5573  5573 W ResourceType: For resource 0x7f130277, entry index(631) is beyond type entryCount(220)
+12-30 02:45:36.500  5573  5573 W ResourceType: For resource 0x7f130278, entry index(632) is beyond type entryCount(220)
+12-30 02:45:36.500  5573  5573 W ResourceType: For resource 0x7f130123, entry index(291) is beyond type entryCount(220)
+12-30 02:45:36.500  5573  5573 I SF_LIFE : onCreate restored=false
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f130217, entry index(535) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f130223, entry index(547) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f13021d, entry index(541) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f13013e, entry index(318) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f130147, entry index(327) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f130217, entry index(535) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f130223, entry index(547) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f13021d, entry index(541) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f13013e, entry index(318) is beyond type entryCount(220)
+12-30 02:45:36.504  5573  5573 W ResourceType: For resource 0x7f130147, entry index(327) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130304, entry index(772) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130304, entry index(772) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130306, entry index(774) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f13030a, entry index(778) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130308, entry index(776) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f13027b, entry index(635) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130318, entry index(792) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302ef, entry index(751) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f1, entry index(753) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f13027b, entry index(635) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130316, entry index(790) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f2, entry index(754) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130281, entry index(641) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f3, entry index(755) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302fa, entry index(762) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130280, entry index(640) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f13031c, entry index(796) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130301, entry index(769) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130302, entry index(770) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130319, entry index(793) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f13031a, entry index(794) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130210, entry index(528) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130315, entry index(789) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130317, entry index(791) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130328, entry index(808) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130300, entry index(768) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1302fe, entry index(766) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1301af, entry index(431) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130198, entry index(408) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1301af, entry index(431) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1301c2, entry index(450) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1301ab, entry index(427) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f1301ac, entry index(428) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130331, entry index(817) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f130330, entry index(816) is beyond type entryCount(220)
+12-30 02:45:36.505  5573  5573 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130304, entry index(772) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130304, entry index(772) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130306, entry index(774) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f13030a, entry index(778) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130308, entry index(776) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f13027b, entry index(635) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130318, entry index(792) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302ef, entry index(751) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f1, entry index(753) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f13027b, entry index(635) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130316, entry index(790) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f2, entry index(754) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130281, entry index(641) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f3, entry index(755) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302fa, entry index(762) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130280, entry index(640) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f13031c, entry index(796) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130301, entry index(769) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130302, entry index(770) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130319, entry index(793) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f13031a, entry index(794) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130210, entry index(528) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130315, entry index(789) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130317, entry index(791) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130328, entry index(808) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130300, entry index(768) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1302fe, entry index(766) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1301af, entry index(431) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130198, entry index(408) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1301af, entry index(431) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1301c2, entry index(450) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1301ab, entry index(427) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f1301ac, entry index(428) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130331, entry index(817) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f130330, entry index(816) is beyond type entryCount(220)
+12-30 02:45:36.507  5573  5573 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130304, entry index(772) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130304, entry index(772) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130306, entry index(774) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f13030a, entry index(778) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130308, entry index(776) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f13027b, entry index(635) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130318, entry index(792) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302ef, entry index(751) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f1, entry index(753) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f13027b, entry index(635) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130316, entry index(790) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f2, entry index(754) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130281, entry index(641) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f3, entry index(755) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302f7, entry index(759) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302fa, entry index(762) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130280, entry index(640) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f13031c, entry index(796) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130301, entry index(769) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130302, entry index(770) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130319, entry index(793) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f13031a, entry index(794) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130210, entry index(528) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130315, entry index(789) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130317, entry index(791) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130328, entry index(808) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130300, entry index(768) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1302fe, entry index(766) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1301af, entry index(431) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130198, entry index(408) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1301af, entry index(431) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1301c2, entry index(450) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1301ab, entry index(427) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f1301ac, entry index(428) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130331, entry index(817) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f130330, entry index(816) is beyond type entryCount(220)
+12-30 02:45:36.508  5573  5573 W ResourceType: For resource 0x7f0800ff, entry index(255) is beyond type entryCount(254)
+12-30 02:45:36.512  5573  5573 D Capacitor: Starting BridgeActivity
+12-30 02:45:36.529  5573  5573 I SF_LIFE : Purchase ready
+12-30 02:45:36.552  1627  1638 I WindowManager: Destroying surface Surface(name=com.android.launcher3/com.android.launcher3.Launcher) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.WindowManagerService.tryStartExitingAnimation:3024 com.android.server.wm.WindowManagerService.relayoutWindow:2904 com.android.server.wm.Session.relayout:224 android.view.IWindowSession$Stub.onTransact:286 com.android.server.wm.Session.onTransact:145 
+12-30 02:45:36.594  5573  5602 W cr_media: Requires BLUETOOTH permission
+12-30 02:45:36.603  5573  5573 I SF_LIFE : screen started
+12-30 02:45:36.607  5588  5588 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:36.608  5588  5588 D AndroidRuntime: CheckJNI is OFF
+12-30 02:45:36.622  5573  5618 E libEGL  : validate_display:99 error 3008 (EGL_BAD_DISPLAY)
+12-30 02:45:36.628  1309  1323 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-30 02:45:36.629  5588  5588 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:36.634  5588  5588 D ICU     : No timezone override file found: /data/local/tmp/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-30 02:45:36.643  5573  5618 D         : HostConnection::get() New Host Connection established 0x7ce274c75cc0, tid 5618
+12-30 02:45:36.652  5588  5588 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-30 02:45:36.652  5588  5588 E android.os.Debug: failed to load memtrack module: -2
+12-30 02:45:36.653  5588  5588 I Radio-JNI: register_android_hardware_Radio DONE
+12-30 02:45:36.656  5588  5588 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 02:45:36.660  5573  5573 D         : HostConnection::get() New Host Connection established 0x7ce274c75360, tid 5573
+12-30 02:45:36.661  5573  5618 D EGL_emulation: eglCreateContext: 0x7ce271829720: maj 3 min 0 rcv 3
+12-30 02:45:36.662  5573  5618 D EGL_emulation: eglMakeCurrent: 0x7ce271829720: ver 3 0 (tinfo 0x7ce272bbb4a0)
+12-30 02:45:36.663  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-30 02:45:36.663  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-30 02:45:36.670  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x000087fe
+12-30 02:45:36.677  5573  5620 I OpenGLRenderer: Initialized EGL, version 1.4
+12-30 02:45:36.677  5573  5620 D OpenGLRenderer: Swap behavior 1
+12-30 02:45:36.678  5573  5620 D         : HostConnection::get() New Host Connection established 0x7ce2864138c0, tid 5620
+12-30 02:45:36.680  5573  5620 D EGL_emulation: eglCreateContext: 0x7ce271c295e0: maj 3 min 0 rcv 3
+12-30 02:45:36.685  5573  5618 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-30 02:45:36.686  5573  5618 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-30 02:45:36.696  5573  5620 D EGL_emulation: eglMakeCurrent: 0x7ce271c295e0: ver 3 0 (tinfo 0x7ce286577ba0)
+12-30 02:45:36.696  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-30 02:45:36.696  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-30 02:45:36.706  5573  5618 D EGL_emulation: eglCreateContext: 0x7ce271c2b5c0: maj 3 min 0 rcv 3
+12-30 02:45:36.717  5573  5618 D EGL_emulation: eglMakeCurrent: 0x7ce271c2b5c0: ver 3 0 (tinfo 0x7ce272bbb4a0)
+12-30 02:45:36.723  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008cdf
+12-30 02:45:36.723  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008824
+12-30 02:45:36.728  5573  5620 D EGL_emulation: eglMakeCurrent: 0x7ce271c295e0: ver 3 0 (tinfo 0x7ce286577ba0)
+12-30 02:45:36.728  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008a34
+12-30 02:45:36.731  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-30 02:45:36.731  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ff
+12-30 02:45:36.880  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:36.886  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008a34
+12-30 02:45:36.886  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x00008073
+12-30 02:45:36.886  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ff
+12-30 02:45:36.891  5573  5618 E eglCodecCommon: glUtilsParamSize: unknow param 0x000088ff
+12-30 02:45:36.949  1627  1648 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +657ms
+12-30 02:45:36.976  1627  1648 I WindowManager: Destroying surface Surface(name=Starting com.coastlinecode.stormfile) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.destroyOrSaveSurface:2100 com.android.server.wm.AppWindowToken.destroySurfaces:363 com.android.server.wm.WindowStateAnimator.finishExit:565 com.android.server.wm.WindowStateAnimator.stepAnimationLocked:491 com.android.server.wm.WindowAnimator.updateWindowsLocked:303 com.android.server.wm.WindowAnimator.animateLocked:704 
+12-30 02:45:37.004  1627  2424 I ActivityManager: Killing 3375:com.google.android.apps.photos/u0a62 (adj 906): empty #17
+12-30 02:45:37.010  1627  2427 D ActivityManager: cleanUpApplicationRecord -- 3375
+12-30 02:45:37.041  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.057  5573  5591 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-30 02:45:37.089  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.101  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.157  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.199  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.224  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.330  5573  5613 W BillingClient: There was an exception while unbinding service!
+12-30 02:45:37.330  5573  5613 W BillingClient: java.lang.IllegalArgumentException: Service not registered: l1.p@86b11ab
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:1289)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.app.ContextImpl.unbindService(ContextImpl.java:1511)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.content.ContextWrapper.unbindService(ContextWrapper.java:648)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at l1.b.m(SourceFile:13)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at l1.b.l(SourceFile:67)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at l1.b.d(SourceFile:1)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at com.coastlinecode.stormfile.PurchasePlugin.ready(SourceFile:41)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at com.coastlinecode.stormfile.PurchasePlugin.check(SourceFile:22)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at com.getcapacitor.j0.a(SourceFile:26)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at com.coastlinecode.stormfile.f.run(SourceFile:282)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.os.Handler.handleCallback(Handler.java:751)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.os.Handler.dispatchMessage(Handler.java:95)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:45:37.330  5573  5613 W BillingClient: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:45:37.352  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.752  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.846  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.986  5588  5588 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-30 02:45:37.986  1627  1638 W WindowManager: Attempted to remove non-existing token: android.os.Binder@d2932ab
+12-30 02:45:37.987  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:37.990  5588  5588 D AndroidRuntime: Shutting down VM
+12-30 02:45:38.283  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.306  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.354  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.397  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.420  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.474  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.500  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.541  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.602  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.641  5573  5620 E eglCodecCommon: glUtilsParamSize: unknow param 0x000085b5
+12-30 02:45:38.690  5646  5646 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:38.691  5646  5646 D AndroidRuntime: CheckJNI is OFF
+12-30 02:45:38.701  5646  5646 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:38.704  5646  5646 D ICU     : No timezone override file found: /data/local/tmp/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-30 02:45:38.714  5646  5646 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-30 02:45:38.714  5646  5646 E android.os.Debug: failed to load memtrack module: -2
+12-30 02:45:38.714  5646  5646 I Radio-JNI: register_android_hardware_Radio DONE
+12-30 02:45:38.717  5646  5646 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 02:45:39.291  1627  1730 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 02:45:39.733  5646  5646 W AccessibilityNodeInfoDumper: Fetch time: 1ms
+12-30 02:45:39.733  1627  1638 W WindowManager: Attempted to remove non-existing token: android.os.Binder@5893576
+12-30 02:45:39.736  5646  5646 D AndroidRuntime: Shutting down VM
+12-30 02:45:39.782  1627  1641 I ActivityManager: Force stopping com.coastlinecode.stormfile appid=10080 user=-1: deletePackageX
+12-30 02:45:39.782  1627  1641 I ActivityManager: Killing 5573:com.coastlinecode.stormfile/u0a80 (adj 0): stop com.coastlinecode.stormfile
+12-30 02:45:39.782  1627  1641 D ActivityManager: cleanUpApplicationRecord -- 5573
+12-30 02:45:39.783  1627  1641 W ActivityManager: Force removing ActivityRecord{5e183bf u0 com.coastlinecode.stormfile/.MainActivity t10}: app died, no saved state
+12-30 02:45:39.784  1627  1641 I WindowManager: Destroying surface Surface(name=com.coastlinecode.stormfile/com.coastlinecode.stormfile.MainActivity) called by com.android.server.wm.WindowStateAnimator.destroySurface:2016 com.android.server.wm.WindowStateAnimator.destroySurfaceLocked:882 com.android.server.wm.WindowState.removeLocked:1456 com.android.server.wm.WindowManagerService.removeWindowInnerLocked:2484 com.android.server.wm.WindowManagerService.removeWindowLocked:2442 com.android.server.wm.WindowManagerService.removeWindowLocked:2311 com.android.server.wm.AppWindowToken.removeAllWindows:530 com.android.server.wm.AppWindowToken.removeAppFromTaskLocked:326 
+12-30 02:45:39.784  1627  1653 I PackageManager: Removing old permission: com.coastlinecode.stormfile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package com.coastlinecode.stormfile
+12-30 02:45:39.810  1627  1653 I art     : Starting a blocking GC Explicit
+12-30 02:45:39.825  1627  1653 I art     : Explicit concurrent mark sweep GC freed 21008(1394KB) AllocSpace objects, 9(184KB) LOS objects, 18% free, 18MB/22MB, paused 137us total 15.208ms
+12-30 02:45:39.841  1627  3464 D GraphicsStats: Buffer count: 2
+12-30 02:45:39.841  1627  3464 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ id=27, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED] ], android.os.BinderProxy@b990805)
+12-30 02:45:39.841  1627  1638 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ id=26, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED] ], android.os.BinderProxy@bd1677c)
+12-30 02:45:39.845  1627  1653 I ActivityManager: Force stopping com.coastlinecode.stormfile appid=10080 user=0: pkg removed
+12-30 02:45:39.845  1627  1711 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ id=27, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED] ]
+12-30 02:45:39.845  1627  1711 E ConnectivityService: RemoteException caught trying to send a callback msg for NetworkRequest [ id=26, legacyType=-1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED] ]
+12-30 02:45:39.851  1627  1640 W InputMethodInfo: Duplicated subtype definition found: , voice
+12-30 02:45:39.853  1744  1744 I GeofencerStateMachine: removeGeofences: removeRequest=RemoveGeofencingRequest[REMOVE_ALL packageName=com.coastlinecode.stormfile]
+12-30 02:45:39.857  1627  1730 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 02:45:39.863  1627  1670 I InputReader: Reconfiguring input devices.  changes=0x00000010
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: failed to remove uid from uid_cputime module
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: java.io.FileNotFoundException: /proc/uid_cputime/remove_uid_range (No such file or directory)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at java.io.FileOutputStream.open(Native Method)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at java.io.FileOutputStream.<init>(FileOutputStream.java:221)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at java.io.FileOutputStream.<init>(FileOutputStream.java:108)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at java.io.FileWriter.<init>(FileWriter.java:63)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.internal.os.KernelUidCpuTimeReader.removeUid(KernelUidCpuTimeReader.java:158)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.internal.os.BatteryStatsImpl.removeUidStatsLocked(BatteryStatsImpl.java:9805)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.server.am.BatteryStatsService.removeUid(BatteryStatsService.java:291)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.server.am.ActivityManagerService.broadcastIntentLocked(ActivityManagerService.java:17857)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.server.am.ActivityManagerService.broadcastIntent(ActivityManagerService.java:18346)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.server.pm.PackageManagerService$8.run(PackageManagerService.java:11407)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at android.os.Handler.handleCallback(Handler.java:751)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at android.os.Handler.dispatchMessage(Handler.java:95)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:45:39.865  1627  1653 E KernelUidCpuTimeReader: 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-30 02:45:39.877  1900  1900 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 02:45:39.917  5100  5100 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.startService:1385 android.content.ContextWrapper.startService:613 android.content.ContextWrapper.startService:613 com.android.keychain.KeyChainBroadcastReceiver.onReceive:12 android.app.ActivityThread.handleReceiver:3011 
+12-30 02:45:39.928  1731  1844 I LatinIME:LogUtils: Dictionary info: dictionary = main:en ; version = 54 ; date = 1414726273
+12-30 02:45:39.932  2650  5667 D VoicemailCleanupService: Cleaning up data for package: com.coastlinecode.stormfile
+12-30 02:45:39.932  2354  2441 D EGL_emulation: eglMakeCurrent: 0x7ce2864493c0: ver 3 0 (tinfo 0x7ce28640cb60)
+12-30 02:45:39.949  1744  5551 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_REMOVED [CONTEXT service_id=17 ]
+12-30 02:45:39.965  2274  5682 I UpdateIcingCorporaServi: Updating corpora: APPS=com.coastlinecode.stormfile, CONTACTS=MAYBE
+12-30 02:45:40.039  2370  2521 I Icing   : doRemovePackageData com.coastlinecode.stormfile
+12-30 02:45:40.072  2370  2543 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=null serviceId=36
+12-30 02:45:40.092  2370  4173 W Icing   : No valid account for uploading user actions
+12-30 02:45:40.121  2370  4173 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-30 02:45:40.128  2274  5682 I UpdateIcingCorporaServi: UpdateCorporaTask done [took 164 ms] updated apps [took 163 ms] 
+12-30 02:45:40.631  5694  5694 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:40.632  5694  5694 D AndroidRuntime: CheckJNI is OFF
+12-30 02:45:40.643  5694  5694 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:40.646  5694  5694 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-30 02:45:40.654  5694  5694 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-30 02:45:40.654  5694  5694 E android.os.Debug: failed to load memtrack module: -2
+12-30 02:45:40.654  5694  5694 I Radio-JNI: register_android_hardware_Radio DONE
+12-30 02:45:40.658  5694  5694 D AndroidRuntime: Calling main entry com.android.commands.pm.Pm
+12-30 02:45:40.661  5694  5694 I art     : System.exit called, status: 0
+12-30 02:45:40.661  5694  5694 I AndroidRuntime: VM exiting with result code 0.
+12-30 02:45:40.829  5709  5709 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:45:40.830  5709  5709 D AndroidRuntime: CheckJNI is OFF
+12-30 02:45:40.841  5709  5709 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:45:40.843  5709  5709 D ICU     : No timezone override file found: /data/misc/zoneinfo/current/icu/icu_tzdata.dat
+12-30 02:45:40.852  5709  5709 E memtrack: Couldn't load memtrack module (No such file or directory)
+12-30 02:45:40.852  5709  5709 E android.os.Debug: failed to load memtrack module: -2
+12-30 02:45:40.852  5709  5709 I Radio-JNI: register_android_hardware_Radio DONE
+12-30 02:45:40.855  5709  5709 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-30 02:45:40.858  5709  5709 D AndroidRuntime: Shutting down VM
+12-30 02:45:40.937  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.937  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.937  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.937  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.938  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.939  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.942  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.944  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.945  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.945  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.945  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.945  5719  5719 E Parcel  : Reading a NULL string not supported here.
+12-30 02:45:40.947  1308  1308 E SELinux : avc:  denied  { find } for service=netd pid=5719 uid=2000 scontext=u:r:shell:s0 tcontext=u:object_r:netd_service:s0 tclass=service_manager permissive=0
+12-30 02:45:40.947  1308  1308 E SELinux : avc:  denied  { find } for service=android.service.gatekeeper.IGateKeeperService pid=5719 uid=2000 scontext=u:r:shell:s0 tcontext=u:object_r:gatekeeper_service:s0 tclass=service_manager permissive=0
+12-30 02:45:40.942  5719  5719 W service : type=1400 audit(0.0:20): avc: denied { call } for scontext=u:r:shell:s0 tcontext=u:r:fingerprintd:s0 tclass=binder permissive=0
+12-30 02:45:41.088  2370  4173 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 02:45:41.089  2370  4173 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 02:45:41.093  2370  4173 I Icing   : Indexing done com.google.android.gms-apps
+12-30 02:45:41.095  2370  4173 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 02:45:41.156  1377  1377 I         : free_cache(468540) avail 6045970432
+12-30 02:45:41.168  2370  4173 I Icing   : Indexing com.google.android.googlequicksearchbox-applications_uri from com.google.android.googlequicksearchbox
+12-30 02:45:41.178  2370  4173 I Icing   : Indexing done com.google.android.googlequicksearchbox-applications_uri
+12-30 02:45:41.192  1377  1377 I         : free_cache(4988784) avail 6045499392
+12-30 02:45:41.313  1377  1377 I         : free_cache(45402) avail 6040510464
+12-30 02:45:41.350  1377  1377 I         : free_cache(11649398) avail 6040461312
+12-30 02:45:44.923  1627  2425 I ActivityManager: Killing 2802:com.android.providers.calendar/u0a2 (adj 906): empty #17
+12-30 02:45:44.957  1627  2076 D ActivityManager: cleanUpApplicationRecord -- 2802
+12-30 02:45:45.048  1627  1664 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-30 02:45:45.051  2370  5688 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:45.052  2370  5688 I Vision  : Checking for download completion for 133225 -- ocr
+12-30 02:45:55.055  2370  5751 I Vision  : Requesting optional module download of ocr.
+12-30 02:45:55.055  2370  5751 I Vision  : Checking for download completion for 143229 -- ocr
+12-30 02:45:55.418  2370  2521 I ContentMaintenance: Internal cache bytes used: 0; limit: 100000000; download size: 0
+12-30 02:45:55.421  2370  2521 I RealtimeCacheCleanup: Beginning Realtime garbage collection.
+12-30 02:45:55.421  2370  2521 I RealtimeCacheCleanup: Finished Realtime garbage collection.
+12-30 02:46:05.057  1627  1641 I ActivityManager: Killing 2979:com.google.android.music:main/u0a57 (adj 906): empty #17
+12-30 02:46:05.060  2370  5752 I Vision  : Requesting optional module download of ocr.
+12-30 02:46:05.060  2370  5752 I Vision  : Checking for download completion for 153233 -- ocr
+12-30 02:46:05.108  1627  1656 D ActivityManager: cleanUpApplicationRecord -- 2979
+12-30 02:46:05.108  1627  1656 I ActivityManager: Killing 2998:com.google.android.gms.unstable/u0a14 (adj 906): empty #17
+12-30 02:46:05.157  1627  3465 D ActivityManager: cleanUpApplicationRecord -- 2998
+12-30 02:46:05.583  2370  2707 I CastDatabase: Saving the database
+12-30 02:46:05.586  2370  2707 I SQLiteCastStore: [CastNetworkInfo] saved: 0, skipped: 0, [CastDeviceInfo]: saved 0, skipped 0, [Paired Guest Mode DeviceInfo] saved: 0, skipped: 0. [ProbedNetworks]: saved 0, skipped: 0, [ProbedSocketAddress]: saved 0, skipped: 0, [Network-Device pairs]: saved: 0
+12-30 02:46:13.137  2370  5362 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-30 02:46:13.137  2370  5362 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-30 02:46:13.138  2370  5362 I ChmraDebugLogger: [52] null
+12-30 02:46:13.138  2370  5362 W ChimeraConfigService: Retry attempt was throttled.
+12-30 02:46:15.062  2370  5754 I Vision  : Requesting optional module download of ocr.
+12-30 02:46:15.062  2370  5754 I Vision  : Checking for download completion for 163235 -- ocr
+12-30 02:46:22.105  1627  2425 I ActivityManager: Killing 5152:com.android.externalstorage/u0a13 (adj 906): empty #17
+12-30 02:46:22.157  1627  2076 D ActivityManager: cleanUpApplicationRecord -- 5152
+12-30 02:46:25.069  2370  5757 I Vision  : Requesting optional module download of ocr.
+12-30 02:46:25.069  2370  5757 I Vision  : Exceeded maximum feature download tries for ocr
+12-30 02:46:25.069  2370  5757 W Vision  : Request of optional module download of ocr failed.
+12-30 02:46:25.070  2370  5757 I Vision  : Checking for download completion for 173243 -- ocr
+12-30 02:46:25.081  5758  5758 W art     : Unexpected CPU variant for X86 using defaults: x86_64
+12-30 02:46:25.088  1627  1638 I ActivityManager: Start proc 5758:com.google.android.gms.unstable/u0a14 for service com.google.android.gms/.droidguard.DroidGuardService
+12-30 02:46:25.093  5758  5758 W System  : ClassLoader referenced unknown path: /system/priv-app/PrebuiltGmsCore/lib/x86_64
+12-30 02:46:25.115  5758  5758 W DynamiteModule: Local module descriptor class for providerinstaller not found.
+12-30 02:46:25.117  5758  5758 W ProviderHelper: Unknown dynamite feature providerinstaller
+12-30 02:46:25.119  5758  5758 I DynamiteModule: Considering local module providerinstaller:0 and remote module providerinstaller:0
+12-30 02:46:25.119  5758  5758 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module found. Local version is 0 and remote version is 0.
+12-30 02:46:25.121  5758  5758 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 286 native methods...
+12-30 02:46:25.127  5758  5758 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+12-30 02:46:25.128  5758  5758 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-30 02:46:25.132  5758  5758 I Safeboot: Checking safeboot...
+12-30 02:46:25.132  5758  5758 I Safeboot: Not entering safeboot; wrong process.
+12-30 02:46:25.147  5758  5758 I bezb    : Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+12-30 02:46:25.285  1744  3459 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:46:25.286  1744  3459 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:46:25.286  1744  3459 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.309  1744  3459 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:46:25.310  1744  3459 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:46:25.310  1744  3459 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.350  1744  2760 W GLSUser : [AppCertManager] Failed to get security token.
+12-30 02:46:25.350  1744  2760 W GLSUser : java.io.IOException: Invalid scope
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.350  1744  2760 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-30 02:46:25.351  1744  2760 I Auth    : [ReflectiveChannelBinder] Successfully bound channel!
+12-30 02:46:25.365  1744  2760 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:46:25.365  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:46:25.365  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.388  1744  2760 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:46:25.388  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:46:25.388  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.420  1744  2760 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-30 02:46:25.420  1744  2760 W GLSUser : java.io.IOException: Invalid device key response.
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:46:25.420  1744  2760 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-30 02:46:35.074  2370  5792 I Vision  : Requesting optional module download of ocr.
+12-30 02:46:35.076  2370  5792 I Vision  : Checking for download completion for 183250 -- ocr
+12-30 02:46:35.077  2370  5793 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:46:45.079  2370  5795 I Vision  : Requesting optional module download of ocr.
+12-30 02:46:45.079  2370  5795 I Vision  : Checking for download completion for 193253 -- ocr
+12-30 02:46:55.083  2370  5796 I Vision  : Requesting optional module download of ocr.
+12-30 02:46:55.083  2370  5796 I Vision  : Checking for download completion for 203256 -- ocr
+12-30 02:47:05.086  2370  5797 I Vision  : Requesting optional module download of ocr.
+12-30 02:47:05.086  2370  5797 I Vision  : Checking for download completion for 213259 -- ocr
+12-30 02:47:15.089  2370  5798 I Vision  : Requesting optional module download of ocr.
+12-30 02:47:15.089  2370  5798 I Vision  : Checking for download completion for 223262 -- ocr
+12-30 02:47:15.407  2370  5793 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-30 02:47:15.407  2370  5793 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-30 02:47:15.409  2370  5793 I ChmraDebugLogger: [52] null
+12-30 02:47:15.409  2370  5793 W ChimeraConfigService: Retry attempt was throttled.
+12-30 02:47:22.453  1627  1770 I ActivityManager: Killing 5171:com.android.mtp/u0a11 (adj 906): empty #17
+12-30 02:47:22.455  1627  1672 D VoldConnector: SND -> {36 appfuse unmount 10011 5171 MtpDocumentsProvider}
+12-30 02:47:22.455  1267  1300 E vold    : Failed to readlink for /proc/5171/ns/mnt
+12-30 02:47:22.455  1627  2076 D ActivityManager: cleanUpApplicationRecord -- 5171
+12-30 02:47:22.455  1627  1673 D VoldConnector: RCV <- {400 36 Command failed}
+12-30 02:47:22.456  1627  1672 E MountService: Failed to unmount appfuse.
+12-30 02:47:25.094  2370  5801 I Vision  : Requesting optional module download of ocr.
+12-30 02:47:25.094  2370  5801 I Vision  : Exceeded maximum feature download tries for ocr
+12-30 02:47:25.094  2370  5801 W Vision  : Request of optional module download of ocr failed.
+12-30 02:47:25.094  2370  5801 I Vision  : Checking for download completion for 233267 -- ocr
+12-30 02:47:35.098  2370  5803 I Vision  : Requesting optional module download of ocr.
+12-30 02:47:35.100  2370  5803 I Vision  : Checking for download completion for 243273 -- ocr
+12-30 02:47:35.101  2370  5803 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:47:45.104  3915  5804 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-30 02:47:45.107  2370  5805 I Vision  : Requesting optional module download of ocr.
+12-30 02:47:45.107  2370  5805 I Vision  : Checking for download completion for 253280 -- ocr
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:47:45.109  3915  5804 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:47:45.109  3915  5804 E ProviderInstaller: Failed to install provider: null
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: Google play services not available
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: fux
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:47:45.109  3915  5804 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:47:45.112  3915  5804 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-30 02:47:55.114  2370  5806 I Vision  : Requesting optional module download of ocr.
+12-30 02:47:55.114  2370  5806 I Vision  : Checking for download completion for 263288 -- ocr
+12-30 02:48:05.117  2370  5808 I Vision  : Requesting optional module download of ocr.
+12-30 02:48:05.117  2370  5808 I Vision  : Checking for download completion for 273291 -- ocr
+12-30 02:48:15.122  2370  5809 I Vision  : Requesting optional module download of ocr.
+12-30 02:48:15.122  2370  5809 I Vision  : Checking for download completion for 283295 -- ocr
+12-30 02:48:15.427  2370  5803 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-30 02:48:15.427  2370  5803 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-30 02:48:15.429  2370  5803 I ChmraDebugLogger: [52] null
+12-30 02:48:15.429  2370  5803 W ChimeraConfigService: Retry attempt was throttled.
+12-30 02:48:25.125  2370  5812 I Vision  : Requesting optional module download of ocr.
+12-30 02:48:25.126  2370  5812 I Vision  : Exceeded maximum feature download tries for ocr
+12-30 02:48:25.126  2370  5812 W Vision  : Request of optional module download of ocr failed.
+12-30 02:48:25.126  2370  5812 I Vision  : Checking for download completion for 293299 -- ocr
+12-30 02:48:35.138  2370  5814 I Vision  : Requesting optional module download of ocr.
+12-30 02:48:35.139  2370  5814 I Vision  : Checking for download completion for 303312 -- ocr
+12-30 02:48:35.140  2370  5814 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 02:48:45.142  2370  5816 I Vision  : Requesting optional module download of ocr.
+12-30 02:48:45.142  2370  5816 I Vision  : Checking for download completion for 313315 -- ocr
+12-30 02:48:55.147  2370  5818 I Vision  : Requesting optional module download of ocr.
+12-30 02:48:55.147  2370  5818 I Vision  : Checking for download completion for 323321 -- ocr
+12-30 02:49:05.151  2370  5821 I Vision  : Requesting optional module download of ocr.
+12-30 02:49:05.151  2370  5821 I Vision  : Checking for download completion for 333325 -- ocr
+12-30 02:49:15.164  2370  5828 I Vision  : Requesting optional module download of ocr.
+12-30 02:49:15.286  1744  2760 W GLSUser : [AppCertManager] Failed to get security token.
+12-30 02:49:15.286  1744  2760 W GLSUser : java.io.IOException: Invalid scope
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:49:15.286  1744  2760 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-30 02:49:15.327  1744  2760 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-30 02:49:15.327  1744  2760 W GLSUser : java.io.IOException: Invalid device key response.
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:49:15.327  1744  2760 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-30 02:49:15.376  2370  5814 W ChimeraConfigurator: Error syncing flags: qoq: COMMIT_TIMEOUT
+12-30 02:49:15.376  2370  5814 I ChmraDebugLogger: [79] COMMIT_TIMEOUT
+12-30 02:49:15.377  2370  5814 I ChmraDebugLogger: [52] null
+12-30 02:49:15.377  2370  5814 W ChimeraConfigService: Retry attempt was throttled.
+12-30 02:50:15.157  3915  5837 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:50:15.161  3915  5837 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:50:15.161  3915  5837 E ProviderInstaller: Failed to install provider: null
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: Google play services not available
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: fux
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:50:15.161  3915  5837 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:50:15.162  3915  5837 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-30 02:54:55.176  3915  5851 I MS_RegisterService: RegisterService intent:Intent { act=register_intent_action flg=0x14 cmp=com.google.android.talk/com.google.android.libraries.matchstick.net.SilentRegisterService (has extras) } isPeriodic:false
+12-30 02:54:55.181  2274  5853 I UpdateIcingCorporaServi: Updating corpora: APPS=MAYBE, CONTACTS=FORCE_ALL
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: Unable to locate conscrypt_gmscore_jni in dalvik.system.PathClassLoader[DexPathList[[zip file "/system/framework/com.android.location.provider.jar", zip file "/system/framework/com.android.media.remotedisplay.jar", zip file "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk"],nativeLibraryDirectories=[/system/priv-app/PrebuiltGmsCore/lib/x86_64, /system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, /system/lib, /vendor/lib, /system/lib, /vendor/lib]]]
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: java.lang.UnsatisfiedLinkError: dlopen failed: "/system/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libconscrypt_gmscore_jni.so" is 64-bit instead of 32-bit
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at java.lang.Runtime.loadLibrary0(Runtime.java:977)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at java.lang.System.loadLibrary(System.java:1530)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at ssl.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):63)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):8)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at com.google.android.gms.common.security.ProviderInstallerImpl.insertProvider(:com.google.android.gms@202414023@20.24.14 (040800-319035315):3)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at java.lang.reflect.Method.invoke(Native Method)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at hnk.a(Unknown Source)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:54:55.189  3915  5851 E GmsNativeLibraryLoader: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:54:55.189  3915  5851 E ProviderInstaller: Failed to install provider: null
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: Google play services not available
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: fux
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: 	at hnk.a(Unknown Source)
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: 	at com.google.android.libraries.matchstick.net.SilentRegisterService.onHandleIntent(SourceFile:216)
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: 	at android.app.IntentService$ServiceHandler.handleMessage(IntentService.java:68)
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: 	at android.os.Looper.loop(Looper.java:154)
+12-30 02:54:55.192  3915  5851 E MS_RegisterService: 	at android.os.HandlerThread.run(HandlerThread.java:61)
+12-30 02:54:55.195  2274  5853 I UpdateIcingCorporaServi: UpdateCorporaTask done [took 13 ms] updated apps [took 6 ms] updated contacts [took 7 ms]
+12-30 02:54:55.203  3915  5851 W MS_WakeLockHelper: Call to release wakelock: register_service_start_wakelock, but not held.
+12-30 02:54:55.412  1744  5360 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:54:55.412  1744  5360 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:54:55.412  1744  5360 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.438  1744  5360 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:54:55.438  1744  5360 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:54:55.438  1744  5360 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.480  1744  2760 W GLSUser : [AppCertManager] Failed to get security token.
+12-30 02:54:55.480  1744  2760 W GLSUser : java.io.IOException: Invalid scope
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at adiw.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):23)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):18)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at adiw.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):11)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):17)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.480  1744  2760 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-30 02:54:55.569  1744  2760 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:54:55.569  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:54:55.569  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.590  1744  2760 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-30 02:54:55.590  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):2)
+12-30 02:54:55.590  1744  2760 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.622  1744  2760 W GLSUser : [AppCertManager] IOException while requesting key: 
+12-30 02:54:55.622  1744  2760 W GLSUser : java.io.IOException: Invalid device key response.
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at hwy.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):49)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at hww.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):45)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at hwr.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at hwu.a(:com.google.android.gms@202414023@20.24.14 (040800-319035315):10)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at gbi.call(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at soy.b(:com.google.android.gms@202414023@20.24.14 (040800-319035315):12)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at soy.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):7)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1133)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:607)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at sux.run(:com.google.android.gms@202414023@20.24.14 (040800-319035315):0)
+12-30 02:54:55.622  1744  2760 W GLSUser : 	at java.lang.Thread.run(Thread.java:761)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: Write failure
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: java.io.IOException: write failed: EIO (I/O error)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:501)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at java.io.FileOutputStream.write(FileOutputStream.java:316)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushBytesLocked(FastPrintWriter.java:336)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flushLocked(FastPrintWriter.java:359)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at com.android.internal.util.FastPrintWriter.flush(FastPrintWriter.java:394)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at android.os.ShellCommand.exec(ShellCommand.java:113)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService.onShellCommand(PackageManagerService.java:18181)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at android.os.Binder.shellCommand(Binder.java:468)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at android.os.Binder.onTransact(Binder.java:367)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2387)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at com.android.server.pm.PackageManagerService.onTransact(PackageManagerService.java:3143)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at android.os.Binder.execTransact(Binder.java:565)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: Caused by: android.system.ErrnoException: write failed: EIO (I/O error)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at libcore.io.Posix.writeBytes(Native Method)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at libcore.io.Posix.write(Posix.java:273)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at libcore.io.BlockGuardOs.write(BlockGuardOs.java:319)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	at libcore.io.IoBridge.write(IoBridge.java:496)
+12-30 02:55:39.953  1627  2133 W FastPrintWriter: 	... 11 more
