@@ -1,0 +1,51 @@
+12-30 02:46:18.021  1774  6387 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 02:46:18.037  2185  6378 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-30 02:46:18.044  1774  6368 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.coastlinecode.stormfile flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 02:46:18.071  1931  1931 D ImsResolver: maybeAddedImsService, packageName: com.coastlinecode.stormfile
+12-30 02:46:18.132  2185  6378 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://gzGhq3FtF4BnpGte7Ono0PiKyza4KNIsRZmG47nd7qfGaRc5c1ueZgBiZMQ4ThqjbJnbN6VkXQsdeZUP4rfRMw==@com.coastlinecode.stormfile/ was not found. Marking affiliation data as stale...
+12-30 02:46:23.072  1612  4486 I ActivityManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.coastlinecode.stormfile/.MainActivity} from uid 2000
+12-30 02:46:23.088  1612  4486 I ActivityManager: Start proc 6457:com.coastlinecode.stormfile/u0a80 for activity com.coastlinecode.stormfile/.MainActivity
+12-30 02:46:23.205  6457  6457 I WebViewFactory: Loading com.android.chrome version 69.0.3497.100 (code 349710067)
+12-30 02:46:23.293  6462  6462 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:46:23.294  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-30 02:46:23.294  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-30 02:46:23.294  6457  6457 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-30 02:46:23.294  6457  6457 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:46:23.296  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-30 02:46:23.296  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-30 02:46:23.296  6457  6457 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-30 02:46:23.296  6457  6457 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:46:23.297  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-30 02:46:23.297  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-30 02:46:23.297  6457  6457 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-30 02:46:23.297  6457  6457 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:46:23.297  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-30 02:46:23.297  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-30 02:46:23.297  6457  6457 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-30 02:46:23.297  6457  6457 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:46:23.298  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-30 02:46:23.298  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-30 02:46:23.298  6457  6457 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-30 02:46:23.299  6457  6457 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:46:23.300  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getWebViewProviderClass(java.lang.ClassLoader) (WebViewFactory.java:150)
+12-30 02:46:23.300  6457  6457 I zygote64:   at java.lang.Class android.webkit.WebViewFactory.getProviderClass() (WebViewFactory.java:417)
+12-30 02:46:23.300  6457  6457 I zygote64:   at android.webkit.WebViewFactoryProvider android.webkit.WebViewFactory.getProvider() (WebViewFactory.java:211)
+12-30 02:46:23.300  6457  6457 I zygote64:   at void com.coastlinecode.stormfile.StormFileApp.onCreate() (SourceFile:6)
+12-30 02:46:23.317  6457  6457 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:46:23.318  6457  6480 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed_new (No such file or directory)
+12-30 02:46:23.318  6457  6480 E cr_VariationsUtils: Failed reading seed file "/data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed": /data/user/0/com.coastlinecode.stormfile/app_webview/variations_seed (No such file or directory)
+12-30 02:46:23.324  6457  6457 I cr_BrowserStartup: Initializing chromium process, singleProcess=false
+12-30 02:46:23.344  1612  4710 I ActivityManager: Start proc 6490:com.android.chrome:sandboxed_process0/u0i8 for webview_service com.coastlinecode.stormfile/org.chromium.content.app.SandboxedProcessService0
+12-30 02:46:23.392  6462  6462 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 02:46:23.414  6457  6457 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-30 02:46:23.415  6457  6457 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-30 02:46:23.418  6457  6457 I chatty  : uid=10080(u0_a80) com.coastlinecode.stormfile identical 2 lines
+12-30 02:46:23.425  6457  6457 D Capacitor: Starting BridgeActivity
+12-30 02:46:23.547  6490  6519 I chromium: [INFO:library_loader_hooks.cc(36)] Chromium logging enabled: level = 0, default verbosity = 0
+12-30 02:46:23.772  1612  1675 I ActivityManager: Displayed com.coastlinecode.stormfile/.MainActivity: +694ms
+12-30 02:46:23.822  1400  2058 E SurfaceFlinger: Failed to find layer (Splash Screen com.coastlinecode.stormfile#0) in layer parent (no-parent).
+12-30 02:46:23.844  6457  6477 W cr_CrashFileManager: /data/user/0/com.coastlinecode.stormfile/cache/WebView/Crash Reports does not exist or is not a directory
+12-30 02:46:24.305  6457  6526 W BillingClient: 	at com.coastlinecode.stormfile.PurchasePlugin.ready(SourceFile:41)
+12-30 02:46:24.305  6457  6526 W BillingClient: 	at com.coastlinecode.stormfile.PurchasePlugin.check(SourceFile:22)
+12-30 02:46:24.305  6457  6526 W BillingClient: 	at com.coastlinecode.stormfile.f.run(SourceFile:282)
+12-30 02:46:26.006  6462  6462 D AndroidRuntime: Shutting down VM
