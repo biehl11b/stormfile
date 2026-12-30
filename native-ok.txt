@@ -1,0 +1,2 @@
+SF_NATIVE_OK {"platform":"android","plugins":["AgeSignals","App","CapacitorCalendar","CapacitorCookies","CapacitorHttp","Filesystem","InAppReview","NativeBiometric","Purchase","Share","SplashScreen","StatusBar","SystemBars","TextReader","TextZoom","WebView"]}
+SF_NATIVE_OK {"platform":"android","plugins":["AgeSignals","App","CapacitorCalendar","CapacitorCookies","CapacitorHttp","Filesystem","InAppReview","NativeBiometric","Purchase","Share","SplashScreen","StatusBar","SystemBars","TextReader","TextZoom","WebView"]}
