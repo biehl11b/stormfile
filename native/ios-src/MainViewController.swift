@@ -7,6 +7,7 @@ import Capacitor
 class MainViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         if bridge?.plugin(withName: "TextReader") == nil { bridge?.registerPluginInstance(TextReaderPlugin()) }
+        if bridge?.plugin(withName: "Purchase") == nil { bridge?.registerPluginInstance(PurchasePlugin()) }
         print("SF main screen loaded")
     }
 }

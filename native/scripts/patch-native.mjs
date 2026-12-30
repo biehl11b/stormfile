@@ -33,7 +33,7 @@ function patchIOS() {
   p = p.replace(/TARGETED_DEVICE_FAMILY = "1,2";/g, "TARGETED_DEVICE_FAMILY = 1;"); fs.writeFileSync(pbx, p);
   // StormFile's own phone features: the declarations page reader (Apple Vision, on the phone). ci-ios.sh adds the files
   // to the Xcode project; the app's first screen uses MainViewController so the reader is registered.
-  for (const f of ["TextReaderPlugin.swift", "MainViewController.swift"]) fs.copyFileSync(path.join(root, "ios-src", f), path.join(root, "ios/App/App", f));
+  for (const f of ["TextReaderPlugin.swift", "PurchasePlugin.swift", "MainViewController.swift"]) fs.copyFileSync(path.join(root, "ios-src", f), path.join(root, "ios/App/App", f));
   const sb = path.join(root, "ios/App/App/Base.lproj/Main.storyboard"); let b = fs.readFileSync(sb, "utf8");
   if (!b.includes('customClass="MainViewController"')) {
     b = b.replace(/customClass="CAPBridgeViewController"\s+customModule="Capacitor"/, 'customClass="MainViewController" customModule="App" customModuleProvider="target"');
@@ -83,9 +83,11 @@ function patchAndroid() {
   fs.copyFileSync(path.join(root, "android-src/StormFileApp.java"), path.join(javaDir, "StormFileApp.java"));
   // The declarations page reader (Google ML Kit text recognition, bundled model: works offline and supports 16 KB pages)
   fs.copyFileSync(path.join(root, "android-src/TextReaderPlugin.java"), path.join(javaDir, "TextReaderPlugin.java"));
+  // The one-time unlock purchase (Google Play Billing; Play requires Billing Library 8 or newer)
+  fs.copyFileSync(path.join(root, "android-src/PurchasePlugin.java"), path.join(javaDir, "PurchasePlugin.java"));
   const gr = path.join(root, "android/app/build.gradle"); let g = fs.readFileSync(gr, "utf8");
   if (!g.includes("com.google.mlkit:text-recognition")) {
-    g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.mlkit:text-recognition:16.0.1'\n    implementation 'androidx.exifinterface:exifinterface:1.3.7'");
+    g = g.replace(/dependencies\s*\{/, "dependencies {\n    implementation 'com.google.mlkit:text-recognition:16.0.1'\n    implementation 'androidx.exifinterface:exifinterface:1.3.7'\n    implementation 'com.android.billingclient:billing:8.0.0'");
     if (!g.includes("com.google.mlkit:text-recognition")) throw new Error("Couldn't add ML Kit to build.gradle");
     fs.writeFileSync(gr, g);
   }
@@ -113,7 +115,7 @@ function patchAndroid() {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         Log.i("SF_LIFE", "onCreate restored=" + (savedInstanceState != null));
-        registerPlugin(TextReaderPlugin.class); // StormFile's declarations page reader
+        registerPlugin(TextReaderPlugin.class); // StormFile's declarations page reader\n        registerPlugin(PurchasePlugin.class); // the one-time unlock purchase
         // If Android restarted the screen, start it fresh: StormFile keeps everything in its own storage. Nothing is lost.
         super.onCreate(null);
         // Android 10 (WebView 74) restarts the screen the very first time the web viewer is used, and the restarted

@@ -82,6 +82,14 @@
         return was() ? 'ok' : 'unverified';
       }catch(e){ return was() ? 'ok' : 'unverified'; }
     },
+    /* Free to try: one-time purchase that unlocks everything (Apple / Google Play). Each returns a promise.
+       product -> {price, title}; check / restore -> {owned, how:'unlock'|'paid'}; buy -> {owned, pending?, cancelled?}.
+       Any of them rejects when the store can't be reached; StormFile then keeps what it last knew. */
+    buy: function(id){ return P('Purchase').buy({id:id}); },
+    product: function(id){ return P('Purchase').product({id:id}); },
+    checkOwned: function(id){ return P('Purchase').check({id:id}); },
+    restore: function(id){ return P('Purchase').restore({id:id}); },
+    onOwned: function(fn){ try{ P('Purchase').addListener('owned', fn); }catch(e){} },
     wipe: function(){ FS.rmdir({path:OUT, directory:'CACHE', recursive:true}).catch(function(){}); },
     onBack: function(handler){ APP.addListener('backButton', function(){ if(!handler()) APP.minimizeApp().catch(function(){}); }); }
   };

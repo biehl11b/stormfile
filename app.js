@@ -391,6 +391,9 @@ async function openViewer(id, fallbackSrc, caption, fp){
 }
 async function addPhotos(P, files, target, label, source){
   const list = [...files]; if(!list.length) return;
+  if(LIMITED()){ const left = FREE_PHOTOS - ownPhotos();
+    if(left <= 0){ showPaywall('photo'); return; }
+    if(list.length > left){ list.splice(left); setTimeout(()=>showPaywall('photo'), 1500); } }
   toast('Saving ' + list.length + ' photo' + (list.length>1?'s':'') + '…');
   /* The photo shows as soon as it's saved. The location is looked up at the same time and added to the photo's record
      when it arrives (finding it can take several seconds, or wait on the phone asking permission). */
@@ -1464,7 +1467,7 @@ function buildManualPolicy(P, a){
 
 /* Asking for a rating: once, with the phone's own App Store / Google Play box, only after StormFile has been useful
    (a policy saved, or 5 things logged), at least 3 days after setup, and never during a claim or practice. */
-const STORE_LIVE = false; // turn on when StormFile is live in the stores, so the "Rate StormFile" link in Settings has a page to open
+const STORE_LIVE = true; // on: StormFile is live in both stores. Turn on when StormFile is live in the stores, so the "Rate StormFile" link in Settings has a page to open
 const STORE_URL = () => PLAT==='ios' ? 'https://apps.apple.com/app/id6840209207?action=write-review' : PLAT==='android' ? 'https://play.google.com/store/apps/details?id=com.coastlinecode.stormfile' : '';
 function maybeAskReview(){
   try{
@@ -1475,6 +1478,80 @@ function maybeAskReview(){
     S.reviewAskedAt = nowISO(); save();
     setTimeout(()=>{ NAT.askReview().catch(()=>{}); }, 1500);
   }catch(e){}
+}
+
+/* ---------- Basic version and one-time unlock (App Store / Google Play version) ----------
+   Included: your policy explained, your deductible in dollars, a few photos and items. One purchase unlocks everything else.
+   The web and agency versions are never limited. Nothing already saved is ever locked away: people can always see,
+   back up and share their records. People who bought StormFile as a paid download keep everything. */
+const UNLOCK_ID = 'com.coastlinecode.stormfile.unlock';
+const FREE_PHOTOS = 3, FREE_ITEMS = 3;
+const SELLS = () => !!(NAT && NAT.store && NAT.buy);
+const PAID = () => !SELLS() || !!S.unlocked;
+const LIMITED = () => !PAID() && !!S.ownStarted;
+let UNLOCK_PRICE = '';
+const ownPhotos = () => S.properties.reduce((n,p)=>n + allPhotos(p).length, 0);
+const ownItems = () => S.properties.reduce((n,p)=>n + p.rooms.reduce((m,r)=>m + r.items.length, 0), 0);
+function setUnlocked(how){ if(S.unlocked) return; S.unlocked = {at: nowISO(), how: how || 'unlock'}; save(); render(); }
+/* Checks the store when StormFile opens (and when a purchase finishes later). Offline or no store: keep what we knew. */
+function checkUnlock(){
+  if(!SELLS()) return;
+  NAT.onOwned && NAT.onOwned(r=>{ if(r && r.owned){ setUnlocked('unlock'); closePaywall(); toast('StormFile is unlocked. Thank you!'); } });
+  NAT.product(UNLOCK_ID).then(r=>{ if(r && r.price) UNLOCK_PRICE = r.price; const b = document.getElementById('pwBuy'); if(b && UNLOCK_PRICE) b.textContent = 'Unlock everything for ' + UNLOCK_PRICE; }).catch(()=>{});
+  if(S.unlocked) return;
+  NAT.checkOwned(UNLOCK_ID).then(r=>{ if(r && r.owned) setUnlocked(r.how); }).catch(()=>{});
+}
+/* why: what they just tried ('photo', 'item', 'claim', 'packet', 'policy', 'property'). Returns true when it's locked. */
+function needUnlock(why){
+  if(PAID() || !S.ownStarted) return false; // sample data is never limited
+  showPaywall(why); return true;
+}
+const PW_WHY = {photo:'You’ve used the photos included in the basic version.', item:'You’ve used the items included in the basic version.', claim:'The claim tracker is part of the full version.',
+  packet:'The claim packet is part of the full version.', policy:'Extra policies are part of the full version.', property:'More properties are part of the full version.'};
+function closePaywall(){ const o = document.querySelector('.paywall'); if(o) o.remove(); }
+function showPaywall(why){
+  closePaywall();
+  const ov = document.createElement('div'); ov.className = 'overlay viewer termsheet paywall'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-labelledby','pwT');
+  ov.innerHTML = `<div class="viewer-box">
+    <h2 id="pwT">Unlock all of StormFile</h2>
+    <p class="small"><span>${esc(PW_WHY[why] || 'This is part of the full version.')}</span> <span>Your policy explained and your deductible in dollars are always included.</span></p>
+    <ul class="small" style="margin:0;padding-left:20px">
+      <li>Unlimited room photos and items, with receipts</li>
+      <li>The claim tracker, call log and claim packet PDF for your adjuster</li>
+      <li>Extra policies (flood, wind, fire) and more properties</li>
+      <li>Yearly roof check-up photos</li>
+    </ul>
+    <p class="small muted">One-time purchase. No subscription, no ads. Everything you’ve already saved stays yours either way.</p>
+    <button class="primary" id="pwBuy" data-pw="buy">${UNLOCK_PRICE ? 'Unlock everything for ' + esc(UNLOCK_PRICE) : 'Unlock everything'}</button>
+    <button data-pw="restore">Restore my purchase</button>
+    <button class="ghost" data-pw="close">Not now</button></div>`;
+  ov.addEventListener('click', e=>{
+    const b = e.target.closest('[data-pw]');
+    if(e.target === ov || (b && b.dataset.pw === 'close')) return closePaywall();
+    if(b && (b.dataset.pw === 'buy' || b.dataset.pw === 'restore')) unlockAction(b.dataset.pw, b);
+  });
+  document.body.appendChild(ov); const f = ov.querySelector('#pwBuy'); if(f) f.focus();
+}
+function unlockAction(kind, btn){
+  if(!SELLS()) return;
+  const label = btn ? btn.textContent : '';
+  if(btn){ btn.disabled = true; btn.textContent = kind === 'buy' ? 'Opening the store…' : 'Checking…'; }
+  const done = () => { if(btn && btn.isConnected){ btn.disabled = false; btn.textContent = label; } };
+  (kind === 'buy' ? NAT.buy(UNLOCK_ID) : NAT.restore(UNLOCK_ID)).then(r=>{
+    done();
+    if(r && r.owned){ setUnlocked(r.how || 'unlock'); closePaywall(); return toast('StormFile is unlocked. Thank you!'); }
+    if(r && r.pending) return toast('Your purchase is waiting for approval. StormFile unlocks as soon as it goes through.');
+    if(r && r.cancelled) return;
+    if(kind === 'restore') toast('No purchase found for this ' + (PLAT === 'ios' ? 'Apple ID' : 'Google account') + '.');
+  }).catch(()=>{ done(); toast('The store couldn’t be reached. Check your connection and try again.'); });
+}
+function unlockCard(){
+  if(!SELLS()) return '';
+  if(S.unlocked) return `<div class="card"><div class="row"><h2>Full version</h2><span class="chip ok">Unlocked</span></div><p class="small muted">Thank you for supporting StormFile.</p></div>`;
+  return `<div class="card stack"><div class="row"><h2>Full version</h2><span class="chip warn">Basic version</span></div>
+    <p class="small">Included: your policy explained, your deductible in dollars, ${FREE_PHOTOS} photos and ${FREE_ITEMS} items. Unlock everything once: unlimited photos and items, the claim tracker and claim packet, extra policies and properties.</p>
+    <button class="primary" data-act="unlockOpen">${UNLOCK_PRICE ? 'Unlock everything for ' + esc(UNLOCK_PRICE) : 'Unlock everything'}</button>
+    <button class="ghost" data-act="unlockRestore">Restore my purchase</button></div>`;
 }
 
 /* ---------- More than one policy per property ----------
@@ -2412,6 +2489,17 @@ const telLink = ph => `<a class="tel" href="${esc(telHref(ph))}">${esc(ph)}</a>`
 const partnerOf = () => (S.partner && S.partner.name) ? S.partner : null;
 function partnerCard(where){
   const pa = partnerOf(); if(!pa) return '';
+  /* kind 'pro': a roofer, restoration company, home inspector or realtor that gives StormFile to its customers */
+  if(pa.kind === 'pro'){
+    if(where === 'claim') return `<div class="card partner"><p class="small"><strong>Need help after the storm?</strong> <span data-notr>${esc(pa.name)}</span>${pa.phone?` · ${telLink(pa.phone)}`:''}</p><p class="small muted">Your insurance company decides what your policy covers.</p></div>`;
+    return `<div class="card partner">
+    <p class="label">Provided by</p>
+    <h2 style="margin:0" data-notr>${esc(pa.name)}</h2>
+    ${pa.agent||pa.phone?`<p class="small">${pa.agent?`<strong data-notr>${esc(pa.agent)}</strong>`:''}${pa.agent&&pa.phone?' · ':''}${pa.phone?`<span data-notr>${esc(pa.phone)}</span>`:''}</p>`:''}
+    <div class="row">${pa.phone?`<a class="btn-like" href="${esc(telHref(pa.phone))}">Call</a>`:''}${pa.email && /^[^@\s]+@[^@\s]+$/.test(pa.email)?`<a class="btn-like" href="mailto:${esc(pa.email)}">Email</a>`:''}</div>
+    <p class="small muted">Questions about your coverage? Ask your insurance agent. Your full policy and your insurance company decide what\u2019s covered.</p>
+  </div>`;
+  }
   const who = pa.agent ? `${pa.agent}, ${pa.name}` : pa.name;
   if(where === 'claim') return `<div class="card partner"><p class="small"><strong>Call your agent too.</strong> ${esc(who)}${pa.phone?` · ${telLink(pa.phone)}`:''}</p><p class="small muted">Your agent can help you report the claim and explain what your policy covers.</p></div>`;
   return `<div class="card partner">
@@ -2429,7 +2517,7 @@ async function loadPartner(){
   try{
     const r = await fetch('partners/' + code + '.json', {cache:'no-store'}); if(!r.ok) return;
     const j = await r.json(), str = v => (typeof v === 'string' ? v.trim().slice(0, 80) : '');
-    const pa = {code, name:str(j.name), agent:str(j.agent), phone:str(j.phone), email:str(j.email)};
+    const pa = {code, name:str(j.name), agent:str(j.agent), phone:str(j.phone), email:str(j.email), kind: j.kind === 'pro' ? 'pro' : 'agency'};
     if(!pa.name) return;
     S.partner = pa; save(); render();
   }catch(e){}
@@ -2608,6 +2696,8 @@ function viewSettings(){
 
   <div class="row" style="gap:10px;padding:0 4px"><span class="small">Something confusing, missing or broken? Tell us.</span><button class="small-btn" data-go="feedback" style="flex:none">Send feedback</button></div>
   ${STORE_LIVE && STORE_URL() ? `<a class="src" style="padding:0 4px" href="${esc(STORE_URL())}" target="_blank" rel="noopener noreferrer">Rate StormFile on the ${PLAT==='ios'?'App Store':'Google Play Store'}</a>` : ''}
+
+  ${unlockCard()}
 
   ${sec('set-lock', 'Lock', `<span class="chip ${on?'ok':'warn'}">${on?(bio?'PIN + '+BIONAME():'PIN on'):'Off'}</span>`, `<div class="stack" id="lockCard">
     <p class="small">${on ? (bio ? `StormFile opens with ${BIONAME()}. If that doesn’t work, it asks for your PIN.` : 'StormFile asks for your PIN each time it opens, and after a minute away.') : 'Set a PIN so nobody else can open your policy, photos and claim on this phone. Then you can add ' + BIOS() + '.'}</p>
@@ -3332,6 +3422,7 @@ view.addEventListener('click', e=>{
   const t = e.target.closest('button'); if(!t) return;
   const P = cur();
   if(t.dataset.act==='decOpen'){ DECSCAN = null; return go('decScan'); }
+  if((t.dataset.addextra != null || t.dataset.act==='decOpenExtra') && needUnlock('policy')) return;
   if(t.dataset.addextra != null){ EXTRA = {kind:t.dataset.addextra || '', d:{}}; return go('extraForm'); }
   if(t.dataset.extrakind != null){ EXTRA = {kind:t.dataset.extrakind, d:{}}; render(); window.scrollTo(0,0); const h = document.getElementById('exHead'); if(h) h.focus({preventScroll:true}); return; }
   if(t.dataset.editextra){ const x = extrasOf(P).find(e=>e.id===t.dataset.editextra); if(!x) return; EXTRA = {id:x.id, kind:x.kind, d:Object.assign({}, x)}; return go('extraForm'); }
@@ -3396,6 +3487,9 @@ view.addEventListener('click', e=>{
     if(l === 'en') I18N.set('en'); render(); if(l === 'es') I18N.set('es'); return; }
   if(t.dataset.term){ termFrom = t; showTerm(t.dataset.term); return; }
   if(t.dataset.act==='ageCheck'){ runAgeCheck(); return; }
+  if(t.dataset.act==='unlockOpen'){ showPaywall(''); return; }
+  if(t.dataset.act==='unlockRestore'){ unlockAction('restore', t); return; }
+  if(t.dataset.act==='startClaim' && !PRACTICE() && needUnlock('claim')) return;
   if(t.dataset.act==='startClaim'){ const P = cur(); P.claim.started = true; logEvt(P, 'Claim started in StormFile'); S.open = S.open || {}; save(); render(); window.scrollTo(0,0); const f = document.getElementById('clNum'); if(f) f.focus({preventScroll:true}); return; }
   if(t.dataset.act==='shareMake'){
     const boxes = [...document.querySelectorAll('[data-shareprop]')], ids = boxes.length ? boxes.filter(b=>b.checked).map(b=>b.dataset.shareprop) : S.properties.map(x=>x.id);
@@ -3422,6 +3516,7 @@ view.addEventListener('click', e=>{
       .catch(e=>{ t.disabled=false; t.textContent='Unlock and restore'; toast(e.message || 'Couldn’t restore that backup.'); }); return; }
   if(t.dataset.act==='wipe'){ if(!t.dataset.armed){ t.dataset.armed='1'; t.textContent='Tap again to erase everything'; setTimeout(()=>{ if(t.isConnected){ delete t.dataset.armed; t.textContent='Erase everything on this phone'; } }, 4000); return; }
     clearFiles().catch(()=>{}).then(()=>{ if(NAT && NAT.wipe) NAT.wipe(); Object.keys(localStorage).filter(k=>/^stormfile/.test(k)).forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); S = DEFAULT_STATE(); S.agreed = false; save(); render(); window.scrollTo(0,0); toast('Everything was erased from this phone.'); }); return; }
+  if((t.dataset.act==='packet' || t.dataset.act==='packetSend') && !PRACTICE() && needUnlock('packet')) return; // the practice packet is always included so people can see it
   if(t.dataset.act==='packetSend'){ const o = id => { const el = document.getElementById(id); return !el || el.checked; };
     const opt = {policy:o('pk-policy'), photos:o('pk-photos'), receipts:o('pk-receipts'), history:o('pk-history')};
     const em = (P.claim||{}).adjEmail; if(em){ try{ navigator.clipboard.writeText(em).catch(()=>{}); }catch(e){} } // copy while the tap still counts
@@ -3475,6 +3570,7 @@ view.addEventListener('click', e=>{
   if(t.dataset.delup){ const u=P.upgrades[+t.dataset.delup];
     if(lockedAt(P) && !isAfterLock(P,u)) return toast('This upgrade is part of your locked before-storm record.');
     P.upgrades.splice(+t.dataset.delup,1); logEvt(P, `Removed upgrade: ${u.n}`); save(); return render(); }
+  if(t.dataset.act==='lockRecord' && !PRACTICE() && needUnlock('claim')) return;
   if(t.dataset.act==='lockRecord'){
     if(!P.claim.dateOfLoss) return toast('Enter the date of loss above first.');
     P.claim.lockedAt = nowISO(); logEvt(P, `Before-storm record locked (date of loss ${P.claim.dateOfLoss})`); save(); render(); toast('Before-storm record locked.');
@@ -3561,6 +3657,7 @@ view.addEventListener('submit', e=>{
   e.preventDefault();
   const f = e.target, P = cur();
   if(f.dataset.additem){
+    if(LIMITED() && ownItems() >= FREE_ITEMS){ showPaywall('item'); return; }
     const r=P.rooms.find(x=>x.id===f.dataset.additem);
     const n=f.n.value.trim(), v=parseFloat(f.v.value), y=parseInt(f.y.value)||YEAR, tv=parseFloat(f.t.value), tu=okLink(f.tu.value);
     if(!n) return toast('Enter what the item is.');
@@ -3613,6 +3710,7 @@ view.addEventListener('submit', e=>{
     if(n('sqft')) P.info.sqft = n('sqft');
     savePolicyAnswers(P, a, polOf(P) ? 'Policy details updated' : 'Policy entered');
     S.tab = 'policy'; save(); render(); window.scrollTo(0,0); toast('Here\u2019s what your policy covers.');
+  } else if(f.id==='addProp' && needUnlock('property')){ return;
   } else if(f.id==='addProp'){
     const name=document.getElementById('apName').value.trim(), type=document.getElementById('apType').value, city=document.getElementById('apAddr').value.trim(), stv=document.getElementById('apState').value;
     const street=(document.getElementById('apStreet')||{value:''}).value.trim().replace(/\s+/g,' ').slice(0,120), zip=(document.getElementById('apZip')||{value:''}).value.trim();
@@ -3627,7 +3725,7 @@ view.addEventListener('submit', e=>{
 
 load(); if(!VIEWS[S.tab]) S.tab='home';
 if(!S.lang) S.lang = /^es\b/i.test(navigator.language || '') ? 'es' : 'en'; // Spanish phones start in Spanish
-render(); if(S.lang === 'es') I18N.set('es'); showLock(); loadPartner(); runAgeCheck(); setTimeout(()=>backfillFingerprints().catch(()=>{}), 1500);
+render(); if(S.lang === 'es') I18N.set('es'); showLock(); loadPartner(); checkUnlock(); runAgeCheck(); setTimeout(()=>backfillFingerprints().catch(()=>{}), 1500);
 bioSupported().then(ok=>{ BIO_OK = ok; if(S.tab==='settings') render(); });
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
 if(!NAT && 'serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }

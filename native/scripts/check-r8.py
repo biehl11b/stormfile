@@ -28,6 +28,7 @@ for line in open(mapping, encoding="utf-8"):
 plugins_json = os.path.join(root, "app/src/main/assets/capacitor.plugins.json")
 plugins = [p["classpath"] for p in json.load(open(plugins_json))]
 plugins.append("com.coastlinecode.stormfile.TextReaderPlugin")
+plugins.append("com.coastlinecode.stormfile.PurchasePlugin")
 
 # the source of each plugin, to know its @PluginMethod functions
 def plugin_methods(cls):

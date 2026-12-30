@@ -27,7 +27,7 @@ ruby -e '
     p.save
     puts "Privacy manifest added to the app"
   end
-  ["TextReaderPlugin.swift", "MainViewController.swift"].each do |n|
+  ["TextReaderPlugin.swift", "PurchasePlugin.swift", "MainViewController.swift"].each do |n|
     unless g.files.any? { |f| f.path == n }
       t.source_build_phase.add_file_reference(g.new_reference(n)); puts "Added #{n} to the app"
     end
@@ -42,7 +42,8 @@ python3 - <<'PY'
 import json
 p = "ios/App/App/capacitor.config.json"; c = json.load(open(p))
 l = c.setdefault("packageClassList", [])
-if "TextReaderPlugin" not in l: l.append("TextReaderPlugin")
+for n in ("TextReaderPlugin", "PurchasePlugin"):
+    if n not in l: l.append(n)
 json.dump(c, open(p, "w"), indent="\t"); print("Plugin list:", ", ".join(l))
 PY
 cd ios/App

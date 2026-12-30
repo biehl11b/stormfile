@@ -21,6 +21,16 @@ window.__calls = [];
     /* Declarations page reader: tests set window.__ocr = function(args){ return {text, lines} } */
     InAppReview: {requestReview: function(){ window.__calls.push(['InAppReview','requestReview']); return Promise.resolve(); }},
     TextReader: {read: function(a){ window.__calls.push(['TextReader','read',{bytes:(a && a.data || '').length}]); return window.__ocr ? Promise.resolve(window.__ocr(a)) : Promise.reject(new Error('not available')); }},
+    /* Unlock purchase: owned unless a test sets window.__owned = false before the app loads (window.__buy: 'ok'|'cancel'|'pending'|'fail') */
+    Purchase: {
+      product: function(a){ window.__calls.push(['Purchase','product',a]); return Promise.resolve({price:'$2.99', title:'Unlock StormFile'}); },
+      check: function(a){ window.__calls.push(['Purchase','check',a]); return Promise.resolve(window.__owned === false ? {owned:false} : {owned:true, how:'paid'}); },
+      restore: function(a){ window.__calls.push(['Purchase','restore',a]); return Promise.resolve(window.__restore ? {owned:true, how:'unlock'} : {owned:false}); },
+      buy: function(a){ window.__calls.push(['Purchase','buy',a]); var b = window.__buy || 'ok';
+        if(b === 'fail') return Promise.reject(new Error('offline'));
+        return Promise.resolve(b === 'ok' ? {owned:true} : b === 'pending' ? {owned:false, pending:true} : {owned:false, cancelled:true}); },
+      addListener: function(ev, fn){ window.__calls.push(['Purchase','addListener',ev]); window.__ownedFn = fn; return Promise.resolve({remove:function(){}}); }
+    },
     TextZoom: {getPreferred: rec('TextZoom','getPreferred', {value:1.6}), set: rec('TextZoom','set', {})}
   };
   window.Capacitor = {isNativePlatform: function(){ return true; }, getPlatform: function(){ return window.__plat || 'ios'; }, Plugins: plugins, registerPlugin: function(n){ return plugins[n]; }};
